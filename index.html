@@ -2991,6 +2991,7 @@ async function googleAuth(){
 
     if(doc.exists){
       const d = doc.data();
+      if(d.status === 'revoked' || d.status === 'suspended'){ await auth.signOut(); currentUid = null; status.className = 'auth-status err'; status.textContent = 'الحساب ده اتوقف — تواصل مع الإدارة.'; return; }
       pendingUser = { name: d.name, email: d.email, phone: d.phone };
       pendingRole = d.role; pendingType = d.accountType || null;
       status.textContent = '';
@@ -3049,6 +3050,7 @@ async function loginUser(){
       status.className='auth-status err'; status.textContent='الحساب ده مش موجود في قاعدة بياناتنا.'; return;
     }
     const d = doc.data();
+    if(d.status === 'revoked' || d.status === 'suspended'){ await auth.signOut(); currentUid = null; status.className='auth-status err'; status.textContent='الحساب ده اتوقف — تواصل مع الإدارة.'; return; }
     pendingUser = { name: d.name, email: d.email, phone: d.phone };
     pendingRole = d.role; pendingType = d.accountType || null;
     status.textContent = '';
@@ -6870,6 +6872,7 @@ async function bioUnlock(auto){
     const doc = await db.collection('users').doc(currentUid).get();
     if(!doc.exists) throw new Error('الحساب مش موجود.');
     const d = doc.data();
+    if(d.status === 'revoked' || d.status === 'suspended'){ try{ await auth.signOut(); }catch(e){} currentUid = null; throw new Error('الحساب ده اتوقف — تواصل مع الإدارة.'); }
     pendingUser = { name: d.name, email: d.email, phone: d.phone };
     pendingRole = d.role; pendingType = d.accountType || null;
     st.textContent = '';
@@ -7024,7 +7027,7 @@ async function nidFinishLogin(uid, hash){
   const doc = await db.collection('users').doc(uid).get();
   if(!doc.exists) throw new Error('الحساب ده مش موجود في قاعدة بياناتنا.');
   const d = doc.data();
-  if(d.status === 'revoked'){ await auth.signOut(); throw new Error('الحساب ده اتوقف — تواصل مع الإدارة.'); }
+  if(d.status === 'revoked' || d.status === 'suspended'){ await auth.signOut(); throw new Error('الحساب ده اتوقف — تواصل مع الإدارة.'); }
   pendingUser = { name: d.name, email: d.email || '', phone: d.phone || '' };
   pendingRole = d.role; pendingType = d.accountType || null;
   nidFailClear();

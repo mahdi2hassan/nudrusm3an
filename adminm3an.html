@@ -2189,23 +2189,31 @@ function renderSupList(){
   const offices = staff.filter(u => u.accountType === 'office');
   if(!staff.length){ el.innerHTML = '<div class="urow">لسه مفيش حسابات مشرفين أو إدارة. رقّي حساب من الأعلى أو استنى طلبات التسجيل.</div>'; return; }
   el.innerHTML = staff.map(u => {
-    const approved = u.approved === true;
+    const susp = u.status === 'suspended' || u.status === 'revoked';
+    const approved = u.approved === true && !susp;
     const kids = ALL_USERS.filter(x => x.supervisorId === u.id).length;
     const officeSel = SUP_TYPES.includes(u.accountType)
       ? `<select id="sup-off-${u.id}"><option value="">— بدون إدارة —</option>${offices.map(o => `<option value="${o.id}" ${u.supervisorId === o.id ? 'selected' : ''}>${escapeHtml(o.name || o.email)}</option>`).join('')}</select><button class="save-btn" onclick="saveSupOffice('${u.id}')">${ic('check')} ربط بالإدارة</button>` : '';
     return `<div class="urow"><div class="u-top"><div>
-      <div class="u-name">${escapeHtml(u.name || '—')} <span class="badge ${approved ? 'active' : 'pending_payment'}">${approved ? 'معتمد' : 'بانتظار الموافقة'}</span> <span class="badge active">${ACC_TYPES[u.accountType]}</span></div>
+      <div class="u-name">${escapeHtml(u.name || '—')} <span class="badge ${approved ? 'active' : 'pending_payment'}">${susp ? 'موقوف' : (approved ? 'معتمد' : 'بانتظار الموافقة')}</span> <span class="badge active">${ACC_TYPES[u.accountType]}</span></div>
       <div class="u-meta">${escapeHtml(u.email || '')} · ${escapeHtml(u.phone || '')} · ${u.accountType === 'office' ? 'عدد المشرفين التابعين: ' : 'عدد الطلاب المرتبطين: '}${kids}</div></div></div>
-      <div class="u-controls">${officeSel}<button class="edit-btn" onclick="setApproved('${u.id}', ${!approved})">${approved ? '✕ إيقاف الحساب' : '✓ اعتماد الحساب'}</button></div></div>`;
+      <div class="u-controls">${officeSel}<button class="edit-btn" onclick="${susp ? `restoreStaff('${u.id}')` : `setApproved('${u.id}', ${!approved})`}">${susp ? '↺ استرجاع الحساب' : (approved ? '✕ إيقاف الحساب' : '✓ اعتماد الحساب')}</button></div></div>`;
   }).join('');
 }
 async function setApproved(uid, val){
   try{
-    await db.collection('users').doc(uid).update({ approved: val, status: val ? 'active' : 'pending_approval' });
+    await db.collection('users').doc(uid).update({ approved: val, status: val ? 'active' : 'suspended' });
     if(val) db.collection('notifications').add({ recipientUid: uid, type: 'plan', text: 'تم اعتماد حسابك — أهلًا بيك.', viewId: 'v-sup', read: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(()=>{});
     audit(val ? 'approve' : 'suspend', uid, nameOfUid(uid));
     if(val) emailAfter(uid, 'تم اعتماد حسابك في نُدرس معًا', 'أهلًا ' + (nameOfUid(uid) || '') + '، تم اعتماد حسابك. تقدر تسجّل الدخول وتبدأ استخدام لوحتك.');
     toast(val ? 'اتعتمد الحساب.' : 'اتوقف الحساب.'); loadSupervisorsAdmin();
+  }catch(err){ toast('حصل خطأ: ' + err.message, {type:'err'}); }
+}
+async function restoreStaff(uid){
+  try{
+    await db.collection('users').doc(uid).update({ approved: true, status: 'active' });
+    audit('approve', uid, nameOfUid(uid), 'استرجاع');
+    toast('اتسترجع الحساب.'); loadSupervisorsAdmin();
   }catch(err){ toast('حصل خطأ: ' + err.message, {type:'err'}); }
 }
 async function saveSupOffice(uid){
