@@ -3232,6 +3232,10 @@ async function loadUserStatus(){
     const doc = await db.collection('users').doc(currentUid).get();
     const d = doc.data();
     pendingType = d.accountType || pendingType; userStatus = { accountType: d.accountType || null, approved: d.approved === true, supervisorId: d.supervisorId || null, feeAmount: d.feeAmount || 0, nidHash: d.nidHash || null, grantExpiresMs: d.grantExpiresMs || 0, plan: d.plan, status: d.status, trialEndsAt: d.trialEndsAt, planExpiresMs: d.planExpiresMs || 0, isExpert: !!d.isExpert, verified: !!d.verified };
+    if(userStatus.accountType && (ACCOUNT_TYPES[userStatus.accountType] || {}).paid && userStatus.status === 'awaiting_fee'){
+      const _pr = await loadPricing();
+      if(feeOf(_pr, userStatus.accountType) <= 0) await activateZeroFee();
+    }
     pendingUser.photoURL = '';
     pendingUser.specialization = d.specialization || '';
     pendingUser.bio = d.bio || '';
@@ -6199,14 +6203,16 @@ const ACCOUNT_TYPES = {
 };
 let pendingType = null;
 function accLabelOf(){ return (ACCOUNT_TYPES[pendingType] || {}).label || (pendingRole === 'teacher' ? 'معلم' : 'طالب معلم'); }
+let _pricingCache = null;
+function feeOf(pr, type){ const f = Number(((pr || {})[type] || {}).fee); return isFinite(f) && f > 0 ? f : 0; }
 function newAccountFields(){
   const t = ACCOUNT_TYPES[pendingType];
   if(!t) return { plan:'free', status:'active', trialEndsAt: Date.now() + 20*24*60*60*1000 };
-  if(t.paid) return { accountType: pendingType, plan:'onetime', status:'awaiting_fee' };
+  if(t.paid) return { accountType: pendingType, plan:'onetime', status:'awaiting_fee', feeAmount: feeOf(_pricingCache, pendingType) };
   return { accountType: pendingType, plan:'free', status:'pending_approval', approved:false };
 }
 async function loadPricing(){
-  try{ const d = await db.collection('siteSettings').doc('pricing').get(); return d.exists ? d.data() : {}; }catch(e){ return {}; }
+  try{ const d = await db.collection('siteSettings').doc('pricing').get(); _pricingCache = d.exists ? d.data() : {}; return _pricingCache; }catch(e){ return {}; }
 }
 async function showAcctype(){
   document.getElementById('screen-role').style.display = 'none';
@@ -6225,22 +6231,31 @@ async function showAcctype(){
   grid.innerHTML = `<div class="at-group">حسابات المعلمين والطلاب <small>(رسوم لمرة واحدة بدون تجديد)</small></div>${['student_teacher','non_edu_teacher'].map(card).join('')}
     <div class="at-group">حسابات الإشراف والإدارة <small>(مجانية — يعتمدها فريق المنصة)</small></div>${['supervisor','expert_supervisor','office'].map(card).join('')}`;
 }
+async function activateZeroFee(){
+  // الرسوم صفر = حساب مجاني: يتفعّل فورًا بدون أي بوابة دفع
+  userStatus.status = 'active'; userStatus.feeAmount = 0;
+  for(let i = 0; i < 2; i++){
+    try{ await db.collection('users').doc(currentUid).update({ status:'active', feeAmount:0 }); return true; }
+    catch(e){ console.warn('zero-fee activate failed', e); await new Promise(r => setTimeout(r, 600)); }
+  }
+  return false;
+}
 async function proceedAfterSignup(){
   plansMode = 'signup';
   const t = ACCOUNT_TYPES[pendingType];
   if(!t){ document.getElementById('screen-plans').style.display = 'flex'; return; }
   if(!t.paid){ enterApp(pendingRole); return; }
   const pr = await loadPricing();
-  const fee = Number((pr[pendingType] || {}).fee) || 0;
+  const fee = feeOf(pr, pendingType);
   if(fee <= 0){
-    try{ await db.collection('users').doc(currentUid).update({ status:'active', feeAmount:0 }); }catch(e){ console.warn(e); }
-    userStatus.status = 'active';
+    await activateZeroFee();
     enterApp(pendingRole); return;
   }
   openFeePayment(fee);
 }
 let feeBase = 0, feeCoupon = null;
 function openFeePayment(fee){
+  if(!(fee > 0)){ activateZeroFee().then(() => { try{ document.getElementById('screen-payment').style.display='none'; renderStatusUI(); }catch(e){} }); return; }
   plansMode = 'signup'; feeBase = fee; feeCoupon = null;
   selectedPlanKey = 'onetime';
   document.getElementById('screen-app').style.display = 'none';
