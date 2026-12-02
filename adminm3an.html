@@ -902,7 +902,7 @@ th{ background:#eef2fb; border-bottom:1px solid var(--line); } td{ border-bottom
   <div class="panel" id="panel-acct">
     <div class="card"><h3 style="margin-bottom:6px;">🔁 إدارة نوع الحساب والحالة</h3>
       <p style="font-size:12.5px; color:var(--ink-soft); line-height:1.9; margin-bottom:10px;">غيّر أي حساب من أي نوع لأي نوع (معلم ↔ طالب معلم ↔ إشراف ↔ إدارة)، مع الحالة والاشتراك والمشرف التابع له وتاريخ الانتهاء. التغيير بيظهر للمستخدم عند تسجيل دخوله من جديد.</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" id="ac-q" placeholder="ابحث بالاسم أو الإيميل أو الهاتف" oninput="renderAcct()" style="flex:1; min-width:200px;"><select id="ac-ft" onchange="renderAcct()" style="width:auto;"></select></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" id="ac-q" placeholder="ابحث بالاسم أو الإيميل أو الهاتف" oninput="renderAcct()" style="flex:1; min-width:200px;"><select id="ac-ft" onchange="renderAcct()" style="width:auto;"></select><select id="ac-fs" onchange="renderAcct()" style="width:auto;"><option value="">كل الحالات</option><option value="susp">الموقوفة فقط</option><option value="act">غير الموقوفة</option></select></div>
       <div id="ac-bulk" style="margin-top:12px; padding:12px; background:var(--accent-soft); border-radius:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;"><b style="font-size:13px;">تغيير جماعي للمحدّدين:</b><select id="ac-bt" style="width:auto;"></select><select id="ac-bs" style="width:auto;"><option value="">— الحالة (بدون تغيير) —</option><option value="active">نشط</option><option value="suspended">موقوف</option><option value="revoked">ملغي</option></select><button class="btn" onclick="acctBulk()">تطبيق على <span id="ac-n">0</span></button></div>
       <div style="margin-top:8px;"><button class="btn" style="background:var(--ink)" onclick="migrateUniStudents()">🔀 دمج «طالب جامعي» القديم في «طالب معلم»</button></div><div class="status" id="ac-status"></div></div>
     <div id="ac-list"></div>
@@ -3129,7 +3129,7 @@ async function loadLogins(){
 function lgAgo(ms){ if(!ms) return '—'; const m=Math.round((Date.now()-ms)/6e4); return (m<60?'منذ '+Math.max(m,1)+' د':m<1440?'منذ '+Math.round(m/60)+' س':'منذ '+Math.round(m/1440)+' يوم'); }
 function renderLogins(){
   const q=document.getElementById('lg-q').value.trim().toLowerCase(), t=document.getElementById('lg-t').value, f=document.getElementById('lg-f').value, now=Date.now();
-  LG_ROWS=ALL_USERS.filter(u=>u.role!=='admin'&&(!t||u.accountType===t)&&(!q||((u.name||'')+' '+(u.email||'')).toLowerCase().includes(q))).map(u=>{ const p=PRES[u.id]||{}; return {u,login:p.lastLoginMs||0,seen:p.lastSeenMs||0}; })
+  LG_ROWS=ALL_USERS.filter(u=>u.role!=='admin'&&(!t||u.accountType===t)&&(!document.getElementById('ac-fs').value||((u.status==='suspended'||u.status==='revoked')===(document.getElementById('ac-fs').value==='susp')))&&(!q||((u.name||'')+' '+(u.email||'')).toLowerCase().includes(q))).map(u=>{ const p=PRES[u.id]||{}; return {u,login:p.lastLoginMs||0,seen:p.lastSeenMs||0}; })
     .filter(r=>{ const last=Math.max(r.login,r.seen); return !f||(f==='never'?!last:f==='30'?(!last||now-last>30*864e5):last&&now-last<=(+f)*864e5); }).sort((a,b)=>Math.max(b.login,b.seen)-Math.max(a.login,a.seen));
   document.getElementById('lg-body').innerHTML=LG_ROWS.slice(0,300).map(r=>`<tr style="border-top:1px solid var(--line);"><td style="padding:8px;"><b>${escapeHtml(r.u.name||'—')}</b><br><small style="color:var(--ink-soft)">${escapeHtml(r.u.email||'')}</small></td><td style="text-align:center;">${escapeHtml(ACC_TYPES[r.u.accountType]||'—')}</td><td style="text-align:center;">${r.login?new Date(r.login).toLocaleString('ar-EG')+'<br><small style="color:var(--ink-soft)">'+lgAgo(r.login)+'</small>':'<span style="color:var(--ink-soft)">لم يُسجَّل</span>'}</td><td style="text-align:center;">${r.seen?lgAgo(r.seen):'—'}</td></tr>`).join('')||'<tr><td colspan="4" style="padding:14px; color:var(--ink-soft);">لا نتائج.</td></tr>';
 }
@@ -3148,18 +3148,28 @@ function renderAcct(){
   const sups=ALL_USERS.filter(u=>SUP_TYPES.includes(u.accountType));
   document.getElementById('ac-n').textContent=AC_SEL.size;
   document.getElementById('ac-list').innerHTML=L.map(u=>{ const id=u.id, ex=u.grantExpiresMs?new Date(u.grantExpiresMs).toISOString().slice(0,10):'';
-    return `<div class="card" style="padding:14px;"><div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;"><input type="checkbox" style="width:auto; min-height:0;" ${AC_SEL.has(id)?'checked':''} onchange="acSel('${id}',this.checked)"><div><b>${escapeHtml(u.name||'—')}</b> <small style="color:var(--ink-soft)">${escapeHtml(u.email||'')} ${u.phone?'· '+escapeHtml(u.phone):''}</small><div style="font-size:12px; color:var(--ink-soft)">الآن: ${escapeHtml(ACC_TYPES[u.accountType]||u.accountType||'غير محدد')} · ${escapeHtml(AC_STATUS[u.status]||u.status||'—')} · ${escapeHtml(AC_PLAN[u.plan]||u.plan||'—')}</div></div></div>
+    return `<div class="card" style="padding:14px;"><div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;"><input type="checkbox" style="width:auto; min-height:0;" ${AC_SEL.has(id)?'checked':''} onchange="acSel('${id}',this.checked)"><div><b>${escapeHtml(u.name||'—')}</b> <small style="color:var(--ink-soft)">${escapeHtml(u.email||'')} ${u.phone?'· '+escapeHtml(u.phone):''}</small><div style="font-size:12px; color:var(--ink-soft)">${u.status==='suspended'||u.status==='revoked'?'<span class="badge rejected">موقوف</span> ':''}الآن: ${escapeHtml(ACC_TYPES[u.accountType]||u.accountType||'غير محدد')} · ${escapeHtml(AC_STATUS[u.status]||u.status||'—')} · ${escapeHtml(AC_PLAN[u.plan]||u.plan||'—')}</div></div></div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px;"><div class="field" style="margin:0"><label>النوع</label><select id="act-${id}" onchange="acTypeCh('${id}')">${acOpts(ACC_TYPES,u.accountType)}</select></div><div class="field" style="margin:0"><label>الحالة</label><select id="acs-${id}">${acOpts(AC_STATUS,u.status||'active')}</select></div><div class="field" style="margin:0"><label>الاشتراك</label><select id="acp-${id}">${acOpts(AC_PLAN,u.plan||'free')}</select></div>
     <div class="field" style="margin:0"><label>المشرف التابع له</label><select id="acu-${id}" ${SUP_TYPES.includes(u.accountType)||u.accountType==='office'?'disabled':''}><option value="">— بدون —</option>${sups.map(x=>`<option value="${x.id}" ${x.id===u.supervisorId?'selected':''}>${escapeHtml(x.name||x.email)}</option>`).join('')}</select></div><div class="field" style="margin:0"><label>ينتهي في</label><input type="date" id="ace-${id}" value="${ex}"></div></div>
     <label style="display:flex; gap:8px; align-items:center; font-size:13px; margin:8px 0;"><input type="checkbox" id="acx-${id}" style="width:auto; min-height:0;" ${u.isExpert?'checked':''}> معلم خبير (يراجع بنك الأسئلة)</label>
-    <button class="btn" onclick="acSave('${id}')">💾 حفظ التغييرات</button></div>`; }).join('')||'<div class="card" style="color:var(--ink-soft)">مفيش نتائج.</div>';
+    <div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn" onclick="acSave('${id}')">💾 حفظ التغييرات</button>${u.status==='suspended'||u.status==='revoked'?`<button class="btn" style="background:#2e7d32" onclick="acToggleSuspend('${id}',false)">↺ استرجاع الحساب</button>`:`<button class="btn" style="background:#b3261e" onclick="acToggleSuspend('${id}',true)">⏸ إيقاف الحساب</button>`}</div></div>`; }).join('')||'<div class="card" style="color:var(--ink-soft)">مفيش نتائج.</div>';
 }
 function acSel(id,on){ if(on) AC_SEL.add(id); else AC_SEL.delete(id); document.getElementById('ac-n').textContent=AC_SEL.size; }
 function acTypeCh(id){ const t=document.getElementById('act-'+id).value, staff=SUP_TYPES.includes(t)||t==='office'; const u=document.getElementById('acu-'+id); u.disabled=staff; if(staff) u.value=''; if(staff) document.getElementById('acp-'+id).value='free'; }
 function acPatch(type,status,plan,sup,exp,isExp){
   const D=firebase.firestore.FieldValue.delete(), staff=SUP_TYPES.includes(type)||type==='office', o={accountType:type,role:NID_ROLE[type],status,plan};
-  if(staff){ o.approved=true; o.supervisorId=D; o.plan='free'; if(o.status==='pending') o.status='active'; } else { o.supervisorId=sup||D; }
+  if(staff){ o.approved=!(status==='suspended'||status==='revoked'); o.supervisorId=D; o.plan='free'; if(o.status==='pending') o.status='active'; } else { o.supervisorId=sup||D; }
   o.grantExpiresMs=exp||D; o.isExpert=!!isExp||type==='expert_supervisor'; return o;
+}
+async function acToggleSuspend(id,on){
+  const u=ALL_USERS.find(x=>x.id===id); if(!u) return;
+  if(!confirm((on?'إيقاف ':'استرجاع ')+(u.name||u.email)+'؟')) return;
+  const staff=SUP_TYPES.includes(u.accountType)||u.accountType==='office', D=firebase.firestore.FieldValue.delete();
+  const prev=(u.prevStatus&&u.prevStatus!=='suspended'&&u.prevStatus!=='revoked')?u.prevStatus:'active';
+  const o=on?{status:'suspended',prevStatus:(u.status&&u.status!=='suspended'&&u.status!=='revoked')?u.status:'active'}:{status:prev,prevStatus:D};
+  if(staff) o.approved=!on;
+  try{ await db.collection('users').doc(id).update(o); Object.keys(o).forEach(k=>{ if(o[k]&&o[k]._methodName==='FieldValue.delete') delete u[k]; else u[k]=o[k]; }); audit(on?'suspend':'approve',id,u.name||u.email,on?'إيقاف':'استرجاع'); toast(on?'اتوقف الحساب.':'اتسترجع الحساب.'); renderAcct(); }
+  catch(e){ toast('تعذّر: '+(e.code||e.message)); }
 }
 async function acSave(id){
   const u=ALL_USERS.find(x=>x.id===id); if(!u) return;
