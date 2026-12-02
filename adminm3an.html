@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نُدرس معًا — لوحة التحكم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{ --ink:#1B2A41; --ink-soft:#3A4B66; --paper:#FBF8F2; --paper-dim:#F1ECE1; --brick:#B8532E; --brick-dark:#94411F; --sage:#5C8368; --gold:#C79A2B; --line:#E4DDD0; --white:#FFFFFF; }
@@ -162,10 +163,10 @@
 </style>
 <style id="admin-theme">
 /* ===== نفس النمط البصري للمنصة الرئيسية: كحلي + ذهبي + كروت زجاجية + قائمة جانبية ===== */
-:root{ --ink:#0f1b36; --ink-soft:#56627c; --paper:#f4f6fb; --paper-dim:#eaeef6; --brick:#2c4194; --brick-dark:#1f2f72; --sage:#1d9a6c; --gold:#e3a82b; --line:#e2e7f1; --white:#fff; --danger:#b3261e;
-  --navy-1:#0b1530; --navy-2:#14244d; --navy-3:#1f3578; --accent-soft:rgba(44,65,148,.09); --radius:16px;
+:root{ --ink:#0f1b36; --ink-soft:#56627c; --paper:#f4f6fb; --paper-dim:#eaeef6; --brick:#1a3270; --brick-dark:#12255a; --sage:#1d9a6c; --gold:#d4a83a; --line:#e2e7f1; --white:#fff; --danger:#b3261e;
+  --navy-1:#0b1530; --navy-2:#14244d; --navy-3:#142857; --accent-soft:rgba(44,65,148,.09); --radius:16px;
   --shadow-sm:0 1px 2px rgba(15,27,54,.05),0 2px 8px rgba(15,27,54,.04); --shadow-md:0 10px 30px rgba(15,27,54,.09);
-  --grad:linear-gradient(135deg,#2c4194,#1f3578); --grad-gold:linear-gradient(135deg,#f0b93a,#e3a82b); }
+  --grad:linear-gradient(135deg,#1a3270,#142857); --grad-gold:linear-gradient(135deg,#f0c040,#d4a83a); }
 body{font-family:'Cairo','Almarai',sans-serif; background:radial-gradient(900px 420px at 100% -10%,rgba(227,168,43,.10),transparent 60%),radial-gradient(800px 420px at -10% 0,rgba(44,65,148,.08),transparent 60%),var(--paper); background-attachment:fixed;}
 ::selection{background:var(--gold); color:var(--navy-1);}
 /* الدخول */
@@ -247,8 +248,8 @@ table{border-collapse:separate; border-spacing:0;}
 @media (min-width:1024px){ #amb-cur{display:none !important;} }
 
 /* ===== وضوح لوحة التحكم ===== */
-:root{ --brick:#2563eb; --brick-dark:#1d4ed8; --navy-3:#2f5fe0; --gold:#f5a50a; --sage:#16a36a; --grad:linear-gradient(135deg,#2563eb,#3b82f6); --grad-gold:linear-gradient(135deg,#ffb81c,#ff8a1f); --accent-soft:rgba(37,99,235,.1); }
-.sec-head{border-inline-start-color:#ff8a1f;} .sec-head .sh-i{background:linear-gradient(135deg,#2563eb,#3b82f6);} .tab-group{color:#ffc94d !important;}
+:root{ --brick:#3a6ec4; --brick-dark:#1a3270; --navy-3:#3a6ec4; --gold:#d4a83a; --sage:#16a36a; --grad:linear-gradient(135deg,#3a6ec4,#4a7fd4); --grad-gold:linear-gradient(135deg,#f0c040,#d4a83a); --accent-soft:rgba(37,99,235,.1); }
+.sec-head{border-inline-start-color:#d4a83a;} .sec-head .sh-i{background:linear-gradient(135deg,#3a6ec4,#4a7fd4);} .tab-group{color:#ffc94d !important;}
 .hint{font-size:13px; color:#3f4c68; line-height:1.9; margin:4px 0 12px;}
 .fgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;} @media(max-width:700px){.fgrid{grid-template-columns:1fr;}}
 label{display:block; font-weight:800; font-size:13.5px; color:var(--ink); margin-bottom:12px;} label input,label select,label textarea{margin-top:6px; font-weight:500;}
@@ -270,16 +271,58 @@ table{border-collapse:collapse; width:100%;} th{background:#eef1f9; color:var(--
   .tab-search .icon{width:16px; height:16px; color:#c9d4f0; flex:none;} .tab-search input{background:transparent !important; border:0 !important; color:#fff; min-height:40px; padding:0; font-size:14px !important;} .tab-search input::placeholder{color:#aebbe0;} .tab-search input:focus{outline:0;}
   .tab-group{font-size:11.5px; font-weight:900; letter-spacing:.4px; color:#f1c869; padding:14px 14px 5px; text-transform:none;}
   .tab{font-size:14.5px; color:#dbe3f7; padding:9px 14px;} .tab .icon{width:17px; height:17px; opacity:.9;}
-  .tab.active{background:linear-gradient(135deg,#ffb81c,#ff8a1f) !important; color:#1a0d00 !important; font-weight:900;} .tab.active .icon{color:#1a0d00 !important; opacity:1;}
+  .tab.active{background:linear-gradient(135deg,#f0c040,#d4a83a) !important; color:#1a0d00 !important; font-weight:900;} .tab.active .icon{color:#1a0d00 !important; opacity:1;}
 }
 @media (max-width:1023px){ .tab-group,.tab-search{display:none;} .sec-head{padding:12px 14px;} .sec-head h2{font-size:18px;} }
 
 @media(max-width:900px){
  #amb button,#amb .amb-b{color:#f1f4ff !important;}
  #amb button *,#amb .amb-b *{white-space:normal !important; overflow:visible !important; text-overflow:clip !important; line-height:1.25; font-size:11.5px; color:inherit;}
- #amb button.on,#amb button.act,#amb button.sel,#amb .on{background:linear-gradient(135deg,#ffb81c,#ff8a1f) !important; color:#140b00 !important;}
- .amb-it.act{background:linear-gradient(135deg,#ffb81c,#ff8a1f) !important; color:#140b00 !important;} .amb-it.act .icon{color:#140b00 !important;}
+ #amb button.on,#amb button.act,#amb button.sel,#amb .on{background:linear-gradient(135deg,#f0c040,#d4a83a) !important; color:#140b00 !important;}
+ .amb-it.act{background:linear-gradient(135deg,#f0c040,#d4a83a) !important; color:#140b00 !important;} .amb-it.act .icon{color:#140b00 !important;}
 }
+</style>
+<style id="plus-look">
+/* ===== Plus look: visual layer only (palette, font, shape). No behavior. ===== */
+:root{
+  --ink:#111827; --ink-soft:#4b5563; --paper:#f8f9fc; --paper-dim:#eef3fc;
+  --brick:#1a3270; --brick-dark:#12255a; --sage:#1d9a6c; --gold:#d4a83a;
+  --line:#e5e9f2; --white:#ffffff;
+  --navy-1:#0b1120; --navy-2:#13204a; --navy-3:#1a3270;
+  --accent-soft:rgba(26,50,112,.08);
+  --grad:linear-gradient(135deg,#1a3270,#3a6ec4);
+  --grad-gold:linear-gradient(135deg,#d4a83a,#f0c040);
+  --radius:14px; --radius-sm:10px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(26,50,112,.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08),0 12px 32px rgba(26,50,112,.1);
+  --ring:0 0 0 3px rgba(58,110,196,.2);
+  --glass:rgba(255,255,255,.9);
+}
+html[data-theme=dark]{
+  --ink:#e8eeff; --ink-soft:#c7d2ea; --paper:#0b1120; --paper-dim:#16233f; --white:#121c36; --line:#233152;
+  --brick:#6b9de8; --brick-dark:#4a7fd4; --gold:#c9a84c; --accent-soft:rgba(107,157,232,.14);
+  --glass:rgba(18,28,54,.88);
+}
+:root *{font-family:'Tajawal',sans-serif}
+html[data-theme=dark] body{background:var(--paper)}
+button,.btn,a.btn{border-radius:11px}
+input,select,textarea{border-radius:10px}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#0d1630;border-color:#2f4170}
+.card,.card-panel,.hp-card,.role-card,.modal,.post,.item,.intro-panel,.gate-box{border-radius:14px;border-color:var(--line)}
+html[data-theme=dark] .card,html[data-theme=dark] .card-panel,html[data-theme=dark] .hp-card,html[data-theme=dark] .role-card,html[data-theme=dark] .modal,html[data-theme=dark] .post,html[data-theme=dark] .item,html[data-theme=dark] .intro-panel,html[data-theme=dark] .gate-box{background:var(--white)!important;border-color:var(--line)!important}
+html[data-theme=dark] .global-topbar,html[data-theme=dark] .topbar{background:rgba(11,17,32,.92);border-color:#233152}
+.btn-primary{color:#fff!important;border-radius:11px}
+html[data-theme=dark]{--grad:linear-gradient(135deg,#1f3f8f,#3a6ec4)}
+</style>
+<style id="plus-look2">
+/* plus cards */
+.hp-card,.card-panel,.sup-card,.question-card,.l3-panel,.quick-card,.role-card,.plan-card,.pay-card,.tools-hub-card,.upgrade-card,.tour-card,.auth-panel,.sv-mcard,.quiz-box,.wel-box{border-radius:16px!important;border:1px solid #e5e9f2!important;box-shadow:0 2px 12px rgba(26,50,112,.08)!important;background-color:#fff}
+.stat-tile,.profile-stat,.hp-stats .hp-card,.stat-strip>*{border-radius:16px!important;background:linear-gradient(135deg,#1a3270,#142857)!important;color:#fff!important;border:1px solid rgba(74,127,212,.3)!important;box-shadow:inset -3px 0 0 rgba(212,168,58,.7),0 8px 22px rgba(26,50,112,.18)!important}
+.stat-tile *,.profile-stat *,.hp-stats .hp-card *{color:inherit}
+.stat-tile b,.stat-tile strong,.profile-stat b,.hp-stats .hp-card b{color:#f0c040!important}
+html[data-theme=dark] .hp-card,html[data-theme=dark] .card-panel,html[data-theme=dark] .sup-card,html[data-theme=dark] .question-card,html[data-theme=dark] .l3-panel,html[data-theme=dark] .quick-card,html[data-theme=dark] .plan-card,html[data-theme=dark] .pay-card,html[data-theme=dark] .tools-hub-card,html[data-theme=dark] .upgrade-card,html[data-theme=dark] .auth-panel,html[data-theme=dark] .sv-mcard,html[data-theme=dark] .quiz-box{background:#121c36!important;border-color:#233152!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#16306b,#0d1f4a)!important}
+.hp-card:hover,.quick-card:hover{border-color:#d4a83a!important}
 </style>
 </head>
 
@@ -643,9 +686,9 @@ table{border-collapse:collapse; width:100%;} th{background:#eef1f9; color:var(--
       <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">غيّر ألوان تطبيق المستخدمين بدون تعديل الكود. بتتطبق عند فتح التطبيق، وتشتغل مع الوضعين الفاتح والداكن.</p>
       <div id="th-presets" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
-        <label>اللون الأساسي<input type="color" id="th-primary" value="#2563eb" style="height:44px;width:100%;"></label>
-        <label>الذهبي<input type="color" id="th-gold" value="#ffb81c" style="height:44px;width:100%;"></label>
-        <label>البرتقالي<input type="color" id="th-orange" value="#ff8a1f" style="height:44px;width:100%;"></label>
+        <label>اللون الأساسي<input type="color" id="th-primary" value="#3a6ec4" style="height:44px;width:100%;"></label>
+        <label>الذهبي<input type="color" id="th-gold" value="#f0c040" style="height:44px;width:100%;"></label>
+        <label>البرتقالي<input type="color" id="th-orange" value="#d4a83a" style="height:44px;width:100%;"></label>
       </div>
       <div id="th-prev" style="margin-top:14px;padding:16px;border-radius:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#f4f6fb;border:1px solid #d9dfee;">
         <span id="th-p1" style="padding:9px 16px;border-radius:10px;color:#fff;font-weight:800;">زر أساسي</span>
@@ -2650,7 +2693,7 @@ async function saveControl(){
 function growthSvg(pts){
   const W=640,H=200,P=30,mx=Math.max(...pts.map(p=>p.total),1),mn=Math.min(...pts.map(p=>p.total)),rg=Math.max(1,mx-mn);
   const X=i=>P+i*(W-2*P)/(pts.length-1), Y=v=>H-P-(v-mn)/rg*(H-2*P), d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.total).toFixed(1)).join(' ');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto;" direction="ltr"><path d="${d}" fill="none" stroke="#1f3a6e" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.total).toFixed(1)}" r="3" fill="#e3a82b"><title>${p.day}: ${p.total}</title></circle>`).join('')}<text x="${P}" y="14" font-size="11" fill="#667">${mx}</text><text x="${P}" y="${H-8}" font-size="11" fill="#667">${pts[0].day}</text><text x="${W-P}" y="${H-8}" font-size="11" fill="#667" text-anchor="end">${pts[pts.length-1].day}</text></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto;" direction="ltr"><path d="${d}" fill="none" stroke="#1f3a6e" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.total).toFixed(1)}" r="3" fill="#d4a83a"><title>${p.day}: ${p.total}</title></circle>`).join('')}<text x="${P}" y="14" font-size="11" fill="#667">${mx}</text><text x="${P}" y="${H-8}" font-size="11" fill="#667">${pts[0].day}</text><text x="${W-P}" y="${H-8}" font-size="11" fill="#667" text-anchor="end">${pts[pts.length-1].day}</text></svg>`;
 }
 /* ===== الحضور الأكاديمي ===== */
 let ATL=[], ATSITES=[];
@@ -2663,8 +2706,8 @@ const LN_TYPES=[['student_teacher','طالب معلم'],['non_edu_teacher','مع
 let LN={};
 
 /* ===== ألوان المنصة + فاحص التباين ===== */
-const TH_PRE=[['أزرق وذهبي','#2563eb','#ffb81c','#ff8a1f'],['أخضر وذهبي','#0f9d6b','#ffb81c','#ff8a1f'],['بنفسجي وبرتقالي','#6d3be0','#ffb81c','#ff6a13'],['كحلي وبرتقالي','#1e3a8a','#ff9d1a','#ff6a13']];
-function thFill(t){ t=t||{}; const set=(i,v)=>{const e=document.getElementById(i); if(e) e.value=v;}; set('th-primary',t.primary||'#2563eb'); set('th-gold',t.gold||'#ffb81c'); set('th-orange',t.orange||'#ff8a1f'); thPrev(); }
+const TH_PRE=[['أزرق وذهبي','#3a6ec4','#f0c040','#d4a83a'],['أخضر وذهبي','#0f9d6b','#f0c040','#d4a83a'],['بنفسجي وبرتقالي','#6d3be0','#f0c040','#ff6a13'],['كحلي وبرتقالي','#1e3a8a','#ff9d1a','#ff6a13']];
+function thFill(t){ t=t||{}; const set=(i,v)=>{const e=document.getElementById(i); if(e) e.value=v;}; set('th-primary',t.primary||'#3a6ec4'); set('th-gold',t.gold||'#f0c040'); set('th-orange',t.orange||'#d4a83a'); thPrev(); }
 function thPrev(){ const P=document.getElementById('th-primary').value,G=document.getElementById('th-gold').value,O=document.getElementById('th-orange').value; const a=document.getElementById('th-p1'),b=document.getElementById('th-p2'),c=document.getElementById('th-p3'); if(!a) return; a.style.background=P; b.style.background='linear-gradient(135deg,'+G+','+O+')'; c.style.color=P; }
 async function initTheme(){
   const pr=document.getElementById('th-presets'); if(pr && !pr.innerHTML){ pr.innerHTML=TH_PRE.map((p,i)=>'<button class="btn-secondary" onclick="thFill({primary:\''+p[1]+'\',gold:\''+p[2]+'\',orange:\''+p[3]+'\'})"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+p[1]+';margin-inline-end:6px;"></span>'+p[0]+'</button>').join(''); ['th-primary','th-gold','th-orange'].forEach(i=>document.getElementById(i).addEventListener('input',thPrev)); }
@@ -2732,7 +2775,7 @@ async function initAttention(force){
     ['استهلاك اليوم من الحد المجاني (%)',us?Math.round(Math.max(us.r/50000,us.w/20000)*100):null,'usage','usg'],
     [bd===null?'لم تُؤخذ نسخة احتياطية بعد':'آخر نسخة احتياطية منذ '+bd+' يوم',bd===null||bd>=30?1:0,null,'bk']
   ];
-  g.innerHTML=C.map(([t,n,tab,k])=>{ const bad=n===null?false:(k==='usg'?n>=70:n>0), col=bad?(k==='err'?'#d92d20':'#ff8a1f'):'#16a36a'; const val=n===null?'—':(k==='bk'?(n?'!':'✓'):(k==='usg'?n+'%':n)); return `<div class="item" style="flex-direction:column;align-items:flex-start;gap:6px;border-inline-start:5px solid ${col};cursor:${tab||k==='bk'?'pointer':'default'}" ${tab?`onclick="goTab('${tab}')"`:k==='bk'?'onclick="exportBackupFull()"':''}><b style="font-size:26px;color:${col}">${val}</b><span style="font-size:13px">${t}</span></div>`; }).join('');
+  g.innerHTML=C.map(([t,n,tab,k])=>{ const bad=n===null?false:(k==='usg'?n>=70:n>0), col=bad?(k==='err'?'#d92d20':'#d4a83a'):'#16a36a'; const val=n===null?'—':(k==='bk'?(n?'!':'✓'):(k==='usg'?n+'%':n)); return `<div class="item" style="flex-direction:column;align-items:flex-start;gap:6px;border-inline-start:5px solid ${col};cursor:${tab||k==='bk'?'pointer':'default'}" ${tab?`onclick="goTab('${tab}')"`:k==='bk'?'onclick="exportBackupFull()"':''}><b style="font-size:26px;color:${col}">${val}</b><span style="font-size:13px">${t}</span></div>`; }).join('');
   const total=C.filter(c=>c[3]!=='bk'&&(c[3]==='usg'?c[1]>=70:c[1]>0)).length+(bd===null||bd>=30?1:0);
   st.className='status '+(total?'err':'ok'); st.textContent=total?('فيه '+total+' بند محتاج متابعة'):'✓ كل شيء تمام';
   try{ sessionStorage.setItem('adm-att',JSON.stringify({at:Date.now(),html:g.innerHTML,cls:st.className,txt:st.textContent})); }catch(e){}
@@ -2759,7 +2802,7 @@ async function loadErrors(){
 async function clearErrors(){ if(!confirm('مسح كل سجل الأخطاء؟')) return; try{ const s=await db.collection('errorLogs').limit(400).get(); const b=db.batch(); s.forEach(d=>b.delete(d.ref)); await b.commit(); loadErrors(); }catch(e){ toast('تعذّر المسح.'); } }
 
 /* ===== الاستهلاك + تنظيف النقاط ===== */
-function usPct(n,max){ const p=Math.min(100,Math.round(n/max*100)), c=p>=90?'#d92d20':p>=70?'#ff8a1f':'#16a36a'; return '<div style="background:var(--paper-dim,#eee);border-radius:99px;height:12px;overflow:hidden;margin:6px 0"><div style="width:'+p+'%;height:100%;background:'+c+'"></div></div><b style="color:'+c+'">'+n.toLocaleString('ar-EG')+'</b> / '+max.toLocaleString('ar-EG')+' ('+p+'%)'; }
+function usPct(n,max){ const p=Math.min(100,Math.round(n/max*100)), c=p>=90?'#d92d20':p>=70?'#d4a83a':'#16a36a'; return '<div style="background:var(--paper-dim,#eee);border-radius:99px;height:12px;overflow:hidden;margin:6px 0"><div style="width:'+p+'%;height:100%;background:'+c+'"></div></div><b style="color:'+c+'">'+n.toLocaleString('ar-EG')+'</b> / '+max.toLocaleString('ar-EG')+' ('+p+'%)'; }
 async function usageToday(){ const day=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); const s=await db.collection('usageMeter').where('day','==',day).get(); let r=0,w=0; s.forEach(d=>{ const x=d.data(); r+=x.reads||0; w+=x.writes||0; }); return {day,r,w}; }
 async function loadUsage(){
   const st=document.getElementById('us-st'), b=document.getElementById('us-body'); st.className='status'; st.textContent='جاري الحساب...';
@@ -2871,7 +2914,7 @@ async function attXlsx(){
 function attPdfA(){
   const R=atRows(); const w=window.open('','_blank'); if(!w) return toast('اسمح بالنوافذ المنبثقة.');
   const cols=[0,3,4,5,6,7,8,10,12];
-  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير الحضور</title><style>@page{size:A4 landscape;margin:10mm} body{font-family:Cairo,Tahoma,sans-serif;font-size:10.5px;color:#111} h1{text-align:center;color:#1f3a6e;font-size:18px;margin:0 0 4px} .c{text-align:center;color:#666;margin-bottom:8px} table{width:100%;border-collapse:collapse;margin-bottom:14px} th,td{border:1px solid #555;padding:3px 5px;text-align:center} th{background:#eef1f8} h2{font-size:13px;border-right:4px solid #e3a82b;padding-right:6px}</style></head><body><h1>نُدرس معًا — تقرير الحضور الأكاديمي</h1><div class="c">${new Date().toLocaleDateString('ar-EG')} · ${R.length-1} تسجيل</div><table>${R.map((r,i)=>'<tr>'+cols.map(c=>(i?'<td>':'<th>')+escapeHtml(String(r[c]))+(i?'</td>':'</th>')).join('')+'</tr>').join('')}</table><h2>ملخص لكل شخص</h2><table>${atSumRows().map((r,i)=>'<tr>'+r.map(c=>(i?'<td>':'<th>')+escapeHtml(String(c))+(i?'</td>':'</th>')).join('')+'</tr>').join('')}</table><script>setTimeout(()=>print(),500)<\/script></body></html>`); w.document.close();
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير الحضور</title><style>@page{size:A4 landscape;margin:10mm} body{font-family:Cairo,Tahoma,sans-serif;font-size:10.5px;color:#111} h1{text-align:center;color:#1f3a6e;font-size:18px;margin:0 0 4px} .c{text-align:center;color:#666;margin-bottom:8px} table{width:100%;border-collapse:collapse;margin-bottom:14px} th,td{border:1px solid #555;padding:3px 5px;text-align:center} th{background:#eef1f8} h2{font-size:13px;border-right:4px solid #d4a83a;padding-right:6px}</style></head><body><h1>نُدرس معًا — تقرير الحضور الأكاديمي</h1><div class="c">${new Date().toLocaleDateString('ar-EG')} · ${R.length-1} تسجيل</div><table>${R.map((r,i)=>'<tr>'+cols.map(c=>(i?'<td>':'<th>')+escapeHtml(String(r[c]))+(i?'</td>':'</th>')).join('')+'</tr>').join('')}</table><h2>ملخص لكل شخص</h2><table>${atSumRows().map((r,i)=>'<tr>'+r.map(c=>(i?'<td>':'<th>')+escapeHtml(String(c))+(i?'</td>':'</th>')).join('')+'</tr>').join('')}</table><script>setTimeout(()=>print(),500)<\/script></body></html>`); w.document.close();
 }
 async function attMap(){
   const el=document.getElementById('al-map'); el.style.display=el.style.display==='none'?'block':'none'; if(el.style.display==='none') return;
@@ -2881,7 +2924,7 @@ async function attMap(){
   const L2=attFiltered().filter(l=>l.lat||l.lng), m=window._attMapObj=L.map(el).setView(L2.length?[L2[0].lat,L2[0].lng]:[30.04,31.23],L2.length?12:6);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
   const seen={}; L2.forEach(l=>{ if(l.siteLat!=null&&!seen[l.siteId||l.siteName]){ seen[l.siteId||l.siteName]=1; L.circle([l.siteLat,l.siteLng],{radius:l.radiusM||150,color:'#1f3a6e',fillOpacity:.08}).addTo(m).bindPopup(escapeHtml(l.siteName||'')); } });
-  L2.forEach(l=>L.circleMarker([l.lat,l.lng],{radius:6,color:l.status==='ok'?'#2e8b57':l.status==='late'?'#e3a82b':'#c0392b',fillOpacity:.8}).addTo(m).bindPopup(escapeHtml((l.name||'')+' — '+(ATS[l.status]||'')+' — '+new Date(l.ms).toLocaleString('ar-EG'))));
+  L2.forEach(l=>L.circleMarker([l.lat,l.lng],{radius:6,color:l.status==='ok'?'#2e8b57':l.status==='late'?'#d4a83a':'#c0392b',fillOpacity:.8}).addTo(m).bindPopup(escapeHtml((l.name||'')+' — '+(ATS[l.status]||'')+' — '+new Date(l.ms).toLocaleString('ar-EG'))));
   if(L2.length){ const b=L.latLngBounds(L2.map(l=>[l.lat,l.lng])); m.fitBounds(b.pad(.2),{maxZoom:16}); }
   setTimeout(()=>m.invalidateSize(),200);
 }
@@ -3037,7 +3080,7 @@ async function printMonthly(){
   let tk='—'; try{ const s=await db.collection('tickets').limit(500).get(), c={new:0,progress:0,done:0}; s.forEach(d=>{ c[d.data().status]=(c[d.data().status]||0)+1; }); tk='جديدة '+c.new+' · قيد الحل '+c.progress+' · محلولة '+c.done; }catch(e){}
   let rk=''; try{ const s=await db.collection('userTools').limit(500).get(), sup=ALL_USERS.filter(u=>u.role==='supervisor'), cnt=u=>{ const d=s.docs.find(x=>x.id===u.id); const o=d&&d.data().data||{}; return ['visits','plans','flog','minutes','vplan'].reduce((a,k)=>a+(Array.isArray(o[k])?o[k].length:0),0); }; rk=sup.map(u=>[u.name||u.email,cnt(u),ALL_USERS.filter(x=>x.supervisorId===u.id).length]).sort((a,b)=>b[1]-a[1]).slice(0,10).map(r=>`<tr><td>${escapeHtml(r[0])}</td><td>${r[2]}</td><td>${r[1]}</td></tr>`).join(''); }catch(e){}
   const w=window.open('','_blank'); if(!w) return toast('اسمح بالنوافذ المنبثقة.');
-  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير شهري</title><style>@page{size:A4;margin:14mm} body{font-family:Cairo,Tahoma,sans-serif;padding:16px;color:#111} h1{text-align:center;color:#1f3a6e;margin:0} .c{text-align:center;color:#666;margin-bottom:16px} table{width:100%;border-collapse:collapse;margin:8px 0 18px} th,td{border:1px solid #444;padding:6px 8px;text-align:center} th{background:#eef1f8} h2{border-right:5px solid #e3a82b;padding-right:8px;font-size:16px}
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير شهري</title><style>@page{size:A4;margin:14mm} body{font-family:Cairo,Tahoma,sans-serif;padding:16px;color:#111} h1{text-align:center;color:#1f3a6e;margin:0} .c{text-align:center;color:#666;margin-bottom:16px} table{width:100%;border-collapse:collapse;margin:8px 0 18px} th,td{border:1px solid #444;padding:6px 8px;text-align:center} th{background:#eef1f8} h2{border-right:5px solid #d4a83a;padding-right:8px;font-size:16px}
 </style></head><body><h1>نُدرس معًا — التقرير الشهري للإدارة</h1><div class="c">${mk} · أُنشئ ${new Date().toLocaleDateString('ar-EG')}</div>
   <h2>ملخص</h2><table><tr><th>إجمالي الحسابات</th><th>جدد هذا الشهر</th><th>جدد آخر 30 يوم</th><th>صافي النمو (لقطات)</th></tr><tr><td>${U.length}</td><td>${nm}</td><td>${n30}</td><td>${delta}</td></tr></table>
   <h2>الحسابات حسب النوع</h2><table><tr><th>النوع</th><th>العدد</th></tr>${Object.keys(byType).map(k=>`<tr><td>${escapeHtml(k)}</td><td>${byType[k]}</td></tr>`).join('')}</table>
