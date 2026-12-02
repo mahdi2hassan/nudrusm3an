@@ -1737,8 +1737,13 @@ async function loadUsers(){
   const el = document.getElementById('users-list');
   el.innerHTML = 'جاري التحميل...';
   try{
+    let _pr = {}; try{ const pd = await db.collection('siteSettings').doc('pricing').get(); _pr = pd.exists ? pd.data() : {}; }catch(e){ console.warn(e); }
+    const zeroFee = t => !(Number((_pr[t] || {}).fee) > 0);
     const snap = await db.collection('users').orderBy('createdAt','desc').limit(100).get();
     if(snap.empty){ el.innerHTML = '<div class="urow">لسه مفيش مستخدمين.</div>'; return; }
+    // الرسوم صفر = حساب مجاني: أي حساب عالق على "لم يدفع بعد" يتفعّل تلقائيًا
+    await Promise.all(snap.docs.filter(d => { const u = d.data(); return u.status === 'awaiting_fee' && PAID_TYPES.includes(u.accountType) && zeroFee(u.accountType); })
+      .map(d => db.collection('users').doc(d.id).update({ status:'active', feeAmount:0 }).then(() => { d.data = (o => () => Object.assign({}, o, { status:'active', feeAmount:0 }))(d.data()); }).catch(e => console.warn(e))));
     el.innerHTML = snap.docs.map(d=>{
       const u = d.data();
       const plan = u.plan || 'free';

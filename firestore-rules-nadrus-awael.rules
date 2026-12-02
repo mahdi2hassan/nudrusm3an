@@ -99,7 +99,8 @@ service cloud.firestore {
                       && resource.data.get('plan', 'free') in ['free', 'onetime'])))
           || (resource.data.status == 'awaiting_fee' && request.resource.data.status == 'pending_payment')
           || (resource.data.status == 'awaiting_fee' && request.resource.data.status == 'active'
-              && get(/databases/$(database)/documents/siteSettings/pricing).data[resource.data.accountType].fee == 0)
+              && (!exists(/databases/$(database)/documents/siteSettings/pricing)
+                  || get(/databases/$(database)/documents/siteSettings/pricing).data.get(resource.data.accountType, {}).get('fee', 0) == 0))
         )
       );
 
