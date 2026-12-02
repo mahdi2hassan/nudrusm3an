@@ -324,6 +324,85 @@ html[data-theme=dark] .hp-card,html[data-theme=dark] .card-panel,html[data-theme
 html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#16306b,#0d1f4a)!important}
 .hp-card:hover,.quick-card:hover{border-color:#d4a83a!important}
 </style>
+<style id="awael-look">
+/* ===== نفس تنسيق لوحة أوائل بلس: هيدر كحلي، كروت بيضاء مدورة، تابات بيل، حقول كبيرة. تنسيق فقط، بدون تغيير في السلوك ===== */
+:root{ --ink:#0f172a; --ink-soft:#64748b; --paper:#f3f5f9; --paper-dim:#eef2fb; --line:#e5e9f0; --white:#fff;
+  --brick:#1a3270; --brick-dark:#142857; --navy-3:#1a3270; --sage:#16a34a; --gold:#d4a83a; --danger:#dc2626;
+  --grad:linear-gradient(135deg,#1a3270,#142857); --grad-gold:linear-gradient(135deg,#f0c040,#d4a83a);
+  --accent-soft:rgba(26,50,112,.08); --radius:18px;
+  --shadow-sm:0 2px 10px rgba(30,64,175,.06); --shadow-md:0 2px 12px rgba(30,64,175,.1); }
+html:not([data-theme=dark]) body{ font-family:'Tajawal',system-ui,sans-serif; background:linear-gradient(180deg,#eef2fb 0,#f3f5f9 300px) fixed; line-height:1.6; }
+:root *{ font-family:'Tajawal',system-ui,sans-serif; }
+h1,h2,.card h3,.sec-head h2{ font-family:'Tajawal',sans-serif; font-weight:800; }
+/* الهيدر */
+#dash{ max-width:1180px; }
+.head{ position:sticky; top:0; z-index:20; border-radius:0 0 22px 22px; margin:-26px -28px 18px; padding:12px 18px; gap:12px; flex-wrap:nowrap; align-items:center; color:#fff;
+  background:linear-gradient(135deg,#1a3270,#142857); box-shadow:0 6px 20px -8px rgba(30,64,175,.6); }
+.head>div:first-child{ display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
+.head .mark{ width:42px; height:42px; border-radius:13px; background:#fff; color:#1a3270; display:flex; align-items:center; justify-content:center; position:relative; flex:none; }
+.head .mark::after{ content:''; position:absolute; top:-3px; inset-inline-start:-3px; width:11px; height:11px; border-radius:50%; background:#f0c040; border:2px solid #1a3270; }
+.head .mark .icon{ width:24px; height:24px; stroke-width:2.4; }
+.head h1{ font-size:17px; font-weight:800; line-height:1.2; color:#fff; }
+.head p{ font-size:11.5px; opacity:.85; color:#fff; margin-top:0; }
+.head-actions{ display:flex; gap:8px; flex:none; }
+.head .icon-btn,.head-actions button{ min-height:44px; border-radius:13px !important; background:rgba(255,255,255,.16) !important; border:0 !important; color:#fff !important; padding:0 14px; backdrop-filter:none; }
+.head .icon-btn:hover{ background:rgba(255,255,255,.26) !important; }
+@media (max-width:1023px){ .head{ margin:-16px -14px 14px; padding:10px 14px; border-radius:0 0 18px 18px; flex-wrap:wrap; } .head p{ display:none; } .head-actions{ order:3; width:100%; } .head-actions button{ flex:1; justify-content:center; min-height:40px; padding:0 8px; font-size:12px; } }
+/* الكروت */
+.card,.item,.urow{ background:#fff !important; backdrop-filter:none; border:1px solid var(--line); border-radius:18px; box-shadow:0 2px 12px rgba(30,64,175,.07); padding:16px; }
+.card{ padding:18px; }
+.item:hover,.urow:hover{ transform:none; box-shadow:0 2px 12px rgba(30,64,175,.12); border-color:#93c5fd; }
+.card h3{ font-size:16px; font-weight:800; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px; }
+.sec-head{ background:#fff; border:1px solid var(--line); border-inline-start:4px solid #d4a83a; border-radius:16px; box-shadow:0 2px 10px rgba(30,64,175,.06); padding:14px 16px; margin-bottom:16px; }
+.sec-head .sh-i{ background:linear-gradient(135deg,#1a3270,#142857); border-radius:13px; }
+.warn{ background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; border-radius:14px; }
+.warn-d{ border:1px solid #fed7aa; border-radius:14px; background:#fff; } .warn-d summary{ color:#9a3412; }
+/* الأزرار والحقول */
+.btn,.gate-box button{ min-height:46px; border-radius:12px; background:linear-gradient(135deg,#1a3270,#142857); color:#fff; box-shadow:none; font-weight:800; padding:0 18px; justify-content:center; }
+.btn:hover{ transform:none; filter:none; background:#142857; }
+.btn:active{ transform:scale(.98); }
+.edit-btn,.cancel-sm,.icon-btn{ border-radius:12px; }
+.del{ background:#fef2f2; color:#dc2626; border:1.5px solid #fecaca; border-radius:12px; min-height:40px; }
+.urow .save-btn,.save-sm{ background:#16a34a; border-radius:12px; min-height:40px; }
+input[type=text],input[type=search],input[type=email],input[type=number],input[type=date],input[type=password],select,textarea,.field input,.field textarea{
+  border:1.5px solid var(--line) !important; border-radius:12px !important; min-height:46px; padding:9px 14px; background:#fff; }
+textarea{ min-height:80px; }
+input:focus,select:focus,textarea:focus{ outline:none !important; border-color:#1a3270 !important; box-shadow:0 0 0 3px rgba(37,99,235,.15) !important; }
+label,.field label{ font-size:13px; font-weight:700; }
+th{ background:#eef2fb; border-bottom:1px solid var(--line); } td{ border-bottom:1px solid var(--line); } tbody tr:nth-child(even) td{ background:#fafbfe; }
+.badge{ border-radius:999px; font-weight:800; }
+.status.err,.gate-err{ color:#b91c1c; }
+.toast.err{ background:#b91c1c; }
+/* القائمة الجانبية (ديسكتوب): بيضاء بتابات بيل مثل أوائل */
+@media (min-width:1024px){
+  #dash{ padding-top:0; padding-inline-start:290px; }
+  .head{ margin:0 -28px 18px; }
+  .tabs{ background:#fff; box-shadow:-1px 0 0 var(--line), 4px 0 24px rgba(30,64,175,.06); padding-top:96px; border-inline-end:1px solid var(--line); }
+  .tabs::before{ color:#1a3270; font-family:'Tajawal',sans-serif; font-weight:800; }
+  .tabs::after{ background:#e0f2fe; color:#142857; }
+  .tab{ color:#64748b; font-weight:800; font-size:14px; border-radius:12px; min-height:44px; }
+  .tab:hover{ background:#eef2fb; color:#1a3270; }
+  .tab .icon{ color:#64748b; }
+  .tab.active{ background:linear-gradient(135deg,#1a3270,#142857) !important; color:#fff !important; box-shadow:0 6px 14px -4px rgba(26,50,112,.5) !important; }
+  .tab.active .icon{ color:#f0c040 !important; }
+  .tab.active::before{ display:none; }
+  .tab-group{ color:#1a3270; font-size:11.5px; font-weight:800; opacity:.7; }
+  .tab-search{ background:#f3f5f9; border:1.5px solid var(--line); border-radius:12px; }
+  .tab-search .icon{ color:#64748b; } .tab-search input{ color:#0f172a; } .tab-search input::placeholder{ color:#94a3b8; }
+}
+/* الموبايل: تابات بيل أبيض + شريط سفلي فاتح */
+@media (max-width:1023px){
+  #amb{ background:#fff; border:1px solid var(--line); box-shadow:0 10px 28px -8px rgba(30,64,175,.3); border-radius:20px; }
+  #amb button{ color:#64748b !important; }
+  #amb button.on,#amb button.act,#amb button.sel,#amb .on{ background:linear-gradient(135deg,#1a3270,#142857) !important; color:#fff !important; }
+  #amb-sheet,#amb-top{ background:#fff; border-radius:24px; }
+  .amb-it{ border:1.5px solid var(--line); border-radius:14px; }
+  .amb-it.act,.amb-it.act .icon{ background:linear-gradient(135deg,#1a3270,#142857) !important; color:#fff !important; }
+  .amb-it.act .icon{ color:#f0c040 !important; background:none !important; }
+}
+.btn[style*="var(--ink)"]{ background:#fff !important; color:#0f172a !important; border:1.5px solid var(--line); }
+.gate-box{ border-radius:18px; background:#fff; box-shadow:0 2px 12px rgba(30,64,175,.1); }
+</style>
 </head>
 
 <body>
@@ -417,8 +496,8 @@ html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#1630
 
 <div id="dash">
   <div class="head">
-    <div><h1>لوحة تحكم نُدرس معًا</h1>
-    <p>تحكم كامل في المنصة — محتوى، مستخدمين، مجتمع، ودفاتر تحضير</p></div>
+    <div><div class="mark"><svg class="icon"><use href="#i-grad"></use></svg></div><div><h1>لوحة تحكم نُدرس معًا</h1>
+    <p>تحكم كامل في المنصة — محتوى، مستخدمين، مجتمع، ودفاتر تحضير</p></div></div>
     <div class="head-actions">
       <button class="icon-btn" id="abio-btn" onclick="adminBioToggle()">👆 تفعيل البصمة</button>
       <button class="icon-btn" onclick="lockDeviceNow()"><svg class="icon"><use href="#i-lock"></use></svg> قفل الجهاز</button>
