@@ -995,6 +995,14 @@ html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#1630
       <div class="status" id="emailcfg-status"></div>
     </div>
 
+    <div class="card" style="margin-top:16px;">
+      <h3 style="margin-bottom:6px;">✅ تأكيد الإيميل عند التسجيل</h3>
+      <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:12px;">"مفعّل" (الافتراضي): بيوصل كود تأكيد على إيميل المستخدم ولازم يكتبه عشان يكمل التسجيل. "متوقف": مفيش إيميل بيتبعت والحساب بيكتمل مباشرة بعد إدخال البيانات.</p>
+      <div class="field"><label>تأكيد الإيميل</label><select id="set-verify-mode"><option value="required">مفعّل — إرسال كود التأكيد (الوضع الحالي)</option><option value="off">متوقف — تسجيل بدون إيميل تأكيد</option></select></div>
+      <button class="btn" onclick="saveVerifyMode()"><svg class="icon"><use href="#i-check"></use></svg> حفظ</button>
+      <div class="status" id="verifymode-status"></div>
+    </div>
+
   </div>
 </div>
 
@@ -1159,7 +1167,7 @@ document.getElementById('gate').style.display = 'none';
   loadFeatureFlags();
   loadAccountsAdmin();
   loadSupervisorsAdmin();
-  loadNidGrants(); loadCouponsAdmin(); loadAudit(); loadEmailConfig();
+  loadNidGrants(); loadCouponsAdmin(); loadAudit(); loadEmailConfig(); loadVerifyMode();
   loadControlAdmin(); document.getElementById('localgate').style.display='none'; try{ ambBuild(); }catch(e){}
 }
 async function checkGate(){
@@ -2318,6 +2326,14 @@ async function saveLimits(){
 }
 async function loadEmailConfig(){
   try{ const d = await db.collection('siteSettings').doc('emailConfig').get(); document.getElementById('set-notify-tpl').value = d.exists ? (d.data().notifyTemplateId || '') : ''; }catch(e){}
+}
+async function loadVerifyMode(){
+  try{ const d = await db.collection('siteSettings').doc('emailConfig').get(); document.getElementById('set-verify-mode').value = (d.exists && d.data().verifyMode === 'off') ? 'off' : 'required'; }catch(e){}
+}
+async function saveVerifyMode(){
+  const st = document.getElementById('verifymode-status'), v = document.getElementById('set-verify-mode').value === 'off' ? 'off' : 'required';
+  try{ await db.collection('siteSettings').doc('emailConfig').set({ verifyMode: v, updatedMs: Date.now() }, { merge: true }); audit('email_config', '', '', v === 'off' ? 'إيقاف تأكيد الإيميل عند التسجيل' : 'تفعيل تأكيد الإيميل عند التسجيل'); st.className = 'status ok'; st.textContent = '✓ اتحفظ.'; }
+  catch(err){ st.className = 'status err'; st.textContent = 'حصل خطأ: ' + err.message; }
 }
 async function saveEmailConfig(){
   const st = document.getElementById('emailcfg-status'), v = document.getElementById('set-notify-tpl').value.trim();

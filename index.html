@@ -1708,9 +1708,9 @@ html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#1630
         <span class="l3-eb">الحسابات</span>
         <h2>اختار الحساب المناسب لك</h2>
         <div class="l3-acc">
-          <details open><summary><span class="l3-i"><svg class="icon"><use href="#i-cap"></use></svg></span><b>طالب معلم</b><small>اشتراك مرة واحدة</small><svg class="icon l3-cv"><use href="#i-chev-down"></use></svg></summary>
+          <details open><summary><span class="l3-i"><svg class="icon"><use href="#i-cap"></use></svg></span><b>طالب معلم</b><small id="l3-fee-student_teacher">اشتراك مرة واحدة</small><svg class="icon l3-cv"><use href="#i-chev-down"></use></svg></summary>
             <div class="l3-ab"><p>للطلاب في مرحلة التربية العملية: تحضير، تدريب، ملف إنجاز، وزيارات إشراف وحضور.</p><button class="l3-mini" onclick="startSignup('student_teacher')">ابدأ بهذا الحساب <svg class="icon"><use href="#i-arrow"></use></svg></button></div></details>
-          <details><summary><span class="l3-i"><svg class="icon"><use href="#i-user"></use></svg></span><b>معلم غير تربوي</b><small>اشتراك مرة واحدة</small><svg class="icon l3-cv"><use href="#i-chev-down"></use></svg></summary>
+          <details><summary><span class="l3-i"><svg class="icon"><use href="#i-user"></use></svg></span><b>معلم غير تربوي</b><small id="l3-fee-non_edu_teacher">اشتراك مرة واحدة</small><svg class="icon l3-cv"><use href="#i-chev-down"></use></svg></summary>
             <div class="l3-ab"><p>لمن يدرّس ويريد أدوات التحضير والاختبارات ومجتمع المعلمين.</p><button class="l3-mini" onclick="startSignup('non_edu_teacher')">ابدأ بهذا الحساب <svg class="icon"><use href="#i-arrow"></use></svg></button></div></details>
           <details><summary><span class="l3-i"><svg class="icon"><use href="#i-grad"></use></svg></span><b>إشراف أكاديمي / معلم خبير</b><small>مجاني</small><svg class="icon l3-cv"><use href="#i-chev-down"></use></svg></summary>
             <div class="l3-ab"><p>متابعة المتدربين: زيارات وتقارير وتكاليف واجتماعات، وتفعيل الحضور للطلاب التابعين لك.</p><button class="l3-mini" onclick="startSignup('supervisor')">ابدأ بهذا الحساب <svg class="icon"><use href="#i-arrow"></use></svg></button></div></details>
@@ -3066,6 +3066,9 @@ function backToRole(fromId){
 
 function genCode(){ return String(Math.floor(100000 + Math.random()*900000)); }
 
+async function verifyEmailRequired(){
+  try{ const d = await db.collection('siteSettings').doc('emailConfig').get(); return !(d.exists && d.data().verifyMode === 'off'); }catch(e){ return true; }
+}
 async function createAccountAndSendCode(){
   const name = document.getElementById('su-name').value.trim();
   const email = document.getElementById('su-email').value.trim();
@@ -3085,6 +3088,18 @@ async function createAccountAndSendCode(){
     currentUid = cred.user.uid;
     pendingUser = { name, email, phone };
 
+    if(!(await verifyEmailRequired())){
+      // الأدمن قفل تأكيد الإيميل: الحساب يكتمل بدون إرسال كود
+      await db.collection('users').doc(currentUid).set({
+        name, email, phone, role: pendingRole, ...newAccountFields(), emailVerified:true,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      justSignedUp = true;
+      status.textContent = '';
+      document.getElementById('screen-signup').style.display = 'none';
+      proceedAfterSignup();
+      return;
+    }
     const code = genCode();
     const expiresAt = Date.now() + 10*60*1000;
 
@@ -9517,7 +9532,18 @@ closeLegal = function(){ document.getElementById('screen-legal').style.display =
 
 /* ===== الدفعة 13: محتوى الصفحة الرئيسية، روابط الدعوة والتسجيل، الوضع الليلي، الترحيب ===== */
 /* 1) محتوى الصفحة الرئيسية من لوحة الأدمن */
+async function l3FillFees(){
+  try{
+    const pr = await loadPricing();
+    ['student_teacher','non_edu_teacher'].forEach(k => {
+      const el = document.getElementById('l3-fee-' + k); if(!el) return;
+      const c = pr[k] || {}, fee = feeOf(pr, k);
+      el.textContent = c.enabled === false ? 'مغلق مؤقتًا' : (fee > 0 ? fee + ' جنيه — مرة واحدة' : 'مجاني');
+    });
+  }catch(e){ console.warn(e); }
+}
 async function l3LoadContent(){
+  l3FillFees();
   let d = {}; try{ const x = await db.collection('siteSettings').doc('landing').get(); d = x.exists ? x.data() : {}; }catch(e){ return; }
   const set = (id, v) => { const e = document.getElementById(id); if(e && v) e.textContent = v; };
   set('l3-tag', d.tag); set('l3-h1a', d.h1a); set('l3-h1b', d.h1b); set('l3-lead', d.lead);
