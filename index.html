@@ -1665,7 +1665,6 @@ html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#1630
           <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-monitor"></use></svg></span><div><h4>سبورة إلكترونية</h4><p>اشرح واعرض لطلابك من أي مكان.</p></div></div>
           <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-sparkle"></use></svg></span><div><h4>مساعد المعلم</h4><p>برومبت جاهز لأي ذكاء اصطناعي: تحضير، أهداف، أسئلة، أنشطة، تلخيص.</p></div></div>
           <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-users"></use></svg></span><div><h4>غرفة التحضير الجماعي</h4><p>عدّل ملف تحضير مع زملائك لايف بكود غرفة.</p></div></div>
-          <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-file"></use></svg></span><div><h4>امتحانك بلس</h4><p>إنشاء امتحانات وكتيبات احترافية للمشتركين.</p></div></div>
           <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-edit"></use></svg></span><div><h4>أدوات التحضير</h4><p>أهداف، توزيع زمن، استراتيجيات، جدول مواصفات، خطط علاجية.</p></div></div>
           <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-notebook"></use></svg></span><div><h4>أدوات التربية العملية</h4><p>يوميات، ساعات، تقييم ذاتي، ملاحظة زميل، استعداد للمشرف.</p></div></div>
           <div class="l3-f"><span class="l3-i"><svg class="icon"><use href="#i-bookmark"></use></svg></span><div><h4>بطاقات مراجعة ومهام وحضور</h4><p>ضمن الأدوات المساعدة.</p></div></div>
@@ -3271,14 +3270,6 @@ function renderStatusUI(){
     banner.textContent = '✓ خطتك (' + plan.name + ') نشطة — استمتع بكل المميزات.';
   }
 }
-function openExamform(btn){
-  if(userStatus.status === 'active' && userStatus.plan !== 'free'){
-    window.open('https://plusinmath.vercel.app/x/examform','_blank');
-  }else{
-    toast('امتحانك بلس متاحة للمشتركين في الخطط المدفوعة بس — تقدر تشترك من "طوّر خطتك".', {type:'err', duration:4500});
-    showView('v-upgrade', btn);
-  }
-}
 
 function enterApp(role){
   document.getElementById('screen-acctype').style.display = 'none';
@@ -3878,7 +3869,6 @@ function renderToolsHub(){
     { icon:'users',     title:'غرفة التحضير الجماعي',     desc:'حرر ملف تحضير مع زمايلك في نفس الوقت', view:'v-prep-room', key:'v-prep-room', roles:['teacher'] },
     { icon:'sparkle',   title:'مساعد المعلم',             desc:'جهّز برومبت جاهز لأي مساعد ذكاء اصطناعي', view:'v-assistant', key:'v-assistant', roles:['teacher','student'] },
     { icon:'edit',      title:'اختبارات متاحة',           desc:'خد اختبارات نشرها معلمون وشوف نتيجتك فورًا', view:'v-take-quiz-list', key:'v-take-quiz-list', roles:['student'] },
-    { icon:'notebook',  title:'امتحانك بلس', tag:'للمشتركين', desc:'أداة إنشاء الامتحانات والكتيبات الاحترافية', action:'exam', key:'exam-easy', roles:['teacher','student'] },
     { icon:'edit',      title:'أدوات التحضير', desc:'أهداف، توزيع زمن، استراتيجيات، مواصفات، خطط علاجية', view:'v-prep-tools', key:'v-prep-tools', roles:['teacher','student'] },
     { icon:'cap',       title:'أدوات التربية العملية', desc:'يوميات، ساعات، تقييم ذاتي، ملاحظة زميل، تقرير', view:'v-prac-tools', key:'v-prac-tools', roles:['student'] },
     { icon:'sparkle',   title:'أدوات مساعدة', desc:'مؤقت، درجات، حضور، جدول، بطاقات مراجعة ومهام', view:'v-helpers', key:'v-helpers', roles:['teacher','student'] },
@@ -3894,7 +3884,6 @@ function renderToolsHub(){
 }
 function openToolsHubItem(i){
   const item = (window.__toolsHubList||[])[i]; if(!item) return;
-  if(item.action === 'exam'){ openExamform(null); return; }
   if(item.action === 'board'){ window.open('https://plusinmath.vercel.app/x/boardplus','_blank'); return; }
   showView(item.view);
 }
