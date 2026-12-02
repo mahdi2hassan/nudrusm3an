@@ -2120,6 +2120,7 @@ function uploadFile(path, file, onProgress){
 /* ================= الحسابات والأسعار وصلاحيات الميزات لكل نوع حساب ================= */
 const ACC_TYPES = { student_teacher:'طالب معلم', non_edu_teacher:'معلم غير تربوي', supervisor:'إشراف أكاديمي', expert_supervisor:'إشراف معلم خبير', office:'الإدارة' };
 const PAID_TYPES = ['student_teacher','non_edu_teacher'];
+const ALL_REG_TYPES = ['student_teacher','non_edu_teacher','supervisor','expert_supervisor','office'];
 Object.defineProperty(ACC_TYPES,'university_student',{value:'طالب معلم (قديم)',enumerable:false});
 function accLabel(u){ return ACC_TYPES[u.accountType] || (u.role === 'teacher' ? 'معلم' : 'طالب معلم'); }
 const SUP_TYPES = ['supervisor','expert_supervisor'];
@@ -2148,6 +2149,14 @@ async function loadAccountsAdmin(){
       <h3 style="margin-bottom:8px;">${ACC_TYPES[t]}</h3>
       <div class="field"><label>الرسوم (جنيه) — تُدفع مرة واحدة</label><input type="number" min="0" id="acc-fee-${t}" value="${c.fee != null ? c.fee : 0}"></div>
       <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;"><input type="checkbox" id="acc-on-${t}" style="width:auto;" ${c.enabled === false ? '' : 'checked'}> فتح التسجيل لهذا النوع</label>
+      <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; margin-top:6px;"><input type="checkbox" id="acc-show-${t}" style="width:auto;" ${c.hidden === true ? '' : 'checked'}> إظهاره في صفحة إنشاء الحساب</label>
+    </div>`;
+  }).join('') + ALL_REG_TYPES.filter(t => !PAID_TYPES.includes(t)).map(t => {
+    const c = pricing[t] || {};
+    return `<div class="card" style="margin:0; padding:14px;">
+      <h3 style="margin-bottom:8px;">${ACC_TYPES[t]} <small style="color:var(--ink-soft); font-weight:600;">(مجاني)</small></h3>
+      <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;"><input type="checkbox" id="acc-on-${t}" style="width:auto;" ${c.enabled === false ? '' : 'checked'}> فتح التسجيل لهذا النوع</label>
+      <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; margin-top:6px;"><input type="checkbox" id="acc-show-${t}" style="width:auto;" ${c.hidden === true ? '' : 'checked'}> إظهاره في صفحة إنشاء الحساب</label>
     </div>`;
   }).join('');
   const head = `<tr><th style="text-align:right; padding:6px 8px;">الميزة</th>${PAID_TYPES.map(t => `<th style="padding:6px 8px;">${ACC_TYPES[t]}<div style="font-size:10.5px; font-weight:600;"><a href="#" onclick="accSetAll('${t}',true);return false;">فتح الكل</a> · <a href="#" onclick="accSetAll('${t}',false);return false;">قفل الكل</a></div></th>`).join('')}</tr>`;
@@ -2161,8 +2170,8 @@ function accSetAll(type, on){ document.querySelectorAll('.acc-chk[data-type="'+t
 async function saveAccountPricing(){
   const st = document.getElementById('acc-pricing-status');
   const data = { updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-  PAID_TYPES.forEach(t => { data[t] = { fee: Math.max(0, Number(document.getElementById('acc-fee-'+t).value) || 0), enabled: document.getElementById('acc-on-'+t).checked }; });
-  try{ await db.collection('siteSettings').doc('pricing').set(data, { merge: true }); audit('pricing', '', '', PAID_TYPES.map(t => ACC_TYPES[t] + ': ' + data[t].fee + (data[t].enabled ? '' : ' (مغلق)')).join(' | ')); st.className = 'status ok'; st.textContent = '✓ اتحفظت الرسوم.'; toast('اتحفظت الرسوم.'); }
+  ALL_REG_TYPES.forEach(t => { data[t] = { enabled: document.getElementById('acc-on-'+t).checked, hidden: !document.getElementById('acc-show-'+t).checked }; if(PAID_TYPES.includes(t)) data[t].fee = Math.max(0, Number(document.getElementById('acc-fee-'+t).value) || 0); });
+  try{ await db.collection('siteSettings').doc('pricing').set(data, { merge: true }); audit('pricing', '', '', ALL_REG_TYPES.map(t => ACC_TYPES[t] + ': ' + (data[t].fee != null ? data[t].fee : 'مجاني') + (data[t].enabled ? '' : ' (مغلق)') + (data[t].hidden ? ' (مخفي)' : '')).join(' | ')); st.className = 'status ok'; st.textContent = '✓ اتحفظت الرسوم.'; toast('اتحفظت الرسوم.'); }
   catch(err){ st.className = 'status err'; st.textContent = 'حصل خطأ: ' + err.message; }
 }
 async function saveAccessMatrix(){

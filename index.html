@@ -2954,6 +2954,8 @@ function togglePw(id, btn){
   else{ el.type = 'password'; btn.textContent = 'إظهار'; }
 }
 function startSignup(type){
+  if(regHidden(_pricingCache, type) || regClosed(_pricingCache, type)){ toast('التسجيل لهذا النوع مغلق حاليًا.', {type:'err'}); return; }
+  loadPricing().then(pr => { if(pendingType === type && (regHidden(pr, type) || regClosed(pr, type))){ const s = document.getElementById('screen-signup'); if(s) s.style.display = 'none'; toast('التسجيل لهذا النوع مغلق حاليًا.', {type:'err'}); showAcctype(); } }).catch(() => {});
   const t = ACCOUNT_TYPES[type] || ACCOUNT_TYPES.student_teacher;
   pendingType = ACCOUNT_TYPES[type] ? type : 'student_teacher'; pendingRole = t.role;
   document.getElementById('screen-role').style.display = 'none';
@@ -6228,8 +6230,17 @@ function newAccountFields(){
   if(t.paid) return { accountType: pendingType, plan:'onetime', status:'awaiting_fee', feeAmount: feeOf(_pricingCache, pendingType) };
   return { accountType: pendingType, plan:'free', status:'pending_approval', approved:false };
 }
+function regHidden(pr, k){ return !!(pr && pr[k] && pr[k].hidden === true); }
+function regClosed(pr, k){ return !!(pr && pr[k] && pr[k].enabled === false); }
+function applyRegVisibility(pr){
+  ['student_teacher','non_edu_teacher','supervisor','expert_supervisor','office'].forEach(k => {
+    const t = document.getElementById('l3-t-' + k), det = t && t.closest('details'); if(!det) return;
+    det.style.display = regHidden(pr, k) ? 'none' : '';
+    const b = det.querySelector('.l3-mini'); if(b){ b.disabled = regClosed(pr, k); b.style.opacity = regClosed(pr, k) ? '.5' : ''; if(regClosed(pr, k)) b.textContent = 'التسجيل مغلق مؤقتًا'; }
+  });
+}
 async function loadPricing(){
-  try{ const d = await db.collection('siteSettings').doc('pricing').get(); _pricingCache = d.exists ? d.data() : {}; return _pricingCache; }catch(e){ return {}; }
+  try{ const d = await db.collection('siteSettings').doc('pricing').get(); _pricingCache = d.exists ? d.data() : {}; try{ applyRegVisibility(_pricingCache); }catch(e){} return _pricingCache; }catch(e){ return {}; }
 }
 async function showAcctype(){
   document.getElementById('screen-role').style.display = 'none';
@@ -6239,7 +6250,8 @@ async function showAcctype(){
   const pr = await loadPricing();
   const card = key => {
     const t = ACCOUNT_TYPES[key], c = pr[key] || {};
-    const closed = t.paid && c.enabled === false;
+    const closed = c.enabled === false;
+    if(c.hidden === true) return '';
     const fee = Number(c.fee) || 0;
     const price = !t.paid ? '<span class="at-price free">مجاني بدون اشتراك</span>' : (fee > 0 ? `<span class="at-price">${fee} جنيه <small>مرة واحدة</small></span>` : '<span class="at-price free">مجاني</span>');
     return `<button class="at-card ${closed ? 'closed' : ''}" ${closed ? 'disabled' : `onclick="startSignup('${key}')"`}>
@@ -6958,7 +6970,7 @@ function landGoto(id){ document.querySelectorAll('.land-menu .dd').forEach(d => 
 async function renderLandPricing(){
   const el = document.getElementById('land-dd-pricing'); if(!el) return;
   const pr = await loadPricing();
-  const row = key => { const t = ACCOUNT_TYPES[key], c = pr[key] || {}, fee = Number(c.fee) || 0, closed = t.paid && c.enabled === false;
+  const row = key => { const t = ACCOUNT_TYPES[key], c = pr[key] || {}, fee = Number(c.fee) || 0, closed = c.enabled === false; if(c.hidden === true) return '';
     return `<button class="dd-item" ${closed ? 'disabled' : `onclick="startSignup('${key}')"`}><span class="dd-t">${t.label}</span><span class="dd-p ${(!t.paid || !fee) ? 'free' : ''}">${closed ? 'مغلق مؤقتًا' : (!t.paid ? 'مجاني' : (fee ? fee + ' جنيه · مرة واحدة' : 'مجاني'))}</span></button>`; };
   el.innerHTML = ['student_teacher','non_edu_teacher'].map(row).join('') + '<div class="dd-sep">مجاني — بدون اشتراك</div>' + ['supervisor','expert_supervisor','office'].map(row).join('') + '<div class="dd-foot">الدفع مرة واحدة بدون تجديد، وعندك كوبون خصم؟ هتكتبه في شاشة الدفع.</div>';
 }
@@ -10049,7 +10061,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') l3CloseDd(); 
 async function l3Types(kind){
   const el = document.getElementById(kind === 'pricing' ? 'l3-dd-pricing' : 'l3-dd-' + kind); if(!el) return;
   const pr = await loadPricing(), pricing = kind === 'pricing';
-  const row = key => { const t = ACCOUNT_TYPES[key], c = pr[key] || {}, fee = Number(c.fee) || 0, closed = t.paid && c.enabled === false;
+  const row = key => { const t = ACCOUNT_TYPES[key], c = pr[key] || {}, fee = Number(c.fee) || 0, closed = c.enabled === false; if(c.hidden === true) return '';
     const price = closed ? 'مغلق مؤقتًا' : (!t.paid ? 'مجاني' : (fee ? fee + ' جنيه' : 'مجاني'));
     return `<button ${closed ? 'disabled' : `onclick="l3CloseDd();startSignup('${key}')"`}><span class="l3-i"><svg class="icon"><use href="#i-${t.icon && /^(book|cap|user|users|star|clipboard|award)$/.test(t.icon) ? t.icon : 'user'}"></use></svg></span><span><b>${t.label}</b><small>${t.desc || ''}</small></span><em class="${(!t.paid || !fee) && !closed ? 'free' : ''}">${price}</em></button>`; };
   el.innerHTML = ['student_teacher', 'non_edu_teacher'].map(row).join('') + '<div class="l3-sep">مجاني — بدون اشتراك</div>' + ['supervisor', 'expert_supervisor', 'office'].map(row).join('') + (pricing ? '<div class="l3-foot2">الدفع مرة واحدة بدون تجديد.</div>' : '');

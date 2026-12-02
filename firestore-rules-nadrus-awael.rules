@@ -25,6 +25,13 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(ownerUid)).data.supervisorId == request.auth.uid;
     }
 
+    // Admin can pause/hide registration per account type (siteSettings/pricing[type].enabled / .hidden)
+    function regOpen(t) {
+      return !exists(/databases/$(database)/documents/siteSettings/pricing)
+        || (get(/databases/$(database)/documents/siteSettings/pricing).data.get(t, {}).get('enabled', true) != false
+            && get(/databases/$(database)/documents/siteSettings/pricing).data.get(t, {}).get('hidden', false) != true);
+    }
+
     function grantOf(hash) {
       return get(/databases/$(database)/documents/idGrants/$(hash)).data;
     }
@@ -62,10 +69,12 @@ service cloud.firestore {
             && (
               !('accountType' in request.resource.data)
               || (request.resource.data.accountType in ['student_teacher', 'university_student', 'non_edu_teacher']
-                  && request.resource.data.status == 'awaiting_fee')
+                  && request.resource.data.status == 'awaiting_fee'
+                  && regOpen(request.resource.data.accountType))
               || (request.resource.data.accountType in ['supervisor', 'expert_supervisor', 'office']
                   && request.resource.data.approved == false
-                  && request.resource.data.status == 'pending_approval')
+                  && request.resource.data.status == 'pending_approval'
+                  && regOpen(request.resource.data.accountType))
             )
           )
           || (
