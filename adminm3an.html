@@ -995,6 +995,22 @@ html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#1630
       <div class="status" id="emailcfg-status"></div>
     </div>
 
+    <div class="card" style="margin-top:16px;">
+      <h3 style="margin-bottom:6px;">✅ تأكيد الإيميل عند التسجيل</h3>
+      <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:12px;">"مفعّل" (الافتراضي): بيوصل كود تأكيد على إيميل المستخدم ولازم يكتبه عشان يكمل التسجيل. "متوقف": مفيش إيميل بيتبعت والحساب بيكتمل مباشرة بعد إدخال البيانات.</p>
+      <div class="field"><label>تأكيد الإيميل</label><select id="set-verify-mode"><option value="required">مفعّل — إرسال كود التأكيد (الوضع الحالي)</option><option value="off">متوقف — تسجيل بدون إيميل تأكيد</option></select></div>
+      <button class="btn" onclick="saveVerifyMode()"><svg class="icon"><use href="#i-check"></use></svg> حفظ</button>
+      <div class="status" id="verifymode-status"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3 style="margin-bottom:6px;">🧾 نصوص كروت "اختار الحساب المناسب لك" (الصفحة الرئيسية)</h3>
+      <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:12px;">اترك أي خانة فاضية عشان يظهر النص الافتراضي. في كروت الرسوم اكتب <b>{fee}</b> مكان الرقم (بيتاخد تلقائيًا من الأسعار)، مثال: <b>{fee} جنيه — مرة واحدة</b>. لو الرسوم صفر بيظهر "نص المجاني".</p>
+      <div id="acccards-form"></div>
+      <button class="btn" onclick="saveAccountCards()"><svg class="icon"><use href="#i-check"></use></svg> حفظ نصوص الكروت</button>
+      <div class="status" id="acccards-status"></div>
+    </div>
+
   </div>
 </div>
 
@@ -1159,7 +1175,7 @@ document.getElementById('gate').style.display = 'none';
   loadFeatureFlags();
   loadAccountsAdmin();
   loadSupervisorsAdmin();
-  loadNidGrants(); loadCouponsAdmin(); loadAudit(); loadEmailConfig();
+  loadNidGrants(); loadCouponsAdmin(); loadAudit(); loadEmailConfig(); loadVerifyMode(); loadAccountCards();
   loadControlAdmin(); document.getElementById('localgate').style.display='none'; try{ ambBuild(); }catch(e){}
 }
 async function checkGate(){
@@ -2237,7 +2253,7 @@ async function confirmPayment(uid){
     toast('اتفعّل الحساب.'); loadUsers(); loadSupervisorsAdmin();
   }catch(err){ toast('حصل خطأ: ' + err.message, {type:'err'}); }
 }
-const AUDIT_LABELS = { site:'إضافة موقع حضور', book:'إضافة كتاب', fileDel:'حذف ملف', filePurge:'تنظيف ملفات قديمة', remind:'تذكير مشرفين خاملين', acctChange:'تغيير نوع/حالة حساب', acctBulk:'تغيير جماعي للحسابات', ticket:'رد على تذكرة', broadcast:'إشعار مستهدف', control:'تعديل التحكم الشامل', backup:'نسخة احتياطية', perm:'صلاحيات أدوات', confirm_payment:'تأكيد دفع', approve:'اعتماد حساب', suspend:'إيقاف حساب', promote:'ترقية حساب', link_office:'ربط مشرف بالإدارة', assign:'ربط حسابات بمشرف', save_user:'تعديل مستخدم', expert:'شارة خبير', verified:'توثيق', pricing:'تعديل الرسوم', access:'تعديل صلاحيات الميزات', coupon:'كوبون', limits:'حدود الملفات', email_config:'إعداد الإيميل', nid:'أرقام قومية', perm:'صلاحيات مشتركين' };
+const AUDIT_LABELS = { account_cards:'تعديل نصوص كروت الحسابات', site:'إضافة موقع حضور', book:'إضافة كتاب', fileDel:'حذف ملف', filePurge:'تنظيف ملفات قديمة', remind:'تذكير مشرفين خاملين', acctChange:'تغيير نوع/حالة حساب', acctBulk:'تغيير جماعي للحسابات', ticket:'رد على تذكرة', broadcast:'إشعار مستهدف', control:'تعديل التحكم الشامل', backup:'نسخة احتياطية', perm:'صلاحيات أدوات', confirm_payment:'تأكيد دفع', approve:'اعتماد حساب', suspend:'إيقاف حساب', promote:'ترقية حساب', link_office:'ربط مشرف بالإدارة', assign:'ربط حسابات بمشرف', save_user:'تعديل مستخدم', expert:'شارة خبير', verified:'توثيق', pricing:'تعديل الرسوم', access:'تعديل صلاحيات الميزات', coupon:'كوبون', limits:'حدود الملفات', email_config:'إعداد الإيميل', nid:'أرقام قومية', perm:'صلاحيات مشتركين' };
 async function loadAudit(){
   const el = document.getElementById('audit-list'); if(!el) return;
   el.innerHTML = 'جاري التحميل...';
@@ -2318,6 +2334,39 @@ async function saveLimits(){
 }
 async function loadEmailConfig(){
   try{ const d = await db.collection('siteSettings').doc('emailConfig').get(); document.getElementById('set-notify-tpl').value = d.exists ? (d.data().notifyTemplateId || '') : ''; }catch(e){}
+}
+const ACCCARD_DEFAULTS = {
+  student_teacher:   { name:'طالب معلم', title:'طالب معلم', desc:'للطلاب في مرحلة التربية العملية: تحضير، تدريب، ملف إنجاز، وزيارات إشراف وحضور.', paid:true },
+  non_edu_teacher:   { name:'معلم غير تربوي', title:'معلم غير تربوي', desc:'لمن يدرّس ويريد أدوات التحضير والاختبارات ومجتمع المعلمين.', paid:true },
+  supervisor:        { name:'إشراف أكاديمي / معلم خبير', title:'إشراف أكاديمي / معلم خبير', desc:'متابعة المتدربين: زيارات وتقارير وتكاليف واجتماعات، وتفعيل الحضور للطلاب التابعين لك.', label:'مجاني' },
+  office:            { name:'الإدارة', title:'الإدارة', desc:'متابعة المشرفين، تقارير شهرية، وتفعيل الحضور الأكاديمي لهم.', label:'مجاني' }
+};
+async function loadAccountCards(){
+  let d = {}; try{ const x = await db.collection('siteSettings').doc('accountCards').get(); d = x.exists ? x.data() : {}; }catch(e){}
+  const f = document.getElementById('acccards-form'); if(!f) return;
+  const inp = (id, label, val, ph, area) => `<div class="field"><label>${label}</label>${area ? `<textarea id="${id}" rows="2" placeholder="${escapeHtml(ph)}">${escapeHtml(val||'')}</textarea>` : `<input type="text" id="${id}" value="${escapeHtml(val||'')}" placeholder="${escapeHtml(ph)}">`}</div>`;
+  f.innerHTML = Object.keys(ACCCARD_DEFAULTS).map(k => { const D = ACCCARD_DEFAULTS[k], o = d[k] || {};
+    return `<div style="border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px;"><b>${D.name}</b>
+      ${inp('acccard-title-'+k, 'اسم الكارت', o.title, D.title)}
+      ${inp('acccard-desc-'+k, 'الوصف', o.desc, D.desc, true)}
+      ${D.paid ? inp('acccard-fmt-'+k, 'شكل السعر (استخدم {fee})', o.priceFmt, '{fee} جنيه — مرة واحدة') + inp('acccard-free-'+k, 'نص المجاني (لما الرسوم صفر)', o.freeLabel, 'مجاني') : inp('acccard-label-'+k, 'النص الجانبي', o.label, D.label)}
+    </div>`; }).join('');
+}
+async function saveAccountCards(){
+  const st = document.getElementById('acccards-status'), v = id => (document.getElementById(id).value || '').trim(), data = {};
+  Object.keys(ACCCARD_DEFAULTS).forEach(k => { const D = ACCCARD_DEFAULTS[k];
+    data[k] = { title: v('acccard-title-'+k), desc: v('acccard-desc-'+k) };
+    if(D.paid){ data[k].priceFmt = v('acccard-fmt-'+k); data[k].freeLabel = v('acccard-free-'+k); } else { data[k].label = v('acccard-label-'+k); } });
+  try{ await db.collection('siteSettings').doc('accountCards').set(data); audit('account_cards', '', '', 'تعديل نصوص كروت الحسابات'); st.className = 'status ok'; st.textContent = '✓ اتحفظ — بتظهر في الصفحة الرئيسية فورًا.'; }
+  catch(err){ st.className = 'status err'; st.textContent = 'حصل خطأ: ' + err.message; }
+}
+async function loadVerifyMode(){
+  try{ const d = await db.collection('siteSettings').doc('emailConfig').get(); document.getElementById('set-verify-mode').value = (d.exists && d.data().verifyMode === 'off') ? 'off' : 'required'; }catch(e){}
+}
+async function saveVerifyMode(){
+  const st = document.getElementById('verifymode-status'), v = document.getElementById('set-verify-mode').value === 'off' ? 'off' : 'required';
+  try{ await db.collection('siteSettings').doc('emailConfig').set({ verifyMode: v, updatedMs: Date.now() }, { merge: true }); audit('email_config', '', '', v === 'off' ? 'إيقاف تأكيد الإيميل عند التسجيل' : 'تفعيل تأكيد الإيميل عند التسجيل'); st.className = 'status ok'; st.textContent = '✓ اتحفظ.'; }
+  catch(err){ st.className = 'status err'; st.textContent = 'حصل خطأ: ' + err.message; }
 }
 async function saveEmailConfig(){
   const st = document.getElementById('emailcfg-status'), v = document.getElementById('set-notify-tpl').value.trim();
