@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""يبني صفحة /covers من ملفات covers/img/001.jpg ... 150.jpg"""
+"""يبني صفحة /research من ملفات research/Img/001.jpg ... 150.jpg"""
 import json, os
 HERE=os.path.dirname(os.path.abspath(__file__))
 SHAPES=['المزدوج','الأقواس','الخطّ والزوايا','الشريطان','المستديرة','المعيّنات','الكلاسيكي','المتقطّع','الزوايا الثقيلة','الموجة',
@@ -179,6 +179,13 @@ document.querySelectorAll('.cv-sec').forEach(function(sec){
   grid.appendChild(row);
 });
 document.querySelector('.cv-x').addEventListener('click',function(){dlg.close();history.replaceState(null,'',location.pathname);});
+var IMG_ALTS=['/research/Img/','../research/Img/','img/','Img/'];
+document.querySelectorAll('.cv-item img').forEach(function(im){
+  im.addEventListener('error',function(){
+    var i=parseInt(im.dataset.a||'0',10);
+    while(i<IMG_ALTS.length){ var u=IMG_ALTS[i]+im.dataset.n+'.jpg'; i++; if(im.src.indexOf(u.replace(/^\//,''))===-1){ im.dataset.a=String(i); im.src=u; return; } }
+  });
+});
 function openFromHash(){const h=(location.hash||'').replace('#','');const b=document.querySelector('.cv-item[data-n="'+h+'"]');if(b)b.click();}
 window.addEventListener('load',openFromHash);
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
@@ -189,8 +196,8 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 secs=[]
 for g in groups:
     items='\n'.join(
-        '      <button class="cv-item" type="button" data-n="%d" data-shape="%s" data-color="%s" aria-label="غلاف رقم %d: %s بلون %s">\n        <img src="img/%03d.jpg" alt="غلاف رقم %d: شكل %s بلون %s" loading="lazy" decoding="async">\n        <span class="cv-cap"><b>%s</b> · %s</span>\n      </button>'%(
-            c['n'],c['shape'],c['color'],c['n'],c['shape'],c['color'],c['n'],c['n'],c['shape'],c['color'],ar(c['n']),c['color'])
+        '      <button class="cv-item" type="button" data-n="%d" data-shape="%s" data-color="%s" aria-label="غلاف رقم %d: %s بلون %s">\n        <img src="Img/%03d.jpg" data-n="%03d" alt="غلاف رقم %d: شكل %s بلون %s" loading="lazy" decoding="async">\n        <span class="cv-cap"><b>%s</b> · %s</span>\n      </button>'%(
+            c['n'],c['shape'],c['color'],c['n'],c['shape'],c['color'],c['n'],c['n'],c['n'],c['shape'],c['color'],ar(c['n']),c['color'])
         for c in g['items'])
     secs.append('  <section class="cv-sec">\n    <div class="cv-sec-head"><h2>الشكل %s: %s</h2><span class="cv-range">من %s إلى %s</span></div>\n    <div class="cv-grid">\n%s\n    </div>\n  </section>'%(
         ar(g['sn']),g['name'],ar(g['items'][0]['n']),ar(g['items'][-1]['n']),items))
