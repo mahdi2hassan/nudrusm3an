@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/covers", "destination": "/research/", "permanent": false },
+    { "source": "/covers.html", "destination": "/research/", "permanent": false },
+    { "source": "/covers/:path*", "destination": "/research/", "permanent": false },
+    { "source": "/gallery", "destination": "/research/", "permanent": false },
+    { "source": "/gallery.html", "destination": "/research/", "permanent": false },
+    { "source": "/aghlaf", "destination": "/research/", "permanent": false },
+    { "source": "/Research", "destination": "/research/", "permanent": false },
+    { "source": "/Research/:path*", "destination": "/research/:path*", "permanent": false },
+    { "source": "/research/request", "destination": "/research/request.html", "permanent": false },
+    { "source": "/research/templates", "destination": "/research/templates.html", "permanent": false }
+  ]
+}
