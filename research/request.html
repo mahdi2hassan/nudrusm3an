@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<title>طلب غلاف بحث — نُدرس معًا</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1B2A41;--ink-soft:#3A4B66;--paper:#FBF8F2;--paper-dim:#F1ECE1;--brick:#B8532E;--gold:#C79A2B;--line:#E4DDD0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Almarai',sans-serif;background:var(--paper);color:var(--ink);}
+  h1,h2,h3{font-family:'Cairo',sans-serif;}
+  .top{background:var(--ink);color:#fff;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
+  .brand{font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;color:#fff;text-decoration:none;}
+  .brand span{color:var(--gold);}
+  .links{display:flex;gap:8px;flex-wrap:wrap;}
+  .links a{color:#fff;text-decoration:none;font-size:12.5px;border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:20px;}
+  .wrap{max-width:720px;margin:0 auto;padding:26px 16px 60px;}
+  h1{font-size:25px;line-height:1.4;text-align:center;}
+  .lead{color:var(--ink-soft);font-size:14px;line-height:1.9;text-align:center;margin-top:10px;}
+  .rule{width:60px;height:4px;background:var(--brick);border-radius:2px;margin:16px auto 22px;}
+  form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:grid;gap:14px;}
+  label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;font-family:'Cairo',sans-serif;}
+  label .opt{font-weight:400;color:var(--ink-soft);font-size:12px;}
+  input,textarea,select{width:100%;font-family:'Almarai',sans-serif;font-size:14.5px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);}
+  textarea{min-height:70px;resize:vertical;}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .row{display:grid;gap:14px;}
+  @media(min-width:620px){.row.two{grid-template-columns:1fr 1fr;}}
+  .send{display:block;text-align:center;text-decoration:none;background:#1f7a3d;color:#fff;font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;padding:15px;border-radius:10px;border:0;width:100%;cursor:pointer;}
+  .send[aria-disabled="true"]{background:#9fb3a6;cursor:not-allowed;}
+  .hint{font-size:12.5px;color:var(--ink-soft);line-height:1.8;text-align:center;}
+  .prev{background:var(--paper-dim);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.95;white-space:pre-wrap;color:var(--ink);border:1px dashed var(--line);}
+  .prev b{display:block;font-family:'Cairo',sans-serif;font-size:13px;margin-bottom:8px;color:var(--ink-soft);}
+  .note{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:26px;line-height:1.9;}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">نُدرس <span>معًا</span></a>
+  <nav class="links">
+    <a href="index.html">الأغلفة</a>
+    <a href="templates.html">نماذج جاهزة</a>
+    <a href="../">المنصة</a>
+  </nav>
+</header>
+<div class="wrap">
+  <h1>طلب غلاف بحث</h1>
+  <p class="lead">اكتب بيانات بحثك، واختار رقم الغلاف لو عارف رقمه، والزرار هيجهّز لك رسالة واتساب كاملة للمستر مهدي — من غير ما تكتب حاجة تاني.</p>
+  <div class="rule"></div>
+
+  <form id="f" autocomplete="on">
+    <div class="row two">
+      <div>
+        <label for="num">رقم الغلاف <span class="opt">(لو مش عارفه سيبه فاضي)</span></label>
+        <input id="num" name="num" type="number" min="1" max="150" inputmode="numeric" placeholder="مثال: 101">
+      </div>
+      <div>
+        <label for="year">العام الدراسي</label>
+        <input id="year" name="year" type="text" placeholder="2026 / 2027">
+      </div>
+    </div>
+
+    <div>
+      <label for="title">عنوان البحث</label>
+      <textarea id="title" name="title" placeholder="اكتب عنوان البحث زي ما هيطلع على الغلاف بالظبط"></textarea>
+    </div>
+
+    <div class="row two">
+      <div>
+        <label for="researcher">إعداد الباحث</label>
+        <input id="researcher" name="researcher" type="text" placeholder="الاسم بالكامل">
+      </div>
+      <div>
+        <label for="grade">الصف / الفرقة والتخصص</label>
+        <input id="grade" name="grade" type="text" placeholder="الطالب بالفرقة الرابعة – تخصص ...">
+      </div>
+    </div>
+
+    <div class="row two">
+      <div>
+        <label for="sup">إشراف</label>
+        <input id="sup" name="sup" type="text" placeholder="د/ ...">
+      </div>
+      <div>
+        <label for="college">الكلية والجامعة</label>
+        <input id="college" name="college" type="text" placeholder="كلية التربية — جامعة بني سويف">
+      </div>
+    </div>
+
+    <div>
+      <label for="extra">أي ملاحظة زيادة <span class="opt">(اختياري)</span></label>
+      <input id="extra" name="extra" type="text" placeholder="مثال: عايز اللون ذهبي، أو مستعجل">
+    </div>
+
+    <div class="prev" id="prev"><b>الرسالة اللي هتتفتح في واتساب</b><span id="prevtext"></span></div>
+
+    <a class="send" id="send" href="#" target="_blank" rel="noreferrer" aria-disabled="true">أرسل الطلب على واتساب</a>
+    <p class="hint">مفيش أي بيانات بتتحفظ على السيرفر. اللي بتكتبه بيتحفظ في متصفحك بس (عشان ما تكتبهوش تاني)، والرسالة بتروحلك في واتساب قبل ما تبعتها.</p>
+  </form>
+  <p class="note">الغلاف بيتعمل بعد تأكيد البيانات مع المستر مهدي، وبياخد عنوان البحث واسم الباحث والمشرف والكلية والعام الدراسي.</p>
+</div>
+<script>
+var WA='201007586279';
+var F=['num','title','researcher','grade','sup','college','year','extra'];
+var $=function(id){return document.getElementById(id);};
+function val(id){return ($(id).value||'').trim();}
+function build(){
+  var lines=['السلام عليكم مستر مهدي، عايز أطلب غلاف بحث.'];
+  if(val('num')) lines.push('رقم الغلاف: '+val('num'));
+  else lines.push('رقم الغلاف: محتاج ترشيح');
+  if(val('title')) lines.push('عنوان البحث: '+val('title'));
+  if(val('researcher')) lines.push('إعداد: '+val('researcher'));
+  if(val('grade')) lines.push(val('grade'));
+  if(val('sup')) lines.push('إشراف: '+val('sup'));
+  if(val('college')) lines.push(val('college'));
+  if(val('year')) lines.push('العام الدراسي: '+val('year'));
+  if(val('extra')) lines.push('ملاحظة: '+val('extra'));
+  return lines.join('\n');
+}
+function refresh(){
+  var txt=build();
+  $('prevtext').textContent=txt;
+  var ok=val('title').length>3 && val('researcher').length>2;
+  $('send').setAttribute('aria-disabled',ok?'false':'true');
+  $('send').href=ok?('https://wa.me/'+WA+'?text='+encodeURIComponent(txt)):'#';
+  try{localStorage.setItem('nm_cover_request',JSON.stringify({num:val('num'),title:val('title'),researcher:val('researcher'),grade:val('grade'),sup:val('sup'),college:val('college'),year:val('year'),extra:val('extra')}));}catch(e){}
+}
+function restore(){
+  try{
+    var d=JSON.parse(localStorage.getItem('nm_cover_request')||'{}');
+    F.forEach(function(k){ if(d[k]&&$(k)) $(k).value=d[k]; });
+  }catch(e){}
+  var q=new URLSearchParams(location.search);
+  if(q.get('n')) $('num').value=q.get('n');
+  if(location.hash && /^#\d+$/.test(location.hash)) $('num').value=location.hash.slice(1);
+  if(!$('year').value) $('year').value='2026 / 2027';
+}
+restore();
+F.forEach(function(k){ $(k).addEventListener('input',refresh); });
+refresh();
+$('send').addEventListener('click',function(e){ if(this.getAttribute('aria-disabled')==='true'){ e.preventDefault(); alert('اكتب عنوان البحث واسم الباحث الأول.'); } });
+</script>
+</body>
+</html>
