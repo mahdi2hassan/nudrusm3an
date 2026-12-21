@@ -823,6 +823,12 @@ button { font-family: inherit; }
 }
 .batch-stats { display: flex; gap: 7px; margin-top: 11px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .batch-stats::-webkit-scrollbar { display: none; }
+@media (max-width: 719px) {
+  .batch-stats {
+    -webkit-mask-image: linear-gradient(to left, #000 0 92%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 0 92%, transparent 100%);
+  }
+}
 .batch-stats .stat { flex: 1 0 96px; }
 @media (min-width: 720px) { .batch-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); overflow: visible; } }
 .stat { padding: 9px 11px; border-radius: var(--r-md); background: var(--surface-3); border: 1px solid var(--line); }
@@ -1032,6 +1038,78 @@ button { font-family: inherit; }
   .bento { grid-template-columns: 1fr; }
 }
 
+
+/* ============================ SCAN (OCR) ============================ */
+.scan-bar { display: flex; align-items: center; gap: 10px; margin-top: 11px; flex-wrap: wrap; }
+.scan-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: 12px;
+  border: 1.5px solid rgba(240, 192, 64, .40);
+  background: rgba(240, 192, 64, .13);
+  color: var(--gold-3); font-family: inherit; font-weight: 800; font-size: .76rem;
+  cursor: pointer; transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.scan-btn:hover { background: rgba(240, 192, 64, .22); border-color: var(--gold); }
+.scan-btn svg { width: 15px; height: 15px; }
+.scan-btn.is-busy { opacity: .55; pointer-events: none; }
+.scan-status { flex: 1 1 190px; min-width: 0; font-size: .7rem; line-height: 1.55; color: rgba(255, 255, 255, .52); }
+.scan-status:empty { display: none; }
+.share-note { margin: 8px 0 0; font-size: .74rem; color: var(--accent-text); font-weight: 700; }
+#shareOut { padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(240, 192, 64, .3); word-break: break-all; user-select: all; -webkit-user-select: all; }
+
+/* ============================ CHARTS ============================ */
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+@media (max-width: 860px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-card { padding: 12px 13px; }
+.chart-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .78rem; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+.chart-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.chart-row:last-child { margin-bottom: 0; }
+.chart-lbl { flex: 0 0 92px; font-size: .72rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart-track { flex: 1 1 auto; height: 9px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.chart-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.chart-n { flex: 0 0 24px; font-size: .7rem; color: var(--muted); text-align: left; }
+
+/* ============================ SERVICES ============================ */
+.svc-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.svc-search {
+  flex: 1 1 240px; min-width: 0; padding: 10px 12px; border-radius: 12px;
+  border: 1.5px solid var(--line-2); background: var(--surface-2); color: var(--ink);
+  font-family: inherit; font-size: .85rem; font-weight: 600;
+}
+.svc-search:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 192, 64, .15); }
+.svc-chips {
+  display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 3px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to left, #000 0 90%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0 90%, transparent 100%);
+}
+.svc-chips::-webkit-scrollbar { display: none; }
+.svc-chip {
+  flex: 0 0 auto; padding: 6px 11px; border-radius: 99px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2);
+  font-family: inherit; font-weight: 700; font-size: .74rem; cursor: pointer;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.svc-chip:hover { border-color: var(--gold); color: var(--ink); }
+.svc-chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-2), var(--gold)); border-color: var(--gold); color: #1a0d00; }
+.svc-chip .mono { opacity: .7; font-size: .66rem; }
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 9px; }
+@media (max-width: 600px) { .svc-grid { grid-template-columns: 1fr; } }
+.svc-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 13px;
+  border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  text-decoration: none; color: inherit; box-shadow: var(--shadow-1);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.svc-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: var(--shadow-2); }
+.svc-card:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+.svc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.svc-name { font-size: .86rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.svc-arrow { flex: 0 0 auto; width: 15px; height: 15px; color: var(--gold); margin-top: 2px; }
+.svc-desc { font-size: .76rem; color: var(--muted); line-height: 1.6; }
+.svc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 1px; }
+.svc-tag { font-size: .64rem; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); padding: 2px 7px; border-radius: 99px; }
+.svc-host { font-size: .64rem; color: var(--muted); direction: ltr; unicode-bidi: embed; }
+
 /* ============================ PRINT ============================ */
 @media print {
   .topbar, .rail, .dock, .site-footer, .examples-wrap, .seg-details,
@@ -1110,6 +1188,10 @@ button { font-family: inherit; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 1 3 18.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 0 21 18.5z"/></svg>
     <span data-t="nav.guide">الدليل</span>
   </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="services" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+    <span data-t="nav.services">خدمات</span>
+  </button>
 </nav>
 
 <!-- ================= MOBILE DOCK ================= -->
@@ -1138,6 +1220,10 @@ button { font-family: inherit; }
   <button type="button" class="nav-btn" role="tab" data-ws="guide" aria-selected="false" aria-label="الدليل" data-ta="aria-label:nav.guide">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 1 3 18.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 0 21 18.5z"/></svg>
     <span data-t="nav.guide">الدليل</span>
+  </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="services" aria-selected="false" aria-label="خدمات مصرية" data-ta="aria-label:nav.services">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+    <span data-t="nav.services">خدمات</span>
   </button>
 </nav>
 
@@ -1174,6 +1260,17 @@ button { font-family: inherit; }
           <span data-t="meta.convert">تحويل تلقائي للأرقام العربية (٠-٩) إلى (0-9)</span>
         </div>
       </div>
+
+      <div class="scan-bar">
+        <button type="button" class="scan-btn" id="mainScanBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8A1.5 1.5 0 0 1 9.9 3.5h4.2a1.5 1.5 0 0 1 1.3.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
+          <span data-t="scan.btn">اقرأ الرقم من صورة</span>
+        </button>
+        <span class="scan-status" id="scanStatus" data-t="scan.hint">صوّر الأرقام قريبة وبإضاءة كويسة. الصورة بتتعالج جوّه المتصفح ومش بتتبعت لأي مكان.</span>
+        <input type="file" id="scanInput" accept="image/*" capture="environment" hidden />
+      </div>
+
+      <p class="share-note hidden" id="shareNote"></p>
 
       <div class="examples-wrap">
         <div class="examples-title"><span data-t="examples.title">أمثلة جاهزة للتجربة</span><span data-t="examples.note">(أرقام وهمية بالكامل، لا تخص أي شخص)</span></div>
@@ -1267,11 +1364,13 @@ button { font-family: inherit; }
       <div class="batch-actions">
         <button type="button" class="btn-primary" id="batchRun" data-t="batch.run">حلّل الدفعة</button>
         <button type="button" class="btn-secondary" id="batchCsv" data-t="batch.csv">تنزيل CSV</button>
+        <button type="button" class="btn-secondary" id="batchXlsx" data-t="batch.xlsx">تنزيل Excel</button>
         <button type="button" class="btn-secondary" id="batchCopyBad" data-t="batch.copyBad">نسخ الأرقام الناقصة</button>
       </div>
       <div class="batch-stats" id="batchStats"></div>
     </div>
 
+    <div id="batchCharts"></div>
     <div id="batchTableWrap"></div>
   </section>
 
@@ -1458,6 +1557,28 @@ button { font-family: inherit; }
       </div>
     </div>
   </section>
+  <!-- ================= 7. EGYPTIAN SERVICES ================= -->
+  <section id="ws-services" class="hidden" aria-label="خدمات مصرية" data-ta="aria-label:nav.services">
+    <div class="sec-head">
+      <div>
+        <h1 data-t="svc.title">خدمات مصرية</h1>
+        <p data-t="svc.sub">روابط رسمية بتفتح على موقع الجهة نفسه في تاب جديد. كل رابط هنا اتفحص فعليًا قبل ما يتحط، ومفيش أي طلب بيتبعت من الصفحة دي.</p>
+      </div>
+      <div class="sec-actions">
+        <span class="pill is-accent mono" id="svcCount">0</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="svc-toolbar">
+        <input type="search" id="svcSearch" class="svc-search" placeholder="ابحث باسم الخدمة أو الجهة…" aria-label="بحث في الخدمات" data-ta="placeholder:svc.ph;aria-label:svc.searchAria" />
+      </div>
+      <div class="svc-chips" id="svcChips"></div>
+    </div>
+
+    <div class="svc-grid" id="svcList" style="margin-top: 11px;"></div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -1630,6 +1751,14 @@ button { font-family: inherit; }
     'serial.p1': ['هو مجموعة الحروف والأرقام الإنجليزية الصغيرة الموجودة أسفل الصورة الشخصية على وش البطاقة. هو ليس جزءًا من الـ 14 رقمًا الخاصة بالرقم القومي.', 'It is the small set of Latin letters and digits printed below the photo on the front of the card. It is not part of the 14-digit national ID.'],
     'serial.p2': ['يتغيّر هذا الكود في كل مرة تُصدر أو تجدّد فيها البطاقة أو تستخرج بدل فاقد. لذلك تطلبه البنوك ومنصة مصر الرقمية بجانب الرقم القومي كطبقة تأكيد إضافية على أنك تحمل أحدث نسخة سارية من البطاقة.', 'This code changes every time the card is issued, renewed or replaced. That is why banks and the Digital Egypt platform ask for it alongside the national ID, as extra proof that you hold the latest valid card.'],
 
+    'nav.services': ['خدمات', 'Services'],
+    'svc.title': ['خدمات مصرية', 'Egyptian services'],
+    'svc.sub': ['روابط رسمية بتفتح على موقع الجهة نفسه في تاب جديد. كل رابط هنا اتفحص فعليًا قبل ما يتحط، ومفيش أي طلب بيتبعت من الصفحة دي.', 'Official links that open the authority\'s own site in a new tab. Every link here was actually checked before it went in, and nothing is sent from this page.'],
+    'svc.ph': ['ابحث باسم الخدمة أو الجهة…', 'Search a service or authority…'],
+    'svc.searchAria': ['بحث في الخدمات', 'Search services'],
+    'scan.btn': ['اقرأ الرقم من صورة', 'Read the number from a photo'],
+    'scan.hint': ['صوّر الأرقام قريبة وبإضاءة كويسة. الصورة بتتعالج جوّه المتصفح ومش بتتبعت لأي مكان.', 'Shoot the digits close up in good light. The image is processed in your browser and never uploaded.'],
+    'batch.xlsx': ['تنزيل Excel', 'Download Excel'],
     'footer.text': [APP.ar + ' — تحليل محلي 100% داخل متصفحك. الفحص يثبت السلامة التركيبية والرياضية فقط ولا يغني عن التحقق الرسمي من السجل المدني.', APP.en + ' — 100% local analysis in your browser. This check proves structural and mathematical validity only and does not replace official Civil Registry verification.'],
     'footer.credit': ['مبني على أداة هويّة مفتوحة المصدر', 'Built on the open-source Hawiyya tool'],
     'keys.title': ['اختصارات لوحة المفاتيح', 'Keyboard shortcuts']
@@ -2025,7 +2154,7 @@ button { font-family: inherit; }
   /* ------------------------------------------------------------------ */
   /* 6. WORKSPACE NAVIGATION (glass rail + mobile dock)                   */
   /* ------------------------------------------------------------------ */
-  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide'];
+  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide', 'services'];
 
   function moveIndicator(navId, indId) {
     var nav = document.getElementById(navId);
@@ -2081,6 +2210,7 @@ button { font-family: inherit; }
       drawStudioCanvas();
     }
     if (ws === 'guide') renderGovGrid();
+    if (ws === 'services') renderServices();
     if (ws === 'builder') initBuilder();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -2407,8 +2537,10 @@ button { font-family: inherit; }
         '<button type="button" class="btn-primary" id="actGoStudio">' + t('إنشاء بطاقة PNG', 'Create PNG card') + '</button>' +
         '<button type="button" class="btn-secondary" id="actGoCompare">' + t('مقارنة هذا الرقم برقم آخر', 'Compare with another ID') + '</button>' +
         '<button type="button" class="btn-secondary" id="actCopySummary">' + t('نسخ الملخص النصي', 'Copy text summary') + '</button>' +
+        '<button type="button" class="btn-secondary" id="actShareLink" title="' + t('رابط يفتح الصفحة والرقم محلّل جاهز', 'A link that opens the page with this ID analysed') + '">' + t('نسخ رابط المشاركة', 'Copy share link') + '</button>' +
         '<button type="button" class="btn-secondary" id="actPrint">' + t('طباعة / PDF', 'Print / PDF') + '</button>' +
       '</div>' +
+      '<p class="share-note hidden" id="shareOut" dir="ltr"></p>' +
 
       '<p class="disclaimer-note">' + t('هذا التحقق تركيبي ورياضي فقط ولا يثبت تسجيل الرقم فعليًا في السجل المدني.', 'This check is structural and mathematical only; it does not prove the ID is registered with the Civil Registry.') + '</p>';
 
@@ -2743,7 +2875,7 @@ button { font-family: inherit; }
     var males = state.batchRows.filter(function (r) { return r.res && r.res.isMale; }).length;
     var females = state.batchRows.filter(function (r) { return r.res && !r.res.isMale; }).length;
     var ages = state.batchRows.filter(function (r) { return r.res && r.res.age; }).map(function (r) { return r.res.age.years; });
-    var ageTxt = ages.length ? Math.min.apply(null, ages) + '–' + Math.max.apply(null, ages) : '—';
+    var ageTxt = ages.length ? '<bdi dir="ltr">' + Math.min.apply(null, ages) + '–' + Math.max.apply(null, ages) + '</bdi>' : '—';
 
     batchStats.innerHTML = total ? (
       '<div class="stat"><div class="stat-n">' + total + '</div><div class="stat-l">' + t('إجمالي', 'Total') + '</div></div>' +
@@ -2789,6 +2921,8 @@ button { font-family: inherit; }
         switchWorkspace('analyzer');
       });
     });
+
+    renderBatchCharts();
   }
 
   document.getElementById('batchRun').addEventListener('click', runBatch);
@@ -2797,11 +2931,13 @@ button { font-family: inherit; }
     batchStats.innerHTML = '';
     batchTableWrap.innerHTML = '';
     state.batchRows = [];
+    renderBatchCharts();
   });
   document.getElementById('batchSample').addEventListener('click', function () {
     batchInput.value = QUICK_EXAMPLES.map(function (e) { return e.id; }).join('\n');
     runBatch();
   });
+  document.getElementById('batchXlsx').addEventListener('click', exportBatchXlsx);
   document.getElementById('batchCsv').addEventListener('click', function () {
     if (!state.batchRows.length) { showToast(t('مفيش بيانات للتصدير', 'Nothing to export')); return; }
     var head = ['id', 'status', 'birth_gregorian', 'birth_hijri', 'age_years', 'age_months', 'age_days', 'governorate', 'gov_code', 'gender', 'serial', 'check_entered', 'check_expected'];
@@ -2822,7 +2958,7 @@ button { font-family: inherit; }
     var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'hawiyya-batch.csv';
+    a.download = 'shafra-batch.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     showToast(t('تم تنزيل ملف CSV', 'CSV downloaded'));
@@ -3206,7 +3342,7 @@ button { font-family: inherit; }
 
   document.getElementById('stDownloadBtn').addEventListener('click', function () {
     var a = document.createElement('a');
-    a.download = 'hawiyya-card-' + state.studio.size + '.png';
+    a.download = 'shafra-card-' + state.studio.size + '.png';
     a.href = studioCanvas.toDataURL('image/png');
     document.body.appendChild(a);
     a.click();
@@ -3289,11 +3425,631 @@ button { font-family: inherit; }
     });
   }
 
+
+  /* ------------------------------------------------------------------ */
+  /* 16. SHARE LINK WITH THE ID                                           */
+  /* ------------------------------------------------------------------ */
+  function shareUrlFor(id) {
+    var base = location.href.split('#')[0].split('?')[0];
+    return base + '?id=' + id;
+  }
+
+  function initShareLink() {
+    var host = document.getElementById('analyzerResults');
+    if (!host) return;
+    host.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('#actShareLink') : null;
+      if (!btn) return;
+      var id = state.mainId;
+      if (!id || id.length !== 14) return;
+      var url = shareUrlFor(id);
+      var out = document.getElementById('shareOut');
+      if (out) { out.textContent = url; out.classList.remove('hidden'); }
+      copyText(url, t('تم نسخ رابط فيه الرقم — أي حد يفتحه يلاقي التحليل جاهز', 'Link copied — anyone who opens it sees the analysis ready'));
+    });
+  }
+
+  function bootSharedId() {
+    var m = /[?&]id=([0-9]{14})(?:&|$)/.exec(location.search || '');
+    if (!m) return;
+    setMainValue(m[1]);
+    var note = document.getElementById('shareNote');
+    if (note) {
+      note.textContent = t('الرقم ده جاي من رابط مشاركة.', 'This ID came from a shared link.');
+      note.classList.remove('hidden');
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 17. REAL XLSX EXPORT (no libraries)                                  */
+  /* ------------------------------------------------------------------ */
+  function crc32(u8) {
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) {
+      crc ^= u8[i];
+      for (var k = 0; k < 8; k++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function zipStore(files) {
+    var enc = new TextEncoder();
+    var parts = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var nameB = enc.encode(f.name);
+      var data = f.data;
+      var crc = crc32(data);
+      var lh = new Uint8Array(30 + nameB.length);
+      var dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true);
+      dv.setUint16(4, 20, true);
+      dv.setUint16(6, 0x0800, true);
+      dv.setUint16(8, 0, true);
+      dv.setUint16(10, 0, true);
+      dv.setUint16(12, 0, true);
+      dv.setUint32(14, crc, true);
+      dv.setUint32(18, data.length, true);
+      dv.setUint32(22, data.length, true);
+      dv.setUint16(26, nameB.length, true);
+      dv.setUint16(28, 0, true);
+      lh.set(nameB, 30);
+      parts.push(lh, data);
+
+      var ch = new Uint8Array(46 + nameB.length);
+      var cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameB, 46);
+      central.push(ch);
+      offset += lh.length + data.length;
+    });
+    var cdSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [eocd]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+
+  function xmlEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function colName(n) {
+    var s = '';
+    while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+
+  function sheetXml(rows) {
+    var body = rows.map(function (row, ri) {
+      var cells = row.map(function (val, ci) {
+        var ref = colName(ci + 1) + (ri + 1);
+        if (val === null || val === undefined || val === '') return '<c r="' + ref + '"/>';
+        if (typeof val === 'number' && isFinite(val)) return '<c r="' + ref + '"><v>' + val + '</v></c>';
+        return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(val) + '</t></is></c>';
+      }).join('');
+      return '<row r="' + (ri + 1) + '">' + cells + '</row>';
+    }).join('');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="16"/>' +
+      '<sheetData>' + body + '</sheetData></worksheet>';
+  }
+
+  function buildXlsxBlob(rows, sheetName) {
+    var enc = new TextEncoder();
+    var files = [
+      { name: '[Content_Types].xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>') },
+      { name: '_rels/.rels', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') },
+      { name: 'xl/workbook.xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + xmlEsc(sheetName || 'Sheet1') + '" sheetId="1" r:id="rId1"/></sheets></workbook>') },
+      { name: 'xl/_rels/workbook.xml.rels', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>') },
+      { name: 'xl/styles.xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>') },
+      { name: 'xl/worksheets/sheet1.xml', data: enc.encode(sheetXml(rows)) }
+    ];
+    return zipStore(files);
+  }
+
+  function downloadBlob(blob, filename) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  function exportBatchXlsx() {
+    if (!state.batchRows.length) { showToast(t('مفيش بيانات للتصدير', 'Nothing to export')); return; }
+    var rows = [[
+      '#', t('الرقم', 'ID'), t('الحالة', 'Status'), t('الميلاد (ميلادي)', 'Birth (Gregorian)'),
+      t('الميلاد (هجري)', 'Birth (Hijri)'), t('العمر بالسنين', 'Age years'), t('بالشهور', 'Months'),
+      t('بالأيام', 'Days'), t('المحافظة', 'Governorate'), t('كود المحافظة', 'Gov code'),
+      t('النوع', 'Gender'), t('التسلسل', 'Serial'), t('رقم التحقق', 'Check digit')
+    ]];
+    state.batchRows.forEach(function (row, i) {
+      var r = row.res;
+      rows.push([
+        i + 1,
+        row.raw,
+        !r ? t('ناقص', 'Incomplete') : (r.isFullyValid ? t('سليم', 'Valid') : t('فيه مشكلة', 'Failing')),
+        r && r.dateValid ? r.gregNum : '',
+        r && r.dateValid ? r.hijriText : '',
+        r && r.age ? r.age.years : '',
+        r && r.age ? r.age.months : '',
+        r && r.age ? r.age.days : '',
+        r && r.gov ? govName(r.gov) : '',
+        r ? r.govCode : '',
+        r ? r.genderLabel : '',
+        r ? r.serial : '',
+        r ? r.enteredCheck : ''
+      ]);
+    });
+    var blob = buildXlsxBlob(rows, t('الدفعة', 'Batch'));
+    downloadBlob(blob, 'shafra-batch.xlsx');
+    showToast(t('تم تنزيل ملف Excel', 'Excel file downloaded'));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 18. BATCH CHARTS (governorates + ages)                               */
+  /* ------------------------------------------------------------------ */
+  function renderBatchCharts() {
+    var el = document.getElementById('batchCharts');
+    if (!el) return;
+    var rows = state.batchRows.filter(function (r) { return r.res && r.res.dateValid; });
+    if (!rows.length) { el.innerHTML = ''; return; }
+
+    var govCount = {};
+    rows.forEach(function (r) {
+      var k = r.res.gov ? govName(r.res.gov) : t('كود ', 'code ') + r.res.govCode;
+      govCount[k] = (govCount[k] || 0) + 1;
+    });
+    var govs = Object.keys(govCount).map(function (k) { return { k: k, n: govCount[k] }; })
+      .sort(function (a, b) { return b.n - a.n || (a.k < b.k ? -1 : 1); }).slice(0, 8);
+
+    var bucketOrder = [];
+    var buckets = {};
+    rows.forEach(function (r) {
+      var a = r.res.age ? r.res.age.years : 0;
+      var b = Math.floor(a / 10) * 10;
+      if (!buckets[b]) { buckets[b] = 0; bucketOrder.push(b); }
+      buckets[b] += 1;
+    });
+    bucketOrder.sort(function (a, b) { return a - b; });
+
+    var maxG = govs.length ? govs[0].n : 1;
+    var maxA = bucketOrder.reduce(function (m, b) { return Math.max(m, buckets[b]); }, 1);
+
+    function bars(list, max) {
+      return list.map(function (item) {
+        var pct = Math.max(6, Math.round(item.n / max * 100));
+        return '<div class="chart-row">' +
+          '<span class="chart-lbl">' + item.lbl + '</span>' +
+          '<span class="chart-track"><span class="chart-fill" style="width:' + pct + '%"></span></span>' +
+          '<span class="chart-n mono">' + item.n + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    el.innerHTML =
+      '<div class="charts-grid">' +
+        '<div class="card chart-card">' +
+          '<div class="chart-title"><span data-chart="gov">' + t('توزيع المحافظات', 'Governorate split') + '</span><span class="pill">' + govs.length + '</span></div>' +
+          bars(govs.map(function (g) { return { lbl: xmlEsc(g.k), n: g.n }; }), maxG) +
+        '</div>' +
+        '<div class="card chart-card">' +
+          '<div class="chart-title"><span>' + t('توزيع الأعمار (كل 10 سنين)', 'Age split (10-year bands)') + '</span><span class="pill">' + bucketOrder.length + '</span></div>' +
+          bars(bucketOrder.map(function (b) { return { lbl: '<bdi dir="ltr">' + b + '–' + (b + 9) + '</bdi>', n: buckets[b] }; }), maxA) +
+        '</div>' +
+      '</div>';
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* 19. EGYPTIAN SERVICES DIRECTORY (official links, verified)           */
+  /* ------------------------------------------------------------------ */
+  var SVC_CATS = [
+    ['digital', 'مصر الرقمية', 'Digital Egypt'],
+    ['army', 'التجنيد والتعبئة', 'Conscription'],
+    ['civil', 'الأحوال المدنية', 'Civil registry'],
+    ['passport', 'الجوازات والهجرة', 'Passports'],
+    ['insurance', 'التأمينات', 'Social insurance'],
+    ['notary', 'الشهر العقاري', 'Notary'],
+    ['tax', 'الضرائب', 'Tax'],
+    ['health', 'الصحة', 'Health'],
+    ['edu', 'التعليم', 'Education'],
+    ['complaints', 'الشكاوى', 'Complaints'],
+    ['traffic', 'المرور', 'Traffic'],
+    ['post', 'البريد', 'Post'],
+    ['gov', 'الحكومة', 'Government']
+  ];
+
+  var GOV_SERVICES = [
+    { c: 'digital', n: 'مصر الرقمية — كل الخدمات', en: 'Digital Egypt — all services', u: 'https://digital.gov.eg/services', d: 'أكثر من 260 خدمة حكومية: شهادات ومحررات، مركبات، تمون، تأمين صحي، وطلباتك كلها في مكان واحد.', de: '260+ government services in one place: certificates, vehicles, subsidies, health insurance and your requests.' },
+    { c: 'digital', n: 'مصر الرقمية — الصفحة الرئيسية', en: 'Digital Egypt — home', u: 'https://digital.gov.eg/', d: 'الدخول بحسابك ومتابعة الطلبات وحالة كل خدمة.', de: 'Sign in, follow your requests and each service status.' },
+    { c: 'army', n: 'إدارة السجلات العسكرية', en: 'Military Records Department', u: 'https://seglat.mod.gov.eg/Application.aspx', d: 'النماذج التجنيدية للذكور (2 جند / 6 جند / 7 جند) وبيانات موقفك من التجنيد.', de: 'Conscription forms for males (2/6/7 gund) and your conscription status.' },
+    { c: 'army', n: 'وزارة الدفاع', en: 'Ministry of Defence', u: 'https://www.mod.gov.eg/', d: 'بيانات التجنيد والتعبئة والإعلانات الرسمية.', de: 'Conscription and mobilisation notices and official announcements.' },
+    { c: 'civil', n: 'قطاع الأحوال المدنية', en: 'Civil Registry Sector', u: 'https://cso.moi.gov.eg/', d: 'بطاقة الرقم القومي، شهادات الميلاد والوفاة، والتصاريح.', de: 'National ID cards, birth and death certificates, permits.' },
+    { c: 'civil', n: 'دليل خدمات وزارة الداخلية', en: 'Interior Ministry service directory', u: 'https://moi.gov.eg/home/directoryservices', d: 'كل خدمات الداخلية في صفحة واحدة: أحوال، جوازات، مرور، تصاريح.', de: 'All Interior Ministry services in one page: civil, passports, traffic, permits.' },
+    { c: 'passport', n: 'الجوازات والهجرة والجنسية', en: 'Passports, Immigration & Nationality', u: 'https://enationality.moi.gov.eg/', d: 'خدمات الجواز والهجرة والجنسية وفروع الإدارة.', de: 'Passport, immigration and nationality services and branches.' },
+    { c: 'passport', n: 'استخراج جواز سفر', en: 'Get a passport', u: 'https://moi.gov.eg/passports/home/getpassport', d: 'الخطوات والمستندات المطلوبة لاستخراج الجواز.', de: 'Steps and documents needed to get a passport.' },
+    { c: 'insurance', n: 'الهيئة القومية للتأمين الاجتماعي', en: 'National Organization for Social Insurance', u: 'https://www.nosi.gov.eg/ar/Pages/HomePage/Home.aspx', d: 'المعاشات والاشتراكات وموقفك التأميني.', de: 'Pensions, contributions and your insurance status.' },
+    { c: 'insurance', n: 'استعلام عن الرقم التأميني بالرقم القومي', en: 'Find your insurance number by ID', u: 'https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx', d: 'تدخل الرقم القومي ويطلع لك الرقم التأميني.', de: 'Enter your national ID and get your insurance number.' },
+    { c: 'notary', n: 'بوابة وزارة العدل — الشهر العقاري والتوثيق', en: 'Ministry of Justice — notary', u: 'https://moj.gov.eg/', d: 'الشهر العقاري والتوثيق وخدمات المحاكم.', de: 'Notary, registration and court services.' },
+    { c: 'tax', n: 'مصلحة الضرائب المصرية', en: 'Egyptian Tax Authority', u: 'https://eta.gov.eg/ar/home', d: 'الإقرارات الضريبية والخدمات الإلكترونية للمصلحة.', de: 'Tax returns and the authority e-services.' },
+    { c: 'health', n: 'وزارة الصحة والسكان', en: 'Ministry of Health', u: 'https://www.mohp.gov.eg/', d: 'المستشفيات والخدمات الصحية والتوعية.', de: 'Hospitals, health services and public guidance.' },
+    { c: 'edu', n: 'وزارة التربية والتعليم', en: 'Ministry of Education', u: 'https://moe.gov.eg/', d: 'نتائج الطلاب والخدمات التعليمية والإعلانات.', de: 'Student results, education services and announcements.' },
+    { c: 'complaints', n: 'منظومة الشكاوى الحكومية الموحدة', en: 'Unified government complaints', u: 'https://shakwa.eg/', d: 'تقديم شكوى ضد أي جهة حكومية ومتابعتها برقم الشكوى.', de: 'File a complaint against any government body and track it.' },
+    { c: 'complaints', n: 'شكاوى خدمات الاتصالات', en: 'Telecom service complaints', u: 'https://mcit.gov.eg/ar/TeleCommunications/Consumers/Telecom_User_Complaints', d: 'شكاوى المحمول والإنترنت الثابت عند الجهاز القومي لتنظيم الاتصالات.', de: 'Mobile and landline internet complaints at the telecom regulator.' },
+    { c: 'traffic', n: 'المرور — الخدمات الإلكترونية', en: 'Traffic — e-services', u: 'https://traffic.moi.gov.eg/Arabic/OurServices/Pages/EServices.aspx', d: 'رخص القيادة، المخالفات، وتجديد التراخيص.', de: 'Driving licences, fines and licence renewals.' },
+    { c: 'post', n: 'البريد المصري', en: 'Egypt Post', u: 'https://egyptpost.gov.eg/ar-eg/home/', d: 'تتبع الشحنات والخدمات البريدية والحوالات.', de: 'Track shipments, postal services and transfers.' },
+    { c: 'gov', n: 'رئاسة مجلس الوزراء', en: 'Cabinet', u: 'https://www.cabinet.gov.eg/', d: 'قرارات الحكومة والأخبار الرسمية.', de: 'Government decisions and official news.' }
+  ];
+
+  var SERVICES = GOV_SERVICES;
+  var svcState = { cat: 'all', q: '' };
+
+  function svcHost(url) {
+    try { return url.replace(/^https?:\/\//, '').split('/')[0]; } catch (_) { return ''; }
+  }
+
+  function renderServices() {
+    var wrap = document.getElementById('svcList');
+    if (!wrap) return;
+    var q = toWestern(svcState.q || '').toLowerCase().trim();
+    var items = SERVICES.filter(function (s) {
+      if (svcState.cat !== 'all' && s.c !== svcState.cat) return false;
+      if (!q) return true;
+      var hay = (s.n + ' ' + (s.en || '') + ' ' + s.d + ' ' + (s.de || '') + ' ' + svcHost(s.u)).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var chips = document.getElementById('svcChips');
+    if (chips) {
+      chips.innerHTML = [['all', t('كل الخدمات', 'All services'), SERVICES.length]].concat(
+        SVC_CATS.map(function (c) {
+          var n = SERVICES.filter(function (s) { return s.c === c[0]; }).length;
+          return [c[0], LANG === 'en' ? c[2] : c[1], n];
+        }).filter(function (c) { return c[2] > 0; })
+      ).map(function (c) {
+        return '<button type="button" class="svc-chip" data-cat="' + c[0] + '" aria-pressed="' + String(svcState.cat === c[0]) + '">' +
+          xmlEsc(c[1]) + ' <span class="mono">' + c[2] + '</span></button>';
+      }).join('');
+      chips.querySelectorAll('[data-cat]').forEach(function (b) {
+        b.addEventListener('click', function () { svcState.cat = b.dataset.cat; renderServices(); });
+      });
+    }
+
+    var countEl = document.getElementById('svcCount');
+    if (countEl) countEl.textContent = t(items.length + ' رابط رسمي', items.length + ' official links');
+
+    if (!items.length) {
+      wrap.innerHTML = '<div class="card" style="padding:18px; color:var(--muted); font-size:.86rem; text-align:center;">' +
+        t('مفيش حاجة بالاسم ده. جرّب كلمة تانية زي «جواز» أو «تأمينات».', 'Nothing by that name. Try "passport" or "insurance".') + '</div>';
+      return;
+    }
+
+    wrap.innerHTML = items.map(function (s) {
+      var cat = SVC_CATS.filter(function (c) { return c[0] === s.c; })[0];
+      return '<a class="svc-card" href="' + s.u + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="svc-top"><span class="svc-name">' + xmlEsc(LANG === 'en' ? s.en : s.n) + '</span>' +
+        '<svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+        '<span class="svc-desc">' + xmlEsc(LANG === 'en' ? s.de : s.d) + '</span>' +
+        '<span class="svc-foot"><span class="svc-tag">' + xmlEsc(LANG === 'en' ? cat[2] : cat[1]) + '</span>' +
+        '<span class="svc-host mono">' + xmlEsc(svcHost(s.u)) + '</span></span>' +
+      '</a>';
+    }).join('');
+  }
+
+  function initServices() {
+    var search = document.getElementById('svcSearch');
+    if (!search) return;
+    search.addEventListener('input', function () { svcState.q = search.value; renderServices(); });
+    renderServices();
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* 20. READ THE NUMBER FROM A CARD PHOTO (built-in, no libraries)       */
+  /* ------------------------------------------------------------------ */
+  var OCR_GRID_W = 14, OCR_GRID_H = 20;
+
+  var ocrTemplates = null;
+
+  function ocrBuildTemplates() {
+    if (ocrTemplates) return ocrTemplates;
+    var list = [];
+    var sets = [
+      { chars: '0123456789', fonts: ['bold 72px ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace', 'bold 72px "Tajawal", "Segoe UI", Arial, sans-serif', '600 72px Arial, sans-serif'] },
+      { chars: '٠١٢٣٤٥٦٧٨٩', fonts: ['bold 72px "Tajawal", "Segoe UI", Arial, sans-serif', 'bold 72px Arial, sans-serif'] }
+    ];
+    var c = document.createElement('canvas');
+    c.width = 140; c.height = 140;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    sets.forEach(function (set) {
+      for (var i = 0; i < set.chars.length; i++) {
+        set.fonts.forEach(function (font) {
+          ctx.clearRect(0, 0, 140, 140);
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, 140, 140);
+          ctx.fillStyle = '#000';
+          ctx.font = font;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(set.chars[i], 70, 72);
+          var data = ctx.getImageData(0, 0, 140, 140);
+          var bin = new Uint8Array(140 * 140);
+          for (var p = 0; p < 140 * 140; p++) bin[p] = data.data[p * 4] < 128 ? 1 : 0;
+          var box = ocrBBox(bin, 140, 140);
+          if (!box) return;
+          list.push({ ch: set.chars[i], vec: ocrNormalize(bin, 140, box) });
+        });
+      }
+    });
+    ocrTemplates = list;
+    return list;
+  }
+
+  function ocrBBox(bin, w, h) {
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        if (bin[y * w + x]) {
+          if (x < x0) x0 = x; if (x > x1) x1 = x;
+          if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+    }
+    if (x1 < x0 || y1 < y0) return null;
+    return { x0: x0, y0: y0, x1: x1, y1: y1 };
+  }
+
+  function ocrNormalize(bin, w, box) {
+    var bw = box.x1 - box.x0 + 1, bh = box.y1 - box.y0 + 1;
+    var out = new Float32Array(OCR_GRID_W * OCR_GRID_H);
+    for (var gy = 0; gy < OCR_GRID_H; gy++) {
+      var ry0 = Math.floor(gy * bh / OCR_GRID_H);
+      var ry1 = Math.max(ry0, Math.floor((gy + 1) * bh / OCR_GRID_H) - 1);
+      for (var gx = 0; gx < OCR_GRID_W; gx++) {
+        var rx0 = Math.floor(gx * bw / OCR_GRID_W);
+        var rx1 = Math.max(rx0, Math.floor((gx + 1) * bw / OCR_GRID_W) - 1);
+        var ink = 0, tot = 0;
+        for (var y = ry0; y <= ry1; y++) {
+          var rowBase = (box.y0 + y) * w + box.x0;
+          for (var x = rx0; x <= rx1; x++) { tot++; if (bin[rowBase + x]) ink++; }
+        }
+        out[gy * OCR_GRID_W + gx] = tot ? ink / tot : 0;
+      }
+    }
+    return out;
+  }
+
+  function ocrSim(a, b) {
+    var dot = 0, na = 0, nb = 0;
+    for (var i = 0; i < a.length; i++) {
+      var x = a[i] > 0.3 ? 1 : 0, y = b[i] > 0.3 ? 1 : 0;
+      dot += x * y; na += x; nb += y;
+    }
+    if (!na || !nb) return 0;
+    return dot / Math.sqrt(na * nb);
+  }
+
+  function ocrMatch(vec) {
+    var best = null, bestScore = -1;
+    ocrBuildTemplates().forEach(function (tpl) {
+      var s = ocrSim(vec, tpl.vec);
+      if (s > bestScore) { bestScore = s; best = tpl.ch; }
+    });
+    return { ch: best, score: bestScore };
+  }
+
+  function ocrToWesternChar(ch) {
+    var idx = '٠١٢٣٤٥٦٧٨٩'.indexOf(ch);
+    return idx >= 0 ? String(idx) : ch;
+  }
+
+  function ocrComponents(bin, w, h) {
+    var seen = new Uint8Array(w * h);
+    var comps = [];
+    var stack = new Int32Array(w * h);
+    for (var i = 0; i < w * h; i++) {
+      if (!bin[i] || seen[i]) continue;
+      var sp = 0;
+      stack[sp++] = i;
+      seen[i] = 1;
+      var x0 = w, y0 = h, x1 = -1, y1 = -1, area = 0;
+      while (sp > 0) {
+        var p = stack[--sp];
+        var px = p % w, py = (p - px) / w;
+        area++;
+        if (px < x0) x0 = px; if (px > x1) x1 = px;
+        if (py < y0) y0 = py; if (py > y1) y1 = py;
+        for (var dy = -1; dy <= 1; dy++) {
+          var ny = py + dy;
+          if (ny < 0 || ny >= h) continue;
+          for (var dx = -1; dx <= 1; dx++) {
+            var nx = px + dx;
+            if (nx < 0 || nx >= w) continue;
+            var q = ny * w + nx;
+            if (bin[q] && !seen[q]) { seen[q] = 1; stack[sp++] = q; }
+          }
+        }
+      }
+      comps.push({ x0: x0, y0: y0, x1: x1, y1: y1, w: x1 - x0 + 1, h: y1 - y0 + 1, area: area });
+    }
+    return comps;
+  }
+
+  function ocrReadCanvas(canvas) {
+    var w = canvas.width, h = canvas.height;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var img = ctx.getImageData(0, 0, w, h).data;
+    var gray = new Uint8Array(w * h);
+    var inkCount = 0;
+    for (var i = 0; i < w * h; i++) {
+      var r = img[i * 4], g = img[i * 4 + 1], b = img[i * 4 + 2];
+      gray[i] = (r * 299 + g * 587 + b * 114) / 1000;
+    }
+    /* integral image for a local-mean threshold */
+    var integ = new Float64Array((w + 1) * (h + 1));
+    for (var y = 0; y < h; y++) {
+      var rowSum = 0;
+      for (var x = 0; x < w; x++) {
+        rowSum += gray[y * w + x];
+        integ[(y + 1) * (w + 1) + (x + 1)] = integ[y * (w + 1) + (x + 1)] + rowSum;
+      }
+    }
+    var win = Math.max(9, Math.round(Math.min(w, h) / 22));
+    var bin = new Uint8Array(w * h);
+    for (var yy = 0; yy < h; yy++) {
+      var y0 = Math.max(0, yy - win), y1 = Math.min(h - 1, yy + win);
+      for (var xx = 0; xx < w; xx++) {
+        var x0 = Math.max(0, xx - win), x1 = Math.min(w - 1, xx + win);
+        var area = (x1 - x0 + 1) * (y1 - y0 + 1);
+        var sum = integ[(y1 + 1) * (w + 1) + (x1 + 1)] - integ[y0 * (w + 1) + (x1 + 1)] - integ[(y1 + 1) * (w + 1) + x0] + integ[y0 * (w + 1) + x0];
+        var mean = sum / area;
+        if (gray[yy * w + xx] < mean * 0.88 - 3) { bin[yy * w + xx] = 1; inkCount++; }
+      }
+    }
+    if (inkCount > w * h * 0.55) { for (var k = 0; k < bin.length; k++) bin[k] = bin[k] ? 0 : 1; }
+
+    var comps = ocrComponents(bin, w, h);
+    var minH = Math.max(6, h * 0.012), maxH = h * 0.45;
+    var digits = comps.filter(function (c) {
+      if (c.h < minH || c.h > maxH) return false;
+      if (c.w < 2) return false;
+      if (c.w > c.h * 1.35) return false;
+      var fill = c.area / (c.w * c.h);
+      return fill > 0.08 && fill < 0.98 && c.area > 14;
+    });
+    if (digits.length < 12) return { ok: false, reason: 'few' };
+
+    /* drop stray marks: keep glyphs whose height sits near the median */
+    var heights = digits.map(function (c) { return c.h; }).sort(function (a, b) { return a - b; });
+    var medH0 = heights[Math.floor(heights.length / 2)];
+    digits = digits.filter(function (c) { return c.h >= medH0 * 0.6 && c.h <= medH0 * 1.55; });
+    if (digits.length < 12) return { ok: false, reason: 'few' };
+
+    /* group into lines by vertical centre */
+    digits.sort(function (a, b) { return (a.y0 + a.y1) - (b.y0 + b.y1); });
+    var lines = [], cur = [];
+    digits.forEach(function (d) {
+      var cy = (d.y0 + d.y1) / 2;
+      if (!cur.length) { cur.push(d); return; }
+      var ref = cur[cur.length - 1];
+      var rcy = (ref.y0 + ref.y1) / 2;
+      if (Math.abs(cy - rcy) < Math.max(ref.h, d.h) * 0.5) cur.push(d);
+      else { lines.push(cur); cur = [d]; }
+    });
+    if (cur.length) lines.push(cur);
+    lines.sort(function (a, b) { return b.length - a.length; });
+
+    var best = null;
+    lines.slice(0, 4).forEach(function (line) {
+      var hs = line.map(function (d) { return d.h; }).sort(function (a, b) { return a - b; });
+      var medH = hs[Math.floor(hs.length / 2)];
+      var same = line.filter(function (d) { return d.h > medH * 0.72 && d.h < medH * 1.3; })
+        .sort(function (a, b) { return a.x0 - b.x0; });
+      if (same.length < 12) return;
+      for (var start = 0; start + 14 <= same.length; start++) {
+        var window14 = same.slice(start, start + 14);
+        var gaps = [];
+        for (var g = 1; g < window14.length; g++) gaps.push(window14[g].x0 - window14[g - 1].x1);
+        var maxGap = Math.max.apply(null, gaps);
+        if (maxGap > medH * 0.9) continue;
+        var text = '', score = 0;
+        window14.forEach(function (d) {
+          var box = { x0: d.x0, y0: d.y0, x1: d.x1, y1: d.y1 };
+          var vec = ocrNormalize(bin, w, box);
+          var m = ocrMatch(vec);
+          text += ocrToWesternChar(m.ch);
+          score += m.score;
+        });
+        var avg = score / 14;
+        if (!best || avg > best.avg) best = { text: text, avg: avg };
+      }
+    });
+    if (!best) return { ok: false, reason: 'line' };
+    return { ok: /^[0-9]{14}$/.test(best.text), text: best.text, confidence: best.avg };
+  }
+
+  function ocrScanFile(file) {
+    var btn = document.getElementById('mainScanBtn');
+    var status = document.getElementById('scanStatus');
+    function say(msg) { if (status) status.textContent = msg; }
+    if (btn) btn.classList.add('is-busy');
+    say(t('جاري قراءة الصورة…', 'Reading the image…'));
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var maxSide = 1500;
+        var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(img.width * scale));
+        cv.height = Math.max(1, Math.round(img.height * scale));
+        var c2 = cv.getContext('2d');
+        c2.drawImage(img, 0, 0, cv.width, cv.height);
+        var res = ocrReadCanvas(cv);
+        if (res.ok) {
+          setMainValue(res.text);
+          say(t('اتقرأ الرقم — راجعه قبل ما تعتمد عليه.', 'Number read — check it before relying on it.'));
+          showToast(t('اتقرأ ' + res.text + ' — راجع الرقم', 'Read ' + res.text + ' — please check it'));
+        } else if (res.text) {
+          say(t('قراءة غير مؤكدة: ' + res.text + ' — عدّله أو اكتبه.', 'Uncertain read: ' + res.text + ' — fix it or type it.'));
+          showToast(t('القراءة مش مؤكدة، جرّب صورة أقرب وأوضح', 'Not a confident read — try a closer, clearer photo'));
+        } else {
+          say(t('مش قدرت أطلع الرقم. جرّب صورة أقرب للأرقام وإضاءة أحسن.', 'Could not read the number. Try a closer photo of the digits with better light.'));
+          showToast(t('مش قدرت أقرأ الرقم من الصورة', 'Could not read the number from the photo'));
+        }
+      } catch (err) {
+        say(t('حصلت مشكلة في قراءة الصورة.', 'Something went wrong reading the image.'));
+      }
+      URL.revokeObjectURL(url);
+      if (btn) btn.classList.remove('is-busy');
+    };
+    img.onerror = function () {
+      say(t('الملف ده مش صورة مقروءة.', 'That file is not a readable image.'));
+      URL.revokeObjectURL(url);
+      if (btn) btn.classList.remove('is-busy');
+    };
+    img.src = url;
+  }
+
+  function initScan() {
+    var btn = document.getElementById('mainScanBtn');
+    var input = document.getElementById('scanInput');
+    if (!btn || !input) return;
+    btn.addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () {
+      if (input.files && input.files[0]) ocrScanFile(input.files[0]);
+      input.value = '';
+    });
+  }
+
   /* ------------------------------------------------------------------ */
   /* 14. KEYBOARD SHORTCUTS                                               */
   /* ------------------------------------------------------------------ */
   var SHORTCUTS = [
-    ['1 … 6', ['تبديل الأقسام', 'Switch sections']],
+    ['1 … 7', ['تبديل الأقسام', 'Switch sections']],
     ['/', ['التركيز على خانة الرقم', 'Focus the ID field']],
     ['D', ['تبديل المظهر', 'Toggle theme']],
     ['L', ['تبديل اللغة', 'Toggle language']],
@@ -3312,7 +4068,7 @@ button { font-family: inherit; }
     if (e.key === 'Escape' && !typing) { setMainValue(''); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); switchWorkspace('analyzer'); mainInput.focus(); return; }
-    if (e.key >= '1' && e.key <= '6') { switchWorkspace(WS[Number(e.key) - 1]); return; }
+    if (e.key >= '1' && e.key <= '7') { switchWorkspace(WS[Number(e.key) - 1]); return; }
     if (e.key === 'd' || e.key === 'D') { applyTheme(state.theme === 'light' ? 'dark' : 'light'); return; }
     if (e.key === 'l' || e.key === 'L') { document.getElementById('langToggle').click(); }
   });
@@ -3395,6 +4151,9 @@ button { font-family: inherit; }
   applyStatic();
   renderShortcuts();
   renderExamples();
+  initScan();
+  initShareLink();
+  initServices();
   loadHistory();
   renderHistory();
   buildCompSlot('compColA', 'a', S('cmp.tabA'), '0000 0000 0000 00');
