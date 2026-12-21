@@ -2507,7 +2507,7 @@ html[data-theme=dark] .hp-stats .hp-card{background:linear-gradient(135deg,#1630
 
       <div class="view" id="v-awael">
         <div class="topbar"><div><h1>الخدمات الجامعية</h1><div class="sub">روابط وخدمات الجامعات المصرية في مكان واحد</div></div></div>
-        <div id="awael-body"><div class="empty-state">جاري التحميل…</div></div>
+        <div id="awael-body"><div class="empty-state" role="status" aria-live="polite">جاري تحميل خدمات الجامعات…</div></div>
       </div>
 
       <div class="view" id="v-upgrade">
@@ -10083,10 +10083,9 @@ function l3Tool(t){
 #v-awael{padding-bottom:96px}
 .awx{--g1:#C79A2B;--g2:#f0cf7a;--n1:#0b1530;--n2:#14244d;--n3:#142857;--bg:#fff;--tx:#1B2A41;--mut:#6b7691;--ln:rgba(199,154,43,.35);max-width:760px;margin:0 auto;color:var(--tx)}
 html[data-theme=dark] .awx{--bg:#101a36;--tx:#f3ead2;--mut:#aab3cc}
-.awx-hero{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,var(--n1),var(--n3));color:#fff;border:1px solid var(--g1);box-shadow:0 10px 28px rgba(11,21,48,.28);margin-bottom:14px}
-.awx-hero small{display:block;color:var(--g2);font-size:12px;letter-spacing:.3px}.awx-hero b{font-size:19px}
-.awx-days{text-align:center;padding:6px 16px;border-radius:14px;background:rgba(240,207,122,.12);border:1px solid var(--g1)}
-.awx-days span{display:block;font-size:26px;font-weight:900;color:var(--g2);line-height:1.1}
+ .awx-search-tools{display:flex;align-items:center;gap:8px}.awx-search-tools .awx-search{flex:1;min-width:0}.awx-search::placeholder{color:var(--mut);opacity:1}.awx-refresh{flex:none;width:48px;height:48px;border:1px solid var(--g1);border-radius:12px;background:rgba(240,207,122,.12);color:#f0cf7a;font-size:24px;font-weight:800;cursor:pointer}.awx-refresh:disabled{opacity:.55;cursor:wait}
+.awx :is(button,a,input,summary):focus-visible,.awx-bar button:focus-visible,.awx-sheet button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.awx-domain{overflow-wrap:anywhere;color:var(--mut);font-size:11px}.awx-lt b{overflow-wrap:anywhere}.awx-result{min-width:0}.awx-result-context{display:block;padding:2px 4px;color:var(--mut);font-size:12px}.awx-results-count{margin:0 4px 6px;color:var(--mut);font-size:13px}.awx-retry{max-width:240px;margin-top:8px}
 .awx-in{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 12px}
 .awx-h{font-weight:900;font-size:18px;margin:6px 4px 10px;color:var(--g1)}
 .awx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -10108,7 +10107,8 @@ html[data-theme=dark] .awx{--bg:#101a36;--tx:#f3ead2;--mut:#aab3cc}
 .awx-bar button span{font-size:20px}.awx-bar button i{font-style:normal;font-size:9px;color:#f0cf7a;position:absolute;top:4px;inset-inline-end:10px}
 .awx-bar button.on{background:rgba(240,207,122,.16);color:#f0cf7a;font-weight:800}
 .awx-shade{position:fixed;inset:0;z-index:190;background:rgba(5,10,25,.45)}
-.awx-sheet{position:fixed;z-index:195;bottom:78px;inset-inline:12px;margin:0 auto;max-width:480px;padding:8px;border-radius:20px;background:linear-gradient(180deg,#14244d,#0b1530);border:1px solid #C79A2B;box-shadow:0 -12px 40px rgba(0,0,0,.45);animation:awxup .18s ease-out}
+.awx-sheet{position:fixed;z-index:195;bottom:calc(78px + env(safe-area-inset-bottom));inset-inline:12px;margin:0 auto;max-width:480px;max-height:calc(70vh - 88px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px;border-radius:20px;background:linear-gradient(180deg,#14244d,#0b1530);border:1px solid #C79A2B;box-shadow:0 -12px 40px rgba(0,0,0,.45);animation:awxup .18s ease-out}
+@supports (height: 100dvh){.awx-sheet{max-height:calc(70dvh - 88px)}}
 @keyframes awxup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 .awx-sheet button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:0;border-radius:14px;background:transparent;color:#fff;font:inherit;text-align:start;cursor:pointer}
 .awx-sheet button+button{border-top:1px solid rgba(240,207,122,.18)}.awx-sheet button:active{background:rgba(240,207,122,.15)}
