@@ -1110,6 +1110,114 @@ button { font-family: inherit; }
 .svc-tag { font-size: .64rem; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); padding: 2px 7px; border-radius: 99px; }
 .svc-host { font-size: .64rem; color: var(--muted); direction: ltr; unicode-bidi: embed; }
 
+
+/* ============================ BIRTHDAY ============================ */
+.bday-hero { padding: 18px 16px; background: linear-gradient(150deg, #14244d, #0b1530); border: 1px solid rgba(240, 192, 64, .22); color: #fff; position: relative; overflow: hidden; }
+.bday-hero::after { content: ''; position: absolute; inset-inline-end: -60px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 192, 64, .26), transparent 70%); pointer-events: none; }
+.bday-headline { font-size: 1.02rem; font-weight: 800; color: #fff; margin: 0; }
+.bday-sub { font-size: .78rem; color: rgba(255, 255, 255, .62); margin: 4px 0 0; }
+.bday-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.bday-unit { text-align: center; padding: 12px 4px 10px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(240, 192, 64, .18); }
+.bday-num { display: block; font-family: var(--font-mono); font-size: clamp(1.5rem, 7vw, 2.2rem); font-weight: 800; color: var(--gold-3); line-height: 1.1; }
+.bday-lbl { display: block; font-size: .66rem; font-weight: 800; color: rgba(255, 255, 255, .55); margin-top: 3px; }
+.bday-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.bday-note { font-size: .72rem; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+.bday-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to left, #000 0 92%, transparent 100%); mask-image: linear-gradient(to left, #000 0 92%, transparent 100%); }
+.bday-chips::-webkit-scrollbar { display: none; }
+.bday-chip { flex: 0 0 auto; max-width: 78vw; text-align: start; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); font-family: inherit; font-weight: 700; font-size: .74rem; cursor: pointer; }
+.bday-chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-2), var(--gold)); border-color: var(--gold); color: #1a0d00; }
+.bday-canvas { display: block; width: 100%; max-width: 420px; height: auto; margin: 12px auto 0; border-radius: 16px; box-shadow: var(--shadow-2); }
+.bday-custom { width: 100%; margin-top: 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: .84rem; }
+.bday-custom:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 192, 64, .15); }
+@media (max-width: 400px) { .bday-num { font-size: 1.35rem; } .bday-unit { padding: 9px 2px 8px; } }
+
+.name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.name-row svg { width: 16px; height: 16px; color: rgba(255, 255, 255, .5); flex: 0 0 auto; }
+.name-input {
+  flex: 1 1 auto; min-width: 0; padding: 8px 12px; border-radius: 11px;
+  border: 1.5px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05);
+  color: #fff; font-family: inherit; font-size: .82rem; font-weight: 600;
+}
+.name-input::placeholder { color: rgba(255, 255, 255, .38); font-weight: 500; }
+.name-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 192, 64, .16); }
+#analyzerResults { margin-top: 20px; }
+.greet { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 2px 2px 0; font-size: .88rem; font-weight: 800; color: var(--ink); line-height: 1.5; }
+@media (max-width: 600px) { #analyzerResults { margin-top: 18px; } }
+.greet b { color: var(--accent-text); }
+.bday-name { width: 100%; margin-top: 10px; }
+
+
+/* ============================ OCCASIONS + MAP (v4) ============================ */
+.oth-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.oth-grid > * { min-width: 0; }
+.oth-grid canvas { max-width: 100%; }
+@media (min-width: 900px) { .oth-grid { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; gap: 18px; } }
+.oc-list { display: grid; gap: 9px; margin-top: 10px; }
+.oc-item { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold-2); }
+.oc-main { flex: 1 1 auto; min-width: 0; }
+.oc-name { font-weight: 800; font-size: .86rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-date { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+.oc-num { flex: 0 0 auto; min-width: 64px; text-align: center; font-family: var(--font-mono);
+  font-weight: 800; font-size: 1.1rem; color: var(--accent-text); line-height: 1.1; }
+.oc-num small { display: block; margin-top: 3px; font-family: var(--font-body); font-size: .58rem;
+  font-weight: 700; color: var(--muted); }
+.oc-del { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line-2);
+  background: var(--surface-2); color: var(--muted); font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.oc-del:hover { color: var(--err); border-color: currentColor; }
+.oc-empty { font-size: .78rem; color: var(--muted); margin: 6px 0; }
+.sign-hero { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 15px;
+  border-radius: var(--r-lg); background: linear-gradient(150deg, #14244d, #0b1530);
+  border: 1px solid rgba(240, 192, 64, .22); color: #fff; }
+.sign-glyph { width: 56px; height: 56px; flex: 0 0 auto; display: grid; place-items: center;
+  border-radius: 16px; background: rgba(240, 192, 64, .12); border: 1px solid rgba(240, 192, 64, .3);
+  font-size: 1.45rem; color: var(--gold-3); }
+.sign-name { font-family: var(--font-head); font-size: 1.2rem; font-weight: 900; color: var(--gold-3); line-height: 1.25; }
+.sign-range { font-size: .72rem; color: rgba(255, 255, 255, .62); margin-top: 2px; }
+.sign-traits { flex: 1 0 100%; font-size: .82rem; line-height: 1.75; color: rgba(255, 255, 255, .88); }
+.sign-note { font-size: .68rem; color: rgba(255, 255, 255, .45); flex: 1 0 100%; line-height: 1.6; }
+.sign-empty { font-size: .8rem; color: var(--muted); margin: 0; }
+.ms-big { display: flex; align-items: baseline; gap: 7px; margin-top: 2px; }
+.ms-big-num { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--accent-text); line-height: 1; }
+.ms-big-lbl { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.age-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+@media (max-width: 420px) { #bdayTabs .ref-tab { padding: 8px 9px; font-size: .73rem; } }
+.ctrl-pair--tight .ctrl-opt { min-width: 0; padding: 8px 6px; }
+.weird-card { margin-top: 12px; }
+.weird-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (min-width: 700px) { .weird-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.weird-tile { padding: 11px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+.weird-num { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 800; color: var(--accent-text); line-height: 1.25; }
+.weird-lbl { font-size: .66rem; font-weight: 700; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.egmap-card { margin-top: 12px; }
+.egmap-body { display: grid; gap: 10px; margin-top: 6px; }
+@media (min-width: 820px) { .egmap-body { grid-template-columns: 340px minmax(0, 1fr); align-items: center; gap: 22px; } }
+.egmap-info { min-width: 0; }
+.egmap-gov { font-family: var(--font-head); font-size: 1.12rem; font-weight: 900; color: var(--ink); }
+.egmap-meta { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+.egmap-key { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: .72rem; color: var(--ink-2); }
+.egmap-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 5px; vertical-align: middle; }
+.egmap-key .k-on { background: var(--gold-2); }
+.egmap-key .k-off { background: var(--line-2); }
+.egmap-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.egmap-land { fill: var(--surface-3); stroke: var(--line-2); stroke-width: 1.4; }
+[data-theme="dark"] .egmap-land { fill: #17264a; stroke: #2c3d68; }
+.egmap-dot { fill: var(--line-2); cursor: pointer; }
+[data-theme="dark"] .egmap-dot { fill: #33456f; }
+.egmap-dot.is-on { fill: var(--gold-2); stroke: #fff; stroke-width: 1.3; }
+.egmap-ring { fill: none; stroke: var(--gold-2); stroke-width: 1.6; opacity: .75; }
+.egmap-cap { font-size: .7rem; color: var(--muted); margin: 10px 0 0; line-height: 1.65; }
+
+
+.photo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.photo-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.photo-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--r-md);
+  border: 1.5px dashed var(--accent-border); background: var(--surface); color: var(--accent-text);
+  font-weight: 700; font-size: .8rem; cursor: pointer; }
+.photo-btn:hover { background: var(--accent-soft); }
+.photo-prev { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold-2); }
+.mem-card { margin-top: 12px; }
+
 /* ============================ PRINT ============================ */
 @media print {
   .topbar, .rail, .dock, .site-footer, .examples-wrap, .seg-details,
@@ -1127,9 +1235,40 @@ button { font-family: inherit; }
   .b-card { margin-bottom: 8px; }
 }
 
+  /* ---------- birthday celebration (screen only, today only) ---------- */
+  .cel { position: fixed; inset: 0; z-index: 2000; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease; }
+  .cel.on { opacity: 1; visibility: visible; }
+  .cel-sky { position: absolute; inset: 0; overflow: hidden; }
+  .cel-bit { position: absolute; top: -16vh; will-change: transform; animation: celFall linear forwards; }
+  .cel-bit i { display: block; width: 100%; height: 100%; border-radius: 2px; }
+  .cel-bit.balloon { animation-name: celFloat; }
+  .cel-bit.balloon i { border-radius: 50% 50% 46% 46% / 46% 46% 54% 54%; box-shadow: inset -4px -6px 10px rgba(0,0,0,.18); }
+  .cel-card { pointer-events: auto; position: absolute; left: 50%; top: 72px; width: min(430px, calc(100% - 24px)); transform: translate(-50%, -14px); background: linear-gradient(155deg, #241a10, #3b2a15); color: #fff7e6; border: 1px solid rgba(240,192,64,.55); border-radius: 18px; padding: 14px 18px 14px; box-shadow: 0 20px 48px rgba(0,0,0,.34); text-align: center; opacity: 0; transition: opacity .32s ease, transform .32s ease; }
+  .cel.on .cel-card { opacity: 1; transform: translate(-50%, 0); }
+  .cel-ico { display: block; line-height: 0; } .cel-ico svg { display: inline-block; vertical-align: middle; }
+  .cel-kicker { margin: 6px 0 2px; font-size: .68rem; letter-spacing: .12em; color: #f0c040; font-weight: 800; }
+  .cel-title { margin: 0 0 6px; font-size: 1.24rem; line-height: 1.35; font-weight: 800; }
+  .cel-sub { margin: 0 0 12px; font-size: .78rem; line-height: 1.65; color: rgba(255,247,230,.78); }
+  .cel-close { pointer-events: auto; border: 1px solid rgba(240,192,64,.5); background: rgba(240,192,64,.16); color: #ffe9b0; font-family: inherit; font-size: .78rem; font-weight: 800; padding: 8px 20px; border-radius: 999px; cursor: pointer; }
+  @keyframes celFall { from { transform: translate3d(0, -16vh, 0) rotate(0deg); } to { transform: translate3d(var(--dx, 0px), 120vh, 0) rotate(720deg); } }
+  @keyframes celFloat { from { transform: translate3d(0, 116vh, 0); } to { transform: translate3d(var(--dx, 0px), -30vh, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cel-bit { display: none; }
+    .cel-card { transition: none; transform: translate(-50%, 0); }
+  }
 </style>
 </head>
 <body>
+<div class="cel" id="cel" aria-hidden="true">
+  <div class="cel-sky" id="celSky" aria-hidden="true"></div>
+  <div class="cel-card" role="status" aria-live="polite">
+    <span class="cel-ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="#f0c040" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 42h34"/><path d="M11 42V27a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v15"/><path d="M11 32c3 3.2 6 3.2 9 0s6-3.2 9 0 6 3.2 9 0"/><path d="M17 24v-4"/><path d="M24 24v-4"/><path d="M31 24v-4"/><path d="M17 15.6c1.7-2.1 1.7-4.6 0-6.6"/><path d="M24 15.6c1.7-2.1 1.7-4.6 0-6.6"/><path d="M31 15.6c1.7-2.1 1.7-4.6 0-6.6"/></svg></span>
+    <p class="cel-kicker" id="celKicker"></p>
+    <h2 class="cel-title" id="celTitle"></h2>
+    <p class="cel-sub" id="celSub"></p>
+    <button type="button" class="cel-close" id="celClose"></button>
+  </div>
+</div>
 
 <a class="skip-link" href="#main" data-t="skip">تخطَّ إلى المحتوى</a>
 
@@ -1192,6 +1331,10 @@ button { font-family: inherit; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
     <span data-t="nav.services">خدمات</span>
   </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="birthday" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/></svg>
+    <span data-t="nav.birthday">عيد الميلاد</span>
+  </button>
 </nav>
 
 <!-- ================= MOBILE DOCK ================= -->
@@ -1225,6 +1368,10 @@ button { font-family: inherit; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
     <span data-t="nav.services">خدمات</span>
   </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="birthday" aria-selected="false" aria-label="عيد الميلاد" data-ta="aria-label:nav.birthday">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/></svg>
+    <span data-t="nav.birthday">عيد الميلاد</span>
+  </button>
 </nav>
 
 <main class="wrap app-main" id="main">
@@ -1244,6 +1391,10 @@ button { font-family: inherit; }
       <div class="console-head">
         <span class="console-label" data-t="console.label">الرقم القومي</span>
         <span class="console-badge" data-t="console.badge">14 رقم</span>
+      </div>
+      <div class="name-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.2a7.5 7.5 0 0 1 15 0"/></svg>
+        <input type="text" id="userName" class="name-input" maxlength="24" autocomplete="off" placeholder="اسمك (اختياري) — بيظهر في التحليل وفي كارت عيد الميلاد" data-ta="placeholder:name.ph;aria-label:name.aria" aria-label="اسمك" />
       </div>
       <div class="cmd-shell">
         <div class="cmd-row">
@@ -1409,7 +1560,11 @@ button { font-family: inherit; }
           </div>
         </div>
 
-        <button type="button" class="btn-primary" id="genBtn" data-t="builder.make">توليد الرقم</button>
+        <div class="bday-actions" style="margin-top:4px">
+          <button type="button" class="btn-primary" id="genBtn" data-t="builder.make">توليد الرقم</button>
+          <button type="button" class="btn-secondary" id="genRandom" data-t="builder.random">عشوائي</button>
+          <button type="button" class="btn-secondary" id="genTen" data-t="builder.ten">١٠ أرقام للاختبار</button>
+        </div>
         <p class="gen-note" data-t="builder.note">الأرقام المولّدة تركيبيًا صحيحة رياضيًا لكنها مش أرقام حقيقية مسجّلة في السجل المدني — استخدمها في الاختبار والتدريب فقط.</p>
       </div>
 
@@ -1579,6 +1734,217 @@ button { font-family: inherit; }
     <div class="svc-grid" id="svcList" style="margin-top: 11px;"></div>
   </section>
 
+  <!-- ================= 8. BIRTHDAY COUNTDOWN ================= -->
+  <section id="ws-birthday" class="hidden" aria-label="عيد الميلاد" data-ta="aria-label:nav.birthday">
+    <div class="sec-head">
+      <div>
+        <h1 data-t="bday.title">عيد الميلاد والمناسبات</h1>
+        <p data-t="bday.sub">عدّاد عيد ميلادك، كارت معايدة لحد تاني، عدّادات لأي مناسبة، وبرجك وسنك — كله على جهازك، مفيش سيرفر ولا حساب.</p>
+      </div>
+      <div class="sec-actions">
+        <span class="pill is-accent" id="bdayStatePill" data-t="bday.off">مش مفعّل</span>
+      </div>
+    </div>
+
+    <div class="ref-tabs" id="bdayTabs" role="tablist" aria-label="أقسام المناسبات" data-ta="aria-label:bday.tabs">
+      <button type="button" class="ref-tab" role="tab" data-btab="me" aria-selected="true" data-t="bday.tabMe">عيد ميلادي</button>
+      <button type="button" class="ref-tab" role="tab" data-btab="other" aria-selected="false" data-t="bday.tabOther">معايدة</button>
+      <button type="button" class="ref-tab" role="tab" data-btab="occ" aria-selected="false" data-t="bday.tabOcc">عدّادات</button>
+      <button type="button" class="ref-tab" role="tab" data-btab="sign" aria-selected="false" data-t="bday.tabSign">برجي وسني</button>
+    </div>
+
+    <div id="btab-me">
+
+    <div class="card" id="bdaySetupCard">
+      <div class="field-row">
+        <div class="field">
+          <label for="bdayDay" data-t="bday.day">اليوم</label>
+          <select id="bdayDay"></select>
+        </div>
+        <div class="field">
+          <label for="bdayMonth" data-t="bday.month">الشهر</label>
+          <select id="bdayMonth"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bdayYear" data-t="bday.year">السنة (اختياري)</label>
+        <input type="text" id="bdayYear" inputmode="numeric" maxlength="4" placeholder="2005" dir="ltr" />
+      </div>
+      <div class="bday-actions">
+        <button type="button" class="btn-primary" id="bdayActivate" data-t="bday.activate">فعّل العدّاد</button>
+      </div>
+      <p class="bday-note" data-t="bday.note">العدّاد بيتحفظ في متصفحك بس. تقدر توقفه وتمسحه في أي وقت.</p>
+    </div>
+
+    <div id="bdayLive" class="hidden">
+      <div class="card bday-hero">
+        <h2 class="bday-headline" id="bdayHeadline"></h2>
+        <p class="bday-sub" id="bdaySub"></p>
+        <div class="bday-grid">
+          <div class="bday-unit"><span class="bday-num" id="bdayDays">0</span><span class="bday-lbl" data-t="bday.days">يوم</span></div>
+          <div class="bday-unit"><span class="bday-num" id="bdayHours">0</span><span class="bday-lbl" data-t="bday.hours">ساعة</span></div>
+          <div class="bday-unit"><span class="bday-num" id="bdayMins">0</span><span class="bday-lbl" data-t="bday.mins">دقيقة</span></div>
+          <div class="bday-unit"><span class="bday-num" id="bdaySecs">0</span><span class="bday-lbl" data-t="bday.secs">ثانية</span></div>
+        </div>
+        <div class="bday-actions">
+          <button type="button" class="btn-secondary" id="bdayStop2" data-t="bday.stop">إيقاف العدّاد</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 12px;">
+        <div class="ctrl-label" data-t="bday.shareTitle">كارت المشاركة</div>
+        <input type="text" class="bday-custom bday-name" id="bdayName" maxlength="24" placeholder="اسمك على الكارت (اختياري)" data-ta="placeholder:bday.namePh;aria-label:name.aria" aria-label="اسمك على الكارت" />
+        <div class="photo-row">
+          <input type="file" id="photoInputBday" class="photo-file" accept="image/*" />
+          <label class="photo-btn" for="photoInputBday" data-t="photo.add">أضف صورة</label>
+          <img id="photoPrevBday" class="photo-prev hidden" alt="" />
+          <button type="button" class="btn-secondary hidden" id="photoClearBday" data-t="photo.clear">شيل الصورة</button>
+        </div>
+        <div class="bday-chips" id="bdayPhrases"></div>
+        <input type="text" class="bday-custom" id="bdayCustom" maxlength="90" placeholder="أو اكتب عبارتك بنفسك…" data-ta="placeholder:bday.custom" />
+        <canvas id="bdayCanvas" class="bday-canvas" width="1080" height="1350" aria-label="كارت عيد الميلاد" data-ta="aria-label:bday.cardAria"></canvas>
+        <div class="bday-actions">
+          <button type="button" class="btn-primary" id="bdayDownload" data-t="bday.download">حمّل الصورة</button>
+          <button type="button" class="btn-secondary" id="bdayShare" data-t="bday.share">شارك</button>
+          <button type="button" class="btn-secondary" id="bdayCopyText" data-t="bday.copyText">انسخ العبارة</button>
+        </div>
+        <p class="bday-note" data-t="bday.shareNote">الصورة بتتعمل على جهازك. زرار «شارك» بيفتح مشاركة الموبايل لو المتصفح بيدعمها، وإلا بينزّل الصورة وبياخد العبارة جاهزة للنسخ.</p>
+      </div>
+
+    </div>
+
+      <div class="card mem-card">
+        <div class="ms-head">
+          <span class="ms-title" data-t="mem.title">ذكرياتي</span>
+          <span class="ms-sub" data-t="mem.sub">مؤقتة للجلسة — بتظهر على كارت عيد الميلاد وبتتمسح بعدها</span>
+        </div>
+        <div class="field">
+          <label for="memText" data-t="mem.text">الذكرى</label>
+          <input type="text" id="memText" maxlength="90" placeholder="أول مرة… / السنة اللي…" data-ta="placeholder:mem.ph" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="memDay" data-t="bday.day">اليوم</label>
+            <select id="memDay"></select>
+          </div>
+          <div class="field">
+            <label for="memMonth" data-t="bday.month">الشهر</label>
+            <select id="memMonth"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="memYear" data-t="mem.year">السنة (اختياري)</label>
+          <input type="text" id="memYear" inputmode="numeric" maxlength="4" dir="ltr" placeholder="2019" />
+        </div>
+        <button type="button" class="btn-primary" id="memAdd" data-t="mem.add">ضيف الذكرى</button>
+        <div class="oc-list" id="memList"></div>
+      </div>
+    </div>
+
+    <!-- ---------- greeting card for someone else ---------- -->
+    <div id="btab-other" class="hidden">
+      <div class="oth-grid">
+        <div class="card">
+          <div class="ctrl-label" data-t="oth.title">كارت معايدة لحد تاني</div>
+          <p class="bday-note" style="margin:0 0 10px" data-t="oth.sub">اكتب اسم صاحبك وتاريخ ميلاده، والكارت يطلع باسمه هو — تحمّله أو تبعتهوله.</p>
+          <div class="field">
+            <label for="othName" data-t="oth.name">اسم صاحبك</label>
+            <input type="text" id="othName" maxlength="24" placeholder="سارة" data-ta="placeholder:oth.namePh" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="othDay" data-t="bday.day">اليوم</label>
+              <select id="othDay"></select>
+            </div>
+            <div class="field">
+              <label for="othMonth" data-t="bday.month">الشهر</label>
+              <select id="othMonth"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="othYear" data-t="oth.year">سنة ميلاده (اختياري)</label>
+            <input type="text" id="othYear" inputmode="numeric" maxlength="4" placeholder="1998" dir="ltr" />
+          </div>
+          <div class="bday-chips" id="othPhrases"></div>
+          <input type="text" class="bday-custom" id="othCustom" maxlength="90" placeholder="أو اكتب كلامك بنفسك…" data-ta="placeholder:bday.custom" />
+          <div class="photo-row">
+            <input type="file" id="photoInputOth" class="photo-file" accept="image/*" />
+            <label class="photo-btn" for="photoInputOth" data-t="photo.add">أضف صورة</label>
+            <img id="photoPrevOth" class="photo-prev hidden" alt="" />
+            <button type="button" class="btn-secondary hidden" id="photoClearOth" data-t="photo.clear">شيل الصورة</button>
+          </div>
+          <div class="bday-actions">
+            <button type="button" class="btn-primary" id="othDownload" data-t="bday.download">حمّل الصورة</button>
+            <button type="button" class="btn-secondary" id="othShare" data-t="bday.share">شارك</button>
+            <button type="button" class="btn-secondary" id="othCopy" data-t="oth.copyText">انسخ المعايدة</button>
+          </div>
+          <p class="bday-note" data-t="oth.note">الكارت بيتعمل على جهازك، ومفيش أي حاجة بتتبعت لأي مكان.</p>
+        </div>
+        <div>
+          <canvas id="othCanvas" class="bday-canvas" width="1080" height="1350" aria-label="كارت معايدة لشخص آخر" data-ta="aria-label:oth.cardAria"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- custom occasion counters ---------- -->
+    <div id="btab-occ" class="hidden">
+      <div class="card">
+        <div class="ctrl-label" data-t="occ.addTitle">ضيف عدّاد لمناسبة</div>
+        <div class="field">
+          <label for="occName" data-t="occ.name">اسم المناسبة</label>
+          <input type="text" id="occName" maxlength="30" placeholder="رمضان، الامتحانات، سفر…" data-ta="placeholder:occ.namePh" />
+        </div>
+        <div class="bday-chips" id="occPresets"></div>
+        <div class="field">
+          <label for="occDate" data-t="occ.date">تاريخ المناسبة</label>
+          <input type="date" id="occDate" min="1900-01-01" max="2099-12-31" />
+        </div>
+        <div class="field">
+          <span class="ctrl-label" data-t="occ.repeat">التكرار</span>
+          <div class="ctrl-pair ctrl-pair--tight">
+            <button type="button" class="ctrl-opt" id="occOnce" aria-pressed="true" data-t="occ.once">مرة واحدة</button>
+            <button type="button" class="ctrl-opt" id="occYearly" aria-pressed="false" data-t="occ.yearly">كل سنة</button>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="occAdd" data-t="occ.add">ضيف العدّاد</button>
+        <p class="bday-note" data-t="occ.note">العدّادات بتتحفظ على جهازك بس، وتقدر تمسح أي واحد في أي وقت.</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="ctrl-label" data-t="occ.listTitle">عدّاداتك</div>
+        <div class="oc-list" id="occList"></div>
+      </div>
+    </div>
+
+    <!-- ---------- zodiac + target age ---------- -->
+    <div id="btab-sign" class="hidden">
+      <div class="card">
+        <div class="field">
+          <label for="signDate" data-t="sign.date">تاريخ ميلادك</label>
+          <input type="date" id="signDate" min="1900-01-01" max="2099-12-31" />
+        </div>
+        <div class="sign-hero" id="signHero"></div>
+        <div class="bday-actions">
+          <button type="button" class="btn-secondary" id="signCopy" data-t="sign.copy">انسخ برجك</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="ctrl-label" data-t="ms.title">باقي كام يوم وأكمل سن معين</div>
+        <div class="age-chips" id="msChips"></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="msAge" data-t="ms.custom">أو اكتب سن</label>
+            <input type="text" id="msAge" inputmode="numeric" maxlength="3" dir="ltr" placeholder="25" />
+          </div>
+          <div class="field">
+            <span class="ctrl-label" style="visibility:hidden">.</span>
+            <button type="button" class="btn-secondary" id="msGo" data-t="ms.go" style="width:100%">احسب</button>
+          </div>
+        </div>
+        <div id="msOut"></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -1702,6 +2068,8 @@ button { font-family: inherit; }
     'builder.male': ['ذكر', 'Male'],
     'builder.female': ['أنثى', 'Female'],
     'builder.make': ['توليد الرقم', 'Generate the ID'],
+    'builder.random': ['عشوائي', 'Random'],
+    'builder.ten': ['١٠ أرقام للاختبار', '10 test IDs'],
     'builder.note': [
       'الأرقام المولّدة تركيبيًا صحيحة رياضيًا لكنها مش أرقام حقيقية مسجّلة في السجل المدني — استخدمها في الاختبار والتدريب فقط.',
       'Generated numbers are mathematically valid but are not real IDs registered with the Civil Registry — use them for testing and training only.'
@@ -1752,6 +2120,30 @@ button { font-family: inherit; }
     'serial.p2': ['يتغيّر هذا الكود في كل مرة تُصدر أو تجدّد فيها البطاقة أو تستخرج بدل فاقد. لذلك تطلبه البنوك ومنصة مصر الرقمية بجانب الرقم القومي كطبقة تأكيد إضافية على أنك تحمل أحدث نسخة سارية من البطاقة.', 'This code changes every time the card is issued, renewed or replaced. That is why banks and the Digital Egypt platform ask for it alongside the national ID, as extra proof that you hold the latest valid card.'],
 
     'nav.services': ['خدمات', 'Services'],
+    'nav.birthday': ['عيد الميلاد', 'Birthday'],
+    'name.ph': ['اسمك (اختياري) — بيظهر في التحليل وفي كارت عيد الميلاد', 'Your name (optional) — shown in the analysis and on the birthday card'],
+    'name.aria': ['اسمك', 'Your name'],
+    'bday.namePh': ['اسمك على الكارت (اختياري)', 'Your name on the card (optional)'],
+    'bday.title': ['عيد الميلاد والمناسبات', 'Birthdays & occasions'],
+    'bday.sub': ['عدّاد عيد ميلادك، كارت معايدة لحد تاني، عدّادات لأي مناسبة، وبرجك وسنك — كله على جهازك، مفيش سيرفر ولا حساب.', 'Your birthday countdown, a greeting card for someone else, countdowns for any occasion, and your sign and age — all on your device, no server and no account.'],
+    'bday.off': ['مش مفعّل', 'Not set'],
+    'bday.day': ['اليوم', 'Day'],
+    'bday.month': ['الشهر', 'Month'],
+    'bday.year': ['السنة (اختياري)', 'Year (optional)'],
+    'bday.activate': ['فعّل العدّاد', 'Start the countdown'],
+    'bday.note': ['العدّاد بيتحفظ في متصفحك بس. تقدر توقفه وتمسحه في أي وقت.', 'The countdown is stored in your browser only. You can stop and clear it any time.'],
+    'bday.days': ['يوم', 'days'],
+    'bday.hours': ['ساعة', 'hours'],
+    'bday.mins': ['دقيقة', 'minutes'],
+    'bday.secs': ['ثانية', 'seconds'],
+    'bday.stop': ['إيقاف العدّاد', 'Stop the countdown'],
+    'bday.shareTitle': ['كارت المشاركة', 'Share card'],
+    'bday.custom': ['أو اكتب عبارتك بنفسك…', 'Or write your own words…'],
+    'bday.cardAria': ['كارت عيد الميلاد', 'Birthday card'],
+    'bday.download': ['حمّل الصورة', 'Download image'],
+    'bday.share': ['شارك', 'Share'],
+    'bday.copyText': ['انسخ العبارة', 'Copy the words'],
+    'bday.shareNote': ['الصورة بتتعمل على جهازك. زرار «شارك» بيفتح مشاركة الموبايل لو المتصفح بيدعمها، وإلا بينزّل الصورة وبياخد العبارة جاهزة للنسخ.', 'The image is made on your device. Share opens the phone share sheet when the browser supports it; otherwise it downloads the image and copies the words.'],
     'svc.title': ['خدمات مصرية', 'Egyptian services'],
     'svc.sub': ['روابط رسمية بتفتح على موقع الجهة نفسه في تاب جديد. كل رابط هنا اتفحص فعليًا قبل ما يتحط، ومفيش أي طلب بيتبعت من الصفحة دي.', 'Official links that open the authority\'s own site in a new tab. Every link here was actually checked before it went in, and nothing is sent from this page.'],
     'svc.ph': ['ابحث باسم الخدمة أو الجهة…', 'Search a service or authority…'],
@@ -1761,7 +2153,77 @@ button { font-family: inherit; }
     'batch.xlsx': ['تنزيل Excel', 'Download Excel'],
     'footer.text': [APP.ar + ' — تحليل محلي 100% داخل متصفحك. الفحص يثبت السلامة التركيبية والرياضية فقط ولا يغني عن التحقق الرسمي من السجل المدني.', APP.en + ' — 100% local analysis in your browser. This check proves structural and mathematical validity only and does not replace official Civil Registry verification.'],
     'footer.credit': ['مبني على أداة هويّة مفتوحة المصدر', 'Built on the open-source Hawiyya tool'],
-    'keys.title': ['اختصارات لوحة المفاتيح', 'Keyboard shortcuts']
+    'keys.title': ['اختصارات لوحة المفاتيح', 'Keyboard shortcuts'],
+    'bday.tabs': ['أقسام المناسبات', 'Occasion sections'],
+    'bday.tabMe': ['عيد ميلادي', 'My birthday'],
+    'bday.tabOther': ['معايدة', 'Card'],
+    'bday.tabOcc': ['عدّادات', 'Counters'],
+    'bday.tabSign': ['برجي وسني', 'Sign & age'],
+    'oth.title': ['كارت معايدة لحد تاني', 'A greeting card for someone else'],
+    'oth.sub': ['اكتب اسم صاحبك وتاريخ ميلاده، والكارت يطلع باسمه هو — تحمّله أو تبعتهوله.', 'Type their name and birth date and the card comes out for them — download it or send it over.'],
+    'oth.name': ['اسم صاحبك', 'Their name'],
+    'oth.namePh': ['سارة', 'Sara'],
+    'oth.year': ['سنة ميلاده (اختياري)', 'Their birth year (optional)'],
+    'oth.cardAria': ['كارت معايدة لشخص آخر', 'Greeting card for someone else'],
+    'oth.copyText': ['انسخ المعايدة', 'Copy the message'],
+    'oth.note': ['الكارت بيتعمل على جهازك، ومفيش أي حاجة بتتبعت لأي مكان.', 'The card is made on your device and nothing is uploaded.'],
+    'occ.addTitle': ['ضيف عدّاد لمناسبة', 'Add a countdown'],
+    'occ.name': ['اسم المناسبة', 'Occasion name'],
+    'occ.namePh': ['رمضان، الامتحانات، سفر…', 'Ramadan, exams, a trip…'],
+    'occ.date': ['تاريخ المناسبة', 'Occasion date'],
+    'occ.repeat': ['التكرار', 'Repeats'],
+    'occ.once': ['مرة واحدة', 'One time'],
+    'occ.yearly': ['كل سنة', 'Every year'],
+    'occ.add': ['ضيف العدّاد', 'Add the counter'],
+    'occ.note': ['العدّادات بتتحفظ على جهازك بس، وتقدر تمسح أي واحد في أي وقت.', 'Counters are saved on your device only, and you can delete any of them.'],
+    'occ.listTitle': ['عدّاداتك', 'Your counters'],
+    'occ.empty': ['لسه مفيش عدّادات. ضيف أول مناسبة من فوق.', 'No counters yet. Add your first one above.'],
+    'occ.past': ['فاتت', 'passed'],
+    'occ.today': ['النهارده', 'today'],
+    'occ.days': ['يوم', 'days'],
+    'occ.delete': ['مسح العدّاد', 'Delete counter'],
+    'sign.date': ['تاريخ ميلادك', 'Your birth date'],
+    'sign.copy': ['انسخ برجك', 'Copy your sign'],
+    'sign.element': ['العنصر', 'Element'],
+    'sign.boundary': ['الحدود بين الأبراج بتختلف بيوم في بعض السنين — لو اتولدت على الحد، جرّب تاريخ تاني وشوف.', 'Sign boundaries shift by a day in some years — if you were born on the edge, try the day either side.'],
+    'sign.empty': ['اكتب تاريخ ميلادك فوق وأنا أقولك برجك.', 'Type your birth date above and I will tell you your sign.'],
+    'ms.title': ['باقي كام يوم وأكمل سن معين', 'Days until a target age'],
+    'ms.custom': ['أو اكتب سن', 'Or type an age'],
+    'ms.go': ['احسب', 'Calculate'],
+    'ms.days': ['يوم', 'days'],
+    'ms.left': ['باقي', 'Left'],
+    'ms.passed': ['عدّيت السن ده بـ', 'Passed it by'],
+    'ms.date': ['التاريخ', 'Date'],
+    'ms.copy': ['انسخ النتيجة', 'Copy the result'],
+    'weird.title': ['عمرك بالتفاصيل الغريبة', 'Your age, oddly measured'],
+    'weird.sub': ['تقديري على أساس 75 ضربة قلب و16 نفس في الدقيقة', 'Estimated at 75 beats and 16 breaths per minute'],
+    'weird.secs': ['ثانية عشتها', 'seconds lived'],
+    'weird.beats': ['ضربة قلب', 'heartbeats'],
+    'weird.breaths': ['نفس', 'breaths'],
+    'weird.spins': ['لفة كاملة حوالين الشمس', 'trips around the sun'],
+    'weird.copy': ['انسخ الأرقام', 'Copy the numbers'],
+    'map.title': ['موقع المحافظة على الخريطة', 'The governorate on the map'],
+    'map.cap': ['خريطة تخطيطية — المواقع تقريبية والنقاط مش حدود إدارية.', 'Schematic map — positions are approximate and the dots are not administrative borders.'],
+    'map.unknown': ['كود المحافظة غير معتمد، فمفيش موقع على الخريطة.', 'The governorate code is unrecognized, so there is no position on the map.'],
+    'map.outside': ['خارج الجمهورية — مفيش موقع على خريطة مصر.', 'Outside Egypt — no position on the country map.'],
+    'copy.analysis': ['انسخ التحليل (واتساب)', 'Copy the analysis (WhatsApp)'],
+    'photo.add': ['أضف صورة', 'Add a photo'],
+    'photo.change': ['غيّر الصورة', 'Change photo'],
+    'photo.clear': ['شيل الصورة', 'Remove photo'],
+    'photo.note': ['الصورة مؤقتة: بتظهر على الكارت وبس، وبتتمسح من الذاكرة أول ما الكارت يتعمل أو لما تدوس «شيل الصورة». مفيش حاجة بتتخزن على جهازك ومفيش حاجة بتطلع منه.', 'The photo is temporary: it goes on the card only and is cleared from memory as soon as the card is made, or when you press Remove. Nothing is stored on your device and nothing leaves it.'],
+    'photo.bad': ['الملف ده مش صورة', 'That file is not an image'],
+    'photo.saved': ['الصورة اتحفظت على جهازك', 'Photo saved on your device'],
+    'photo.removed': ['الصورة اتشالت', 'Photo removed'],
+    'mem.title': ['ذكرياتي', 'My memories'],
+    'mem.sub': ['مؤقتة للجلسة — بتظهر على كارت عيد الميلاد وبتتمسح بعدها', 'Session-only — shown on the birthday card, then erased'],
+    'mem.text': ['الذكرى', 'The memory'],
+    'mem.ph': ['أول مرة… / السنة اللي…', 'The first time… / The year…'],
+    'mem.year': ['السنة (اختياري)', 'Year (optional)'],
+    'mem.add': ['ضيف الذكرى', 'Add the memory'],
+    'mem.empty': ['لسه مفيش ذكريات. أول ذكرى بتفضل أحلى حاجة في الكارت.', 'No memories yet. The first one is the best thing on the card.'],
+    'mem.delete': ['مسح الذكرى', 'Delete memory'],
+    'mem.added': ['الذكرى اتضافت', 'Memory added'],
+    'mem.need': ['اكتب الذكرى الأول', 'Type the memory first'],
   };
 
   var LANG = 'ar';
@@ -2154,7 +2616,7 @@ button { font-family: inherit; }
   /* ------------------------------------------------------------------ */
   /* 6. WORKSPACE NAVIGATION (glass rail + mobile dock)                   */
   /* ------------------------------------------------------------------ */
-  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide', 'services'];
+  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide', 'services', 'birthday'];
 
   function moveIndicator(navId, indId) {
     var nav = document.getElementById(navId);
@@ -2211,6 +2673,7 @@ button { font-family: inherit; }
     }
     if (ws === 'guide') renderGovGrid();
     if (ws === 'services') renderServices();
+    if (ws === 'birthday') bdayRender();
     if (ws === 'builder') initBuilder();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -2424,7 +2887,11 @@ button { font-family: inherit; }
         }).join('') + '</div></div>';
     }
 
+    var egMapHtml = egMapCard(res);
+    var weirdHtml = weirdCard(res);
+
     analyzerResults.innerHTML =
+      (state.userName ? '<div class="greet stagger-1">' + t('أهلًا يا', 'Hello') + ' <b>' + xmlEsc(state.userName) + '</b></div>' : '') +
       '<div class="status-bar ' + statusClass + ' stagger-1">' +
         '<div class="status-top"><span>' + statusTitle + '</span><span class="mono id-ltr" style="font-size:0.76rem;">' + group4(res.id) + '</span></div>' +
         (res.errors.length ? '<ul class="status-errs">' + res.errors.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>' : '') +
@@ -2512,6 +2979,8 @@ button { font-family: inherit; }
         '</article>' +
       '</div>' +
 
+      egMapHtml +
+
       '<div class="card acc-card" id="mathAccCard">' +
         '<div class="acc-panel"><div class="acc-inner"><div class="acc-content">' +
           '<div class="math-grid">' + mathTiles + '</div>' +
@@ -2525,6 +2994,7 @@ button { font-family: inherit; }
       '</div>' +
 
       msHtml +
+      weirdHtml +
 
       '<div class="copy-row stagger-3">' +
         '<span class="lbl">' + t('انسخ:', 'Copy:') + '</span>' +
@@ -2536,8 +3006,9 @@ button { font-family: inherit; }
       '<div class="quick-actions stagger-3">' +
         '<button type="button" class="btn-primary" id="actGoStudio">' + t('إنشاء بطاقة PNG', 'Create PNG card') + '</button>' +
         '<button type="button" class="btn-secondary" id="actGoCompare">' + t('مقارنة هذا الرقم برقم آخر', 'Compare with another ID') + '</button>' +
-        '<button type="button" class="btn-secondary" id="actCopySummary">' + t('نسخ الملخص النصي', 'Copy text summary') + '</button>' +
+        '<button type="button" class="btn-secondary" id="actCopySummary">' + t('انسخ التحليل (واتساب)', 'Copy the analysis (WhatsApp)') + '</button>' +
         '<button type="button" class="btn-secondary" id="actShareLink" title="' + t('رابط يفتح الصفحة والرقم محلّل جاهز', 'A link that opens the page with this ID analysed') + '">' + t('نسخ رابط المشاركة', 'Copy share link') + '</button>' +
+        '<button type="button" class="btn-secondary" id="actBday">' + t('عدّاد عيد الميلاد', 'Birthday countdown') + '</button>' +
         '<button type="button" class="btn-secondary" id="actPrint">' + t('طباعة / PDF', 'Print / PDF') + '</button>' +
       '</div>' +
       '<p class="share-note hidden" id="shareOut" dir="ltr"></p>' +
@@ -2606,20 +3077,24 @@ button { font-family: inherit; }
       switchWorkspace('compare');
     });
     document.getElementById('actPrint').addEventListener('click', function () { window.print(); });
+    var mapSvg = document.getElementById('egMapSvg');
+    if (mapSvg) {
+      mapSvg.addEventListener('click', function (e) {
+        var dot = e.target && e.target.closest ? e.target.closest('[data-gov]') : null;
+        if (!dot) return;
+        var code = dot.getAttribute('data-gov');
+        var g = GOV_MAP[code];
+        var gEl = document.getElementById('egMapGov');
+        var mEl = document.getElementById('egMapMeta');
+        if (g && gEl) gEl.textContent = govName(g);
+        if (g && mEl) mEl.textContent = govRegion(g) + ' · ' + t('كود ', 'code ') + code;
+      });
+    }
+    var weirdBtn = document.getElementById('weirdCopy');
+    if (weirdBtn) weirdBtn.addEventListener('click', function () { copyText(weirdText(res), t('اتنسخت الأرقام', 'Numbers copied')); });
+    document.getElementById('actBday').addEventListener('click', function () { bdayFromParsed(res); });
     document.getElementById('actCopySummary').addEventListener('click', function () {
-      var txt = [
-        t('الرقم القومي: ' + res.id, 'National ID: ' + res.id),
-        t('الحالة: ' + statusTitle, 'Status: ' + statusTitle),
-        t('الميلاد: ' + (res.dateValid ? res.dayName + '، ' + res.gregText + ' (' + res.gregNum + ')' : 'غير صالح'),
-          'Birth: ' + (res.dateValid ? res.dayName + ', ' + res.gregText + ' (' + res.gregNum + ')' : 'Invalid')),
-        t('الهجري: ' + (res.dateValid ? res.hijriText : '—'), 'Hijri: ' + (res.dateValid ? res.hijriText : '—')),
-        t('العمر: ' + (res.age ? res.age.years + ' سنة · ' + res.age.months + ' شهر · ' + res.age.days + ' يوم' : '—'),
-          'Age: ' + (res.age ? res.age.years + ' years · ' + res.age.months + ' months · ' + res.age.days + ' days' : '—')),
-        t('المحافظة: ' + (res.gov ? govName(res.gov) + ' (' + res.govCode + ')' : res.govCode),
-          'Governorate: ' + (res.gov ? govName(res.gov) + ' (' + res.govCode + ')' : res.govCode)),
-        t('النوع: ' + res.genderLabel, 'Gender: ' + res.genderLabel)
-      ].join('\n');
-      copyText(txt, t('تم نسخ الملخص النصي', 'Summary copied'));
+      copyText(analysisText(res), t('اتنسخ التحليل كله', 'The whole analysis was copied'));
     });
   }
 
@@ -4045,11 +4520,1325 @@ button { font-family: inherit; }
     });
   }
 
+
+  /* ------------------------------------------------------------------ */
+  /* 20b. THE USER'S NAME (local only)                                    */
+  /* ------------------------------------------------------------------ */
+  var NAME_KEY = 'shafra_name';
+
+  function nameLoad() {
+    try { return (localStorage.getItem(NAME_KEY) || '').slice(0, 24); } catch (_) { return ''; }
+  }
+
+  function setUserName(v, silent) {
+    var clean = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    state.userName = clean;
+    try { if (clean) localStorage.setItem(NAME_KEY, clean); else localStorage.removeItem(NAME_KEY); } catch (_) {}
+    var a = document.getElementById('userName');
+    if (a && a.value !== clean) a.value = clean;
+    var b = document.getElementById('bdayName');
+    if (b && b.value !== clean) b.value = clean;
+    if (state.mainParsed) renderAnalyzerResults(state.mainParsed);
+    if (state.bday) { bdayTick(); bdayDrawCard(); }
+    if (!silent) { /* no toast: typing is continuous */ }
+  }
+
+  function initName() {
+    state.userName = nameLoad();
+    var a = document.getElementById('userName');
+    var b = document.getElementById('bdayName');
+    if (a) {
+      a.value = state.userName;
+      a.addEventListener('input', function () { setUserName(a.value, true); });
+      a.addEventListener('change', function () { setUserName(a.value); });
+    }
+    if (b) {
+      b.value = state.userName;
+      b.addEventListener('input', function () { setUserName(b.value, true); });
+      b.addEventListener('change', function () { setUserName(b.value); });
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 21. BIRTHDAY COUNTDOWN + SHARE CARD (local only)                     */
+  /* ------------------------------------------------------------------ */
+  var BDAY_KEY = 'shafra_bday';
+
+  var BDAY_PHRASES = [
+    ['كل سنة وأنت أحلى حاجة حصلت لي.', 'Happy birthday to the best thing that happened to me.'],
+    ['عيد ميلاد سعيد يا أغلى إنسان في الدنيا.', 'Happy birthday to the dearest person in my life.'],
+    ['سنة جديدة من عمرك، وأنا عايز أكون فيها جنبك.', 'A new year of your life, and I want to be in it beside you.'],
+    ['كل يوم معاك عيد، والنهارده عيدين.', 'Every day with you is a celebration; today there are two.'],
+    ['يا رب السنة الجاية تكون أحلى وأهدى عليك.', 'May the coming year be kinder and happier for you.'],
+    ['بتكبر سنة، وبتحلو سنة.', 'One year older, one year sweeter.'],
+    ['باقي كام يوم وأقولك كل سنة وأنت طيب.', 'Counting the days until I get to wish you a happy birthday.'],
+    ['عيد ميلاد سعيد يا صاحبي، وعقبال مية سنة.', 'Happy birthday, my friend. Here is to a hundred more.']
+  ];
+
+  function bdayMonthNames() {
+    return LANG === 'en'
+      ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+      : ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  }
+
+  function bdayLoad() {
+    try {
+      var raw = localStorage.getItem(BDAY_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.d || !o.m) return null;
+      return o;
+    } catch (_) { return null; }
+  }
+
+  function bdaySave(o) {
+    try { localStorage.setItem(BDAY_KEY, JSON.stringify(o)); } catch (_) {}
+    try { celMine(260); } catch (_) {}
+  }
+
+  function bdayClear() {
+    try { localStorage.removeItem(BDAY_KEY); } catch (_) {}
+  }
+
+  function bdayNext(now) {
+    var b = state.bday;
+    if (!b) return null;
+    var y = now.getFullYear();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t = new Date(y, b.m - 1, b.d, 0, 0, 0, 0);
+    if (t.getTime() < today.getTime()) t = new Date(y + 1, b.m - 1, b.d, 0, 0, 0, 0);
+    return t;
+  }
+
+  function bdayParts() {
+    var now = new Date();
+    var target = bdayNext(now);
+    if (!target) return null;
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var isToday = target.getTime() === today.getTime();
+    var diff = isToday ? 0 : Math.max(0, target.getTime() - now.getTime());
+    var days = Math.floor(diff / 86400000);
+    var hours = Math.floor((diff % 86400000) / 3600000);
+    var mins = Math.floor((diff % 3600000) / 60000);
+    var secs = Math.floor((diff % 60000) / 1000);
+    return { target: target, days: days, hours: hours, mins: mins, secs: secs, isToday: isToday };
+  }
+
+  function bdayDateLabel() {
+    var b = state.bday;
+    if (!b) return '';
+    var months = bdayMonthNames();
+    return b.d + ' ' + months[b.m - 1] + (b.y ? ' ' + b.y : '');
+  }
+
+  function bdayTargetLabel() {
+    var p = bdayParts();
+    if (!p || !state.bday) return '';
+    var months = bdayMonthNames();
+    return state.bday.d + ' ' + months[state.bday.m - 1] + ' ' + p.target.getFullYear();
+  }
+
+  function bdayPhraseText() {
+    var custom = (state.bdayPhraseCustom || '').trim();
+    if (custom) return custom;
+    var i = state.bdayPhrase || 0;
+    var p = BDAY_PHRASES[i] || BDAY_PHRASES[0];
+    return LANG === 'en' ? p[1] : p[0];
+  }
+
+  function bdayTick() {
+    var p = bdayParts();
+    if (!p) return;
+    var set = function (id, v) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(v).padStart(2, '0');
+    };
+    set('bdayDays', p.days);
+    set('bdayHours', p.hours);
+    set('bdayMins', p.mins);
+    set('bdaySecs', p.secs);
+    var head = document.getElementById('bdayHeadline');
+    if (head) {
+      head.textContent = p.isToday
+        ? (state.userName ? t('كل سنة وأنت طيب يا ' + state.userName + ' 🎉', 'Happy birthday, ' + state.userName + ' 🎉') : t('النهارده عيد ميلادك! 🎉', 'It is your birthday today! 🎉'))
+        : (state.userName ? t('باقي على عيد ميلاد ' + state.userName, 'Counting down to ' + state.userName + "'s birthday") : t('باقي على عيد ميلادك', 'Counting down to your birthday'));
+    }
+    var sub = document.getElementById('bdaySub');
+    if (sub) {
+      sub.textContent = p.isToday
+        ? t('العدّاد بيكمل للسنة اللي جاية.', 'The counter rolls on to next year.')
+        : t('الموعد: ' + bdayTargetLabel(), 'Date: ' + bdayTargetLabel());
+    }
+  }
+
+  function bdayRender() {
+    var setup = document.getElementById('bdaySetupCard');
+    var live = document.getElementById('bdayLive');
+    var pill = document.getElementById('bdayStatePill');
+    if (!setup || !live) return;
+    var on = !!state.bday;
+    setup.classList.toggle('hidden', on);
+    live.classList.toggle('hidden', !on);
+    if (pill) pill.textContent = on ? t('شغّال', 'Active') : t('مش مفعّل', 'Not set');
+    if (on) {
+      document.getElementById('bdayDay').value = state.bday.d;
+      document.getElementById('bdayMonth').value = state.bday.m;
+      document.getElementById('bdayYear').value = state.bday.y || '';
+      bdayTick();
+      bdayRenderPhrases();
+      bdayDrawCard();
+    }
+  }
+
+  function bdayRenderPhrases() {
+    var box = document.getElementById('bdayPhrases');
+    if (!box) return;
+    box.innerHTML = BDAY_PHRASES.map(function (p, i) {
+      var txt = LANG === 'en' ? p[1] : p[0];
+      return '<button type="button" class="bday-chip" data-phrase="' + i + '" aria-pressed="' + String(!state.bdayPhraseCustom && (state.bdayPhrase || 0) === i) + '">' +
+        xmlEsc(txt) + '</button>';
+    }).join('');
+    box.querySelectorAll('[data-phrase]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.bdayPhrase = Number(b.dataset.phrase);
+        state.bdayPhraseCustom = '';
+        var custom = document.getElementById('bdayCustom');
+        if (custom) custom.value = '';
+        bdayPersistPhrase();
+        bdayRenderPhrases();
+        bdayDrawCard();
+      });
+    });
+  }
+
+  function bdayPersistPhrase() {
+    if (!state.bday) return;
+    state.bday.phrase = state.bdayPhrase || 0;
+    state.bday.custom = state.bdayPhraseCustom || '';
+    bdaySave(state.bday);
+  }
+
+  function bdayWrap(ctx, text, maxWidth) {
+    var words = String(text).split(/\s+/);
+    var lines = [], line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function bdayDrawCard() {
+    var cv = document.getElementById('bdayCanvas');
+    if (!cv || !state.bday) return;
+    var W = 1080, H = 1350;
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var p = bdayParts();
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0b1530');
+    g.addColorStop(0.55, '#14244d');
+    g.addColorStop(1, '#0a1229');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    /* soft gold glow */
+    var rg = ctx.createRadialGradient(W * 0.78, H * 0.16, 40, W * 0.78, H * 0.16, 520);
+    rg.addColorStop(0, 'rgba(240,192,64,0.28)');
+    rg.addColorStop(1, 'rgba(240,192,64,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+
+    /* brand */
+    ctx.fillStyle = '#f0c040';
+    ctx.font = '900 46px Tajawal, Arial, sans-serif';
+    ctx.fillText(appName(), W - 72, 116);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '500 28px Tajawal, Arial, sans-serif';
+    ctx.fillText(t('عدّاد عيد الميلاد', 'Birthday countdown'), W - 72, 158);
+
+    /* optional photo badge (top-inline-start) */
+    photoDraw(ctx);
+
+    /* name + phrase */
+    var phrase = bdayPhraseText();
+    var nameLine = state.userName ? t('يا ' + state.userName, 'Dear ' + state.userName) : '';
+    ctx.font = '700 58px Tajawal, Arial, sans-serif';
+    var lines = bdayWrap(ctx, phrase, W - 180).slice(0, 5);
+    var blockTop = 250, blockBottom = 690;
+    var textH = (nameLine ? 96 : 0) + lines.length * 82;
+    var y0 = blockTop + Math.max(0, (blockBottom - blockTop - textH) / 2);
+    if (nameLine) {
+      ctx.font = '800 56px Tajawal, Arial, sans-serif';
+      ctx.fillStyle = '#f0c040';
+      ctx.fillText(nameLine, W - 90, y0 + 60);
+      y0 += 96;
+    }
+    ctx.font = '700 58px Tajawal, Arial, sans-serif';
+    ctx.fillStyle = '#ffffff';
+    lines.forEach(function (ln, i) {
+      ctx.fillText(ln, W - 90, y0 + 62 + i * 82);
+    });
+
+    /* countdown */
+    var boxTop = H - 620;
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    roundRect(ctx, 72, boxTop, W - 144, 330, 36);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(240,192,64,0.35)';
+    ctx.lineWidth = 3;
+    roundRect(ctx, 72, boxTop, W - 144, 330, 36);
+    ctx.stroke();
+
+    var units = [
+      [String(p.days), t('يوم', 'days')],
+      [String(p.hours).padStart(2, '0'), t('ساعة', 'hours')],
+      [String(p.mins).padStart(2, '0'), t('دقيقة', 'minutes')],
+      [String(p.secs).padStart(2, '0'), t('ثانية', 'seconds')]
+    ];
+    var cellW = (W - 144) / 4;
+    units.forEach(function (u, i) {
+      var cx = 72 + cellW * i + cellW / 2;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f0c040';
+      ctx.font = '900 104px Tajawal, Arial, sans-serif';
+      ctx.fillText(u[0], cx, boxTop + 170);
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.font = '700 30px Tajawal, Arial, sans-serif';
+      ctx.fillText(u[1], cx, boxTop + 236);
+      ctx.textAlign = 'right';
+    });
+
+    /* date + footer */
+    ctx.textAlign = 'right';
+    var memLine = memCardText();
+    if (memLine) {
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.font = '600 30px Tajawal, Arial, sans-serif';
+      ctx.fillText(clipText(ctx, memLine, W - 180), W - 90, H - 232);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = '700 40px Tajawal, Arial, sans-serif';
+    ctx.fillText(p.isToday ? t('النهارده عيد ميلاده 🎉', 'Birthday today 🎉') : bdayTargetLabel(), W - 90, memLine ? H - 168 : H - 200);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.font = '500 26px Tajawal, Arial, sans-serif';
+    ctx.fillText(t('اتعمل على شفرة — مُحلّل الرقم القومي المصري', 'Made with ' + appName() + ' — Egyptian national ID analyzer'), W - 90, H - 96);
+    ctx.textAlign = 'left';
+    ctx.fillText(t('محلي 100%', '100% local'), 72, H - 96);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function bdayDownload() {
+    var cv = document.getElementById('bdayCanvas');
+    if (!cv) return;
+    if (!cv.toBlob) { showToast(t('متصفحك مش بيدعم حفظ الصورة', 'Your browser cannot save the image')); return; }
+    cv.toBlob(function (blob) {
+      downloadBlob(blob, 'shafra-birthday.png');
+      wipeTemp(true);
+      showToast(t('اتحمّل الكارت، والصورة والذكريات اتمسحوا من الجهاز', 'Card saved; the photo and memories were erased from this device'));
+    }, 'image/png');
+  }
+
+  function bdayShare() {
+    var cv = document.getElementById('bdayCanvas');
+    if (!cv) return;
+    var phrase = bdayPhraseText();
+    var p = bdayParts();
+    var text = phrase + (p ? '\n' + t('باقي ' + p.days + ' يوم على عيد الميلاد', p.days + ' days to go') : '') + '\n' + appName();
+    var fallback = function () {
+      bdayDownload();
+      copyText(text, t('اتحمّلت الصورة، والعبارة اتنسخت', 'Image downloaded and the text copied'));
+    };
+    if (!cv.toBlob) { fallback(); return; }
+    cv.toBlob(function (blob) {
+      var file = null;
+      try { file = new File([blob], 'shafra-birthday.png', { type: 'image/png' }); } catch (_) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        navigator.share({ files: [file], text: text }).then(function () { wipeTemp(true); }).catch(function () { fallback(); });
+      } else {
+        fallback();
+      }
+    }, 'image/png');
+  }
+
+  function bdayActivate() {
+    var d = Number(document.getElementById('bdayDay').value);
+    var m = Number(document.getElementById('bdayMonth').value);
+    var yRaw = (document.getElementById('bdayYear').value || '').trim();
+    var y = yRaw ? Number(toWestern(yRaw)) : null;
+    if (!d || !m) { showToast(t('اختار اليوم والشهر', 'Pick a day and a month')); return; }
+    if (y && (y < 1900 || y > 2100)) { showToast(t('السنة لازم تكون بين 1900 و2100', 'Year must be between 1900 and 2100')); return; }
+    state.bday = { d: d, m: m, y: y, phrase: state.bdayPhrase || 0, custom: state.bdayPhraseCustom || '' };
+    bdaySave(state.bday);
+    bdayRender();
+    showToast(t('العدّاد اتفعّل على الجهاز ده', 'Countdown started on this device'));
+  }
+
+  function bdayStop() {
+    state.bday = null;
+    bdayClear();
+    bdayRender();
+    showToast(t('العدّاد اتوقف واتمسح', 'Countdown stopped and removed'));
+  }
+
+  function initBday() {
+    var daySel = document.getElementById('bdayDay');
+    var monSel = document.getElementById('bdayMonth');
+    if (!daySel || !monSel) return;
+    var opts = function (n, fn) {
+      var out = '';
+      for (var i = 1; i <= n; i++) out += '<option value="' + i + '">' + fn(i) + '</option>';
+      return out;
+    };
+    daySel.innerHTML = opts(31, function (i) { return i; });
+    monSel.innerHTML = opts(12, function (i) { return bdayMonthNames()[i - 1]; });
+
+    var saved = bdayLoad();
+    if (saved) {
+      state.bday = saved;
+      state.bdayPhrase = saved.phrase || 0;
+      state.bdayPhraseCustom = saved.custom || '';
+    }
+    var custom = document.getElementById('bdayCustom');
+    if (custom) {
+      custom.value = state.bdayPhraseCustom || '';
+      custom.addEventListener('input', function () {
+        state.bdayPhraseCustom = custom.value;
+        bdayPersistPhrase();
+        bdayRenderPhrases();
+        bdayDrawCard();
+      });
+    }
+    var on = function (id, fn) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', fn);
+    };
+    on('bdayActivate', bdayActivate);
+    on('bdayReset', bdayStop);
+    on('bdayStop2', bdayStop);
+    on('bdayDownload', bdayDownload);
+    on('bdayShare', bdayShare);
+    on('bdayCopyText', function () { copyText(bdayPhraseText(), t('اتنسخت العبارة', 'Phrase copied')); });
+    bdayRender();
+    setInterval(function () {
+      if (state.bday) bdayTick();
+    }, 1000);
+  }
+
+  /* pre-fill the birthday from an analysed ID and open the countdown */
+  function bdayFromParsed(parsed) {
+    if (!parsed || !parsed.dateValid) return;
+    state.bday = { d: parsed.dd, m: parsed.mm, y: parsed.fullYear, phrase: state.bdayPhrase || 0, custom: state.bdayPhraseCustom || '' };
+    bdaySave(state.bday);
+    bdayRender();
+    switchWorkspace('birthday');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 22. OCCASIONS — greeting card for someone else, custom counters,     */
+  /*     zodiac + target age, the Egypt map and odd age stats (local)     */
+  /* ------------------------------------------------------------------ */
+  var OCC_KEY = 'shafra_occasions';
+  var occList = [];
+  var othState = { phrase: 0, custom: '' };
+  var othDateTouched = false;
+  var signState = { age: 21 };
+
+  function btabSwitch(key) {
+    ['me', 'other', 'occ', 'sign'].forEach(function (k) {
+      var el = document.getElementById('btab-' + k);
+      if (el) el.classList.toggle('hidden', k !== key);
+    });
+    document.querySelectorAll('[data-btab]').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.btab === key));
+    });
+    if (key === 'occ') occRender();
+    if (key === 'sign') renderSign();
+    if (key === 'other') drawOtherCard();
+  }
+
+  function initBdayTabs() {
+    document.querySelectorAll('[data-btab]').forEach(function (b) {
+      b.addEventListener('click', function () { btabSwitch(b.dataset.btab); });
+    });
+  }
+
+  /* ---------------- greeting card for someone else ---------------- */
+  function fillDayMonth(dayId, monId, dd, mm) {
+    var ds = document.getElementById(dayId), ms = document.getElementById(monId);
+    if (!ds || !ms) return;
+    var out = '';
+    for (var i = 1; i <= 31; i++) out += '<option value="' + i + '">' + i + '</option>';
+    ds.innerHTML = out;
+    ms.innerHTML = bdayMonthNames().map(function (n, i) {
+      return '<option value="' + (i + 1) + '">' + n + '</option>';
+    }).join('');
+    if (dd) ds.value = String(dd);
+    if (mm) ms.value = String(mm);
+  }
+
+  function othName() {
+    var el = document.getElementById('othName');
+    return el ? String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, 24) : '';
+  }
+
+  function othDate() {
+    var dEl = document.getElementById('othDay'), mEl = document.getElementById('othMonth'), yEl = document.getElementById('othYear');
+    var d = dEl ? Number(dEl.value) : 0;
+    var m = mEl ? Number(mEl.value) : 0;
+    var yRaw = yEl ? String(yEl.value || '').replace(/[^0-9٠-٩]/g, '') : '';
+    var y = yRaw ? Number(toWestern(yRaw)) : null;
+    if (y && (y < 1900 || y > 2100)) y = null;
+    return { d: d, m: m, y: y };
+  }
+
+  function othPhraseText() {
+    var c = (othState.custom || '').trim();
+    if (c) return c;
+    var p = BDAY_PHRASES[othState.phrase] || BDAY_PHRASES[0];
+    return LANG === 'en' ? p[1] : p[0];
+  }
+
+  function renderOthPhrases() {
+    var box = document.getElementById('othPhrases');
+    if (!box) return;
+    box.innerHTML = BDAY_PHRASES.map(function (p, i) {
+      var txt = LANG === 'en' ? p[1] : p[0];
+      return '<button type="button" class="bday-chip" data-ophrase="' + i + '" aria-pressed="' +
+        String(!othState.custom && othState.phrase === i) + '">' + xmlEsc(txt) + '</button>';
+    }).join('');
+    box.querySelectorAll('[data-ophrase]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        othState.phrase = Number(b.dataset.ophrase);
+        othState.custom = '';
+        var c = document.getElementById('othCustom');
+        if (c) c.value = '';
+        renderOthPhrases();
+        drawOtherCard();
+      });
+    });
+  }
+
+  function daysToBirthday(dt) {
+    if (!dt || !dt.d || !dt.m) return null;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t1 = new Date(now.getFullYear(), dt.m - 1, dt.d, 0, 0, 0, 0);
+    if (t1.getTime() < today.getTime()) t1 = new Date(now.getFullYear() + 1, dt.m - 1, dt.d, 0, 0, 0, 0);
+    return Math.round((t1.getTime() - today.getTime()) / 86400000);
+  }
+
+  function othDateLabel() {
+    var dt = othDate();
+    if (!dt.d || !dt.m) return '';
+    return dt.d + ' ' + bdayMonthNames()[dt.m - 1] + (dt.y ? ' ' + dt.y : '');
+  }
+
+  function drawOtherCard() {
+    var cv = document.getElementById('othCanvas');
+    if (!cv) return;
+    var W = 1080, H = 1350;
+    if (cv.width !== W) { cv.width = W; cv.height = H; }
+    var ctx = cv.getContext('2d');
+    var name = othName();
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#12244d');
+    g.addColorStop(0.55, '#1b2f63');
+    g.addColorStop(1, '#0b1530');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var rg = ctx.createRadialGradient(W * 0.2, H * 0.12, 40, W * 0.2, H * 0.12, 540);
+    rg.addColorStop(0, 'rgba(240,192,64,0.26)');
+    rg.addColorStop(1, 'rgba(240,192,64,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+
+    ctx.fillStyle = '#f0c040';
+    ctx.font = '900 46px Tajawal, Arial, sans-serif';
+    ctx.fillText(appName(), W - 72, 116);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '500 28px Tajawal, Arial, sans-serif';
+    ctx.fillText(t('كارت معايدة', 'A greeting card'), W - 72, 158);
+
+    photoDraw(ctx);
+
+    ctx.strokeStyle = 'rgba(240,192,64,0.55)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(W - 90, 210);
+    ctx.lineTo(W - 230, 210);
+    ctx.stroke();
+
+    var head = name ? t('يا ' + name, 'Dear ' + name) : t('كل سنة وأنت طيب', 'Happy birthday');
+    var y = 360;
+    ctx.fillStyle = '#ffd877';
+    ctx.font = '900 84px Tajawal, Arial, sans-serif';
+    bdayWrap(ctx, head, W - 190).slice(0, 2).forEach(function (ln) {
+      ctx.fillText(ln, W - 90, y);
+      y += 104;
+    });
+
+    y += 30;
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 56px Tajawal, Arial, sans-serif';
+    bdayWrap(ctx, othPhraseText(), W - 190).slice(0, 5).forEach(function (ln) {
+      ctx.fillText(ln, W - 90, y);
+      y += 80;
+    });
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W - 90, H - 400);
+    ctx.lineTo(W - 370, H - 400);
+    ctx.stroke();
+
+    var dl = othDateLabel();
+    if (dl) {
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '700 40px Tajawal, Arial, sans-serif';
+      ctx.fillText(t('يوم ' + dl, dl), W - 90, H - 330);
+    }
+
+    var days = daysToBirthday(othDate());
+    if (days !== null) {
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.font = '700 34px Tajawal, Arial, sans-serif';
+      ctx.fillText(days === 0
+        ? t('النهارده عيد ميلاده 🎉', 'Birthday today 🎉')
+        : t('باقي ' + days + ' يوم على عيد ميلاده', days + ' days to their birthday'), W - 90, H - 268);
+    }
+
+    if (state.userName) {
+      ctx.fillStyle = '#f0c040';
+      ctx.font = '800 46px Tajawal, Arial, sans-serif';
+      ctx.fillText(t('من ' + state.userName, 'From ' + state.userName), W - 90, H - 190);
+    }
+
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.font = '500 26px Tajawal, Arial, sans-serif';
+    ctx.fillText(t('اتعمل على ' + appName(), 'Made with ' + appName()), W - 90, H - 96);
+    ctx.textAlign = 'left';
+    ctx.fillText(t('محلي 100%', '100% local'), 72, H - 96);
+  }
+
+  function othText() {
+    var name = othName();
+    var dl = othDateLabel();
+    return (name ? t('يا ' + name + '، ', 'Dear ' + name + ', ') : '') + othPhraseText() +
+      (dl ? '\n' + t('كل سنة وأنت طيب يوم ' + dl, 'Happy birthday on ' + dl) : '') +
+      (state.userName ? '\n' + t('من ' + state.userName, 'From ' + state.userName) : '') +
+      '\n' + appName();
+  }
+
+  function initOtherCard() {
+    var b = state.bday || {};
+    fillDayMonth('othDay', 'othMonth', b.d || 1, b.m || 1);
+    var n = document.getElementById('othName');
+    if (n) n.addEventListener('input', drawOtherCard);
+    ['othDay', 'othMonth'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', drawOtherCard);
+    });
+    var yEl = document.getElementById('othYear');
+    if (yEl) yEl.addEventListener('input', drawOtherCard);
+    var c = document.getElementById('othCustom');
+    if (c) {
+      c.addEventListener('input', function () {
+        othState.custom = c.value;
+        renderOthPhrases();
+        drawOtherCard();
+      });
+    }
+    var on = function (id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    on('othDownload', function () {
+      var cv = document.getElementById('othCanvas');
+      if (!cv || !cv.toBlob) { showToast(t('متصفحك مش بيدعم حفظ الصورة', 'Your browser cannot save the image')); return; }
+      cv.toBlob(function (blob) {
+        downloadBlob(blob, 'shafra-greeting.png');
+        wipeTemp(true);
+        showToast(t('اتحمّل الكارت، والصورة والذكريات اتمسحوا من الجهاز', 'Card saved; the photo and memories were erased from this device'));
+      }, 'image/png');
+    });
+    on('othShare', function () {
+      var cv = document.getElementById('othCanvas');
+      if (!cv) return;
+      var text = othText();
+      var fallback = function () {
+        cv.toBlob(function (blob) {
+          downloadBlob(blob, 'shafra-greeting.png');
+          copyText(text, t('اتحمّل الكارت والكلام اتنسخ', 'Card saved and the words copied'));
+          wipeTemp(true);
+        }, 'image/png');
+      };
+      if (!cv.toBlob) { fallback(); return; }
+      cv.toBlob(function (blob) {
+        var file = null;
+        try { file = new File([blob], 'shafra-greeting.png', { type: 'image/png' }); } catch (_) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], text: text }).catch(fallback);
+        } else fallback();
+      }, 'image/png');
+    });
+    on('othCopy', function () { copyText(othText(), t('اتنسخت المعايدة', 'Message copied')); });
+    ['othDay', 'othMonth', 'othYear'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function () { othDateTouched = true; celOther(); });
+    });
+    if (n) n.addEventListener('change', celOther);
+    renderOthPhrases();
+    drawOtherCard();
+  }
+
+  /* ---------------- custom occasion counters ---------------- */
+  function occLoad() {
+    try {
+      var a = JSON.parse(localStorage.getItem(OCC_KEY) || '[]');
+      occList = Array.isArray(a) ? a.filter(function (o) { return o && o.name && o.d && o.m; }).slice(0, 12) : [];
+    } catch (_) { occList = []; }
+  }
+  function occSave() {
+    try { localStorage.setItem(OCC_KEY, JSON.stringify(occList)); } catch (_) {}
+  }
+  function occTarget(o, now) {
+    var y = now.getFullYear();
+    var today = new Date(y, now.getMonth(), now.getDate());
+    if (o.yearly) {
+      var t1 = new Date(y, o.m - 1, o.d, 0, 0, 0, 0);
+      if (t1.getTime() < today.getTime()) t1 = new Date(y + 1, o.m - 1, o.d, 0, 0, 0, 0);
+      return t1;
+    }
+    return new Date(o.y || y, o.m - 1, o.d, 0, 0, 0, 0);
+  }
+  function occDateLabel(o) {
+    var months = bdayMonthNames();
+    return o.d + ' ' + months[o.m - 1] + (o.yearly ? '' : ' ' + (o.y || '')) + (o.yearly ? ' · ' + t('كل سنة', 'every year') : '');
+  }
+  function occTick() {
+    if (!occList.length) return;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    occList.forEach(function (o) {
+      var el = document.querySelector('[data-ocnum="' + o.id + '"]');
+      if (!el) return;
+      var tg = occTarget(o, now);
+      if (!o.yearly && tg.getTime() < today.getTime()) {
+        el.innerHTML = '—<small>' + t('فاتت', 'passed') + '</small>';
+        return;
+      }
+      var diff = Math.max(0, tg.getTime() - now.getTime());
+      var days = Math.floor(diff / 86400000);
+      var isToday = tg.getTime() === today.getTime();
+      var hh = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      var mm = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      var ss = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      el.innerHTML = (isToday ? '0' : String(days)) +
+        '<small>' + (isToday ? t('النهارده', 'today') : t('يوم', 'days') + ' · ' + hh + ':' + mm + ':' + ss) + '</small>';
+    });
+  }
+  function occRender() {
+    var box = document.getElementById('occList');
+    if (!box) return;
+    if (!occList.length) {
+      box.innerHTML = '<p class="oc-empty">' + xmlEsc(t('لسه مفيش عدّادات. ضيف أول مناسبة من فوق.', 'No counters yet. Add your first one above.')) + '</p>';
+      return;
+    }
+    box.innerHTML = occList.map(function (o) {
+      return '<div class="oc-item">' +
+        '<div class="oc-main"><div class="oc-name">' + xmlEsc(o.name) + '</div>' +
+        '<div class="oc-date">' + xmlEsc(occDateLabel(o)) + '</div></div>' +
+        '<div class="oc-num" data-ocnum="' + o.id + '">—</div>' +
+        '<button type="button" class="oc-del" data-ocdel="' + o.id + '" aria-label="' + xmlEsc(t('مسح العدّاد', 'Delete counter')) + '">×</button>' +
+        '</div>';
+    }).join('');
+    box.querySelectorAll('[data-ocdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-ocdel');
+        occList = occList.filter(function (o) { return o.id !== id; });
+        occSave();
+        occRender();
+        showToast(t('العدّاد اتمسح', 'Counter deleted'));
+      });
+    });
+    occTick();
+  }
+  function occAdd() {
+    var nameEl = document.getElementById('occName');
+    var dateEl = document.getElementById('occDate');
+    var name = String((nameEl && nameEl.value) || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    var raw = (dateEl && dateEl.value) || '';
+    var p = raw.split('-');
+    if (!name) { showToast(t('اكتب اسم المناسبة الأول', 'Type the occasion name first')); return; }
+    if (p.length !== 3) { showToast(t('اختار تاريخ المناسبة', 'Pick the occasion date')); return; }
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) { showToast(t('اختار تاريخ المناسبة', 'Pick the occasion date')); return; }
+    if (occList.length >= 12) { showToast(t('الأقصى ١٢ عدّاد — امسح واحد الأول', '12 counters max — delete one first')); return; }
+    occList.push({ id: 'o' + Date.now().toString(36) + Math.floor(Math.random() * 999).toString(36), name: name, d: d, m: m, y: y, yearly: !!state.occYearly });
+    occSave();
+    if (nameEl) nameEl.value = '';
+    occRender();
+    showToast(t('العدّاد اتضاف', 'Counter added'));
+  }
+  function initOccasions() {
+    occLoad();
+    var dateEl = document.getElementById('occDate');
+    if (dateEl && !dateEl.value) {
+      var n = new Date();
+      dateEl.value = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+    }
+    var presets = document.getElementById('occPresets');
+    if (presets) {
+      var names = LANG === 'en' ? ['Ramadan', 'Exams', 'A trip', 'A holiday'] : ['رمضان', 'الامتحانات', 'سفر', 'إجازة'];
+      presets.innerHTML = names.map(function (n) {
+        return '<button type="button" class="bday-chip" data-occpre="' + xmlEsc(n) + '">' + xmlEsc(n) + '</button>';
+      }).join('');
+      presets.querySelectorAll('[data-occpre]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var el = document.getElementById('occName');
+          if (el) { el.value = b.getAttribute('data-occpre'); el.focus(); }
+        });
+      });
+    }
+    var once = document.getElementById('occOnce'), yearly = document.getElementById('occYearly');
+    var setRep = function (v) {
+      state.occYearly = v;
+      if (once) once.setAttribute('aria-pressed', String(!v));
+      if (yearly) yearly.setAttribute('aria-pressed', String(!!v));
+    };
+    if (once) once.addEventListener('click', function () { setRep(false); });
+    if (yearly) yearly.addEventListener('click', function () { setRep(true); });
+    var add = document.getElementById('occAdd');
+    if (add) add.addEventListener('click', occAdd);
+    var nameEl = document.getElementById('occName');
+    if (nameEl) nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); occAdd(); } });
+    occRender();
+    setInterval(occTick, 1000);
+  }
+
+  /* ---------------- zodiac ---------------- */
+  var ZODIAC = [
+    { ar: 'الحمل', en: 'Aries', g: '♈', f: [3, 21], t: [4, 19], el: ['نار', 'Fire'],
+      d: ['مبادِر وجسور، بتبدأ الأول وبتسأل بعدين.', 'Bold and quick to start: you jump first and ask later.'] },
+    { ar: 'الثور', en: 'Taurus', g: '♉', f: [4, 20], t: [5, 20], el: ['أرض', 'Earth'],
+      d: ['ثابت وهادي، بتحب الاستقرار وبتتمسك باللي في إيدك.', 'Steady and calm: you love stability and hold on to what is yours.'] },
+    { ar: 'الجوزاء', en: 'Gemini', g: '♊', f: [5, 21], t: [6, 20], el: ['هوا', 'Air'],
+      d: ['فضولي وخفيف الدم، دماغك بتلف بسرعة وبتزهق من الروتين.', 'Curious and quick-witted: your mind races and routine bores you.'] },
+    { ar: 'السرطان', en: 'Cancer', g: '♋', f: [6, 21], t: [7, 22], el: ['مياه', 'Water'],
+      d: ['حنين وبتحس بالناس، بتحمي اللي بتحبهم بكل حاجة.', 'Warm and tuned to people: you protect the ones you love with everything.'] },
+    { ar: 'الأسد', en: 'Leo', g: '♌', f: [7, 23], t: [8, 22], el: ['نار', 'Fire'],
+      d: ['واثق وكريم، بتحب تتحط في النور وبتدي من قلبك.', 'Confident and generous: you like the spotlight and you give from the heart.'] },
+    { ar: 'العذراء', en: 'Virgo', g: '♍', f: [8, 23], t: [9, 22], el: ['أرض', 'Earth'],
+      d: ['منظم ودقيق، بتشوف التفاصيل اللي حد تاني مش شايفها.', 'Organized and precise: you notice details nobody else catches.'] },
+    { ar: 'الميزان', en: 'Libra', g: '♎', f: [9, 23], t: [10, 22], el: ['هوا', 'Air'],
+      d: ['بتحب العدل والجمال، وبتوازن بين الناس وبين نفسك.', 'Fair and drawn to beauty: you balance people and yourself.'] },
+    { ar: 'العقرب', en: 'Scorpio', g: '♏', f: [10, 23], t: [11, 21], el: ['مياه', 'Water'],
+      d: ['عميق ومخلص، بتحس باللي مخبي ومش بتنسى بسهولة.', 'Deep and loyal: you read what is hidden and you do not forget easily.'] },
+    { ar: 'القوس', en: 'Sagittarius', g: '♐', f: [11, 22], t: [12, 21], el: ['نار', 'Fire'],
+      d: ['حر وطموح، بتحب السفر والحقيقة وبتمشي على مزاجك.', 'Free and restless: you chase travel and truth and go your own way.'] },
+    { ar: 'الجدي', en: 'Capricorn', g: '♑', f: [12, 22], t: [1, 19], el: ['أرض', 'Earth'],
+      d: ['جاد ومسؤول، بتحط خطة وبتوصلها مهما خدت وقت.', 'Serious and responsible: you set a plan and reach it however long it takes.'] },
+    { ar: 'الدلو', en: 'Aquarius', g: '♒', f: [1, 20], t: [2, 18], el: ['هوا', 'Air'],
+      d: ['مستقل وصاحب رأي، بتفكر في بكرة أكتر من النهارده.', 'Independent and original: you think about tomorrow more than today.'] },
+    { ar: 'الحوت', en: 'Pisces', g: '♓', f: [2, 19], t: [3, 20], el: ['مياه', 'Water'],
+      d: ['حساس وحالم، قلبك كبير وخيالك أوسع.', 'Sensitive and dreamy: your heart is big and your imagination wider.'] }
+  ];
+
+  function zodiacOf(d, m) {
+    for (var i = 0; i < ZODIAC.length; i++) {
+      var z = ZODIAC[i], f = z.f, e = z.t;
+      if (f[0] <= e[0]) {
+        if ((m > f[0] || (m === f[0] && d >= f[1])) && (m < e[0] || (m === e[0] && d <= e[1]))) return z;
+      } else if ((m > f[0] || (m === f[0] && d >= f[1])) || (m < e[0] || (m === e[0] && d <= e[1]))) {
+        return z;
+      }
+    }
+    return ZODIAC[0];
+  }
+
+  function signDateVal() {
+    var el = document.getElementById('signDate');
+    if (!el || !el.value) return null;
+    var p = el.value.split('-');
+    if (p.length !== 3) return null;
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d };
+  }
+
+  function signRangeLabel(z) {
+    var mo = bdayMonthNames();
+    return z.f[1] + ' ' + mo[z.f[0] - 1] + ' – ' + z.t[1] + ' ' + mo[z.t[0] - 1];
+  }
+
+  function renderSign() {
+    var hero = document.getElementById('signHero');
+    if (!hero) return;
+    var dt = signDateVal();
+    if (!dt) {
+      hero.innerHTML = '<p class="sign-empty">' + xmlEsc(t('اكتب تاريخ ميلادك فوق وأنا أقولك برجك.', 'Type your birth date above and I will tell you your sign.')) + '</p>';
+      renderMs();
+      return;
+    }
+    var z = zodiacOf(dt.d, dt.m);
+    hero.innerHTML =
+      '<div class="sign-glyph">' + z.g + '</div>' +
+      '<div><div class="sign-name">' + xmlEsc(LANG === 'en' ? z.en : z.ar) + '</div>' +
+      '<div class="sign-range">' + xmlEsc(signRangeLabel(z)) + ' · ' + xmlEsc(t('العنصر: ', 'Element: ') + (LANG === 'en' ? z.el[1] : z.el[0])) + '</div></div>' +
+      '<div class="sign-traits">' + xmlEsc(LANG === 'en' ? z.d[1] : z.d[0]) + '</div>' +
+      '<div class="sign-note">' + xmlEsc(t('الحدود بين الأبراج بتختلف بيوم في بعض السنين — لو اتولدت على الحد، جرّب اليوم اللي قبله أو بعده.', 'Sign boundaries shift by a day in some years — if you were born on the edge, try the day either side.')) + '</div>';
+    renderMs();
+  }
+
+  function signText() {
+    var dt = signDateVal();
+    if (!dt) return '';
+    var z = zodiacOf(dt.d, dt.m);
+    return (state.userName ? state.userName + ' — ' : '') +
+      t('برجي ' + z.ar, 'My sign is ' + z.en) + ' (' + signRangeLabel(z) + ')\n' +
+      t(z.d[0], z.d[1]) + '\n' + appName();
+  }
+
+  /* ---------------- days until a target age ---------------- */
+  function renderMsChips() {
+    var box = document.getElementById('msChips');
+    if (!box) return;
+    box.innerHTML = [18, 21, 30].map(function (n) {
+      return '<button type="button" class="bday-chip" data-msage="' + n + '" aria-pressed="' +
+        String(signState.age === n) + '">' + n + ' ' + t('سنة', 'years') + '</button>';
+    }).join('');
+    box.querySelectorAll('[data-msage]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        signState.age = Number(b.getAttribute('data-msage'));
+        var el = document.getElementById('msAge');
+        if (el) el.value = '';
+        renderMsChips();
+        renderMs();
+      });
+    });
+  }
+
+  function renderMs() {
+    var out = document.getElementById('msOut');
+    if (!out) return;
+    var dt = signDateVal();
+    if (!dt) { out.innerHTML = ''; return; }
+    var n = signState.age;
+    var target = new Date(dt.y + n, dt.m - 1, dt.d);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target.getTime() - today.getTime()) / 86400000);
+    var mo = bdayMonthNames();
+    var dateLabel = target.getDate() + ' ' + mo[target.getMonth()] + ' ' + target.getFullYear();
+    var weekday = (LANG === 'en' ? EN_DAYS : AR_DAYS)[target.getDay()];
+    var big = days >= 0
+      ? '<div class="ms-big"><span class="ms-big-num">' + days + '</span><span class="ms-big-lbl">' + t('يوم', 'days') + '</span></div>' +
+        '<p class="bday-note" style="margin-top:6px">' + xmlEsc(t('باقي ' + days + ' يوم على ما تكمل ' + n + ' سنة', days + ' days until you turn ' + n)) +
+        ' — ' + xmlEsc(weekday + '، ' + dateLabel) + '</p>'
+      : '<div class="ms-big"><span class="ms-big-num">' + Math.abs(days) + '</span><span class="ms-big-lbl">' + t('يوم', 'days') + '</span></div>' +
+        '<p class="bday-note" style="margin-top:6px">' + xmlEsc(t('عدّيت ' + n + ' سنة بـ ' + Math.abs(days) + ' يوم', 'You turned ' + n + ' ' + Math.abs(days) + ' days ago')) +
+        ' — ' + xmlEsc(weekday + '، ' + dateLabel) + '</p>';
+    out.innerHTML = big +
+      '<div class="bday-actions"><button type="button" class="btn-secondary" id="msCopy">' + t('انسخ النتيجة', 'Copy the result') + '</button></div>';
+    var cp = document.getElementById('msCopy');
+    if (cp) cp.addEventListener('click', function () {
+      copyText(t('باقي ' + days + ' يوم على ما أكمل ' + n + ' سنة — ' + weekday + '، ' + dateLabel, days + ' days until I turn ' + n + ' — ' + weekday + ', ' + dateLabel) + '\n' + appName(),
+        t('اتنسخت النتيجة', 'Result copied'));
+    });
+  }
+
+  function initSign() {
+    var el = document.getElementById('signDate');
+    if (el) {
+      if (state.bday && state.bday.y) el.value = state.bday.y + '-' + pad2(state.bday.m) + '-' + pad2(state.bday.d);
+      el.addEventListener('change', renderSign);
+      el.addEventListener('input', renderSign);
+    }
+    renderMsChips();
+    var go = document.getElementById('msGo');
+    var custom = document.getElementById('msAge');
+    var apply = function () {
+      var v = custom ? Number(toWestern(String(custom.value || '')).replace(/[^0-9]/g, '')) : 0;
+      if (!v || v < 1 || v > 120) { showToast(t('اكتب سن بين 1 و 120', 'Type an age between 1 and 120')); return; }
+      signState.age = v;
+      renderMsChips();
+      renderMs();
+    };
+    if (go) go.addEventListener('click', apply);
+    if (custom) custom.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    var cp = document.getElementById('signCopy');
+    if (cp) cp.addEventListener('click', function () {
+      var txt = signText();
+      if (!txt) { showToast(t('اكتب تاريخ ميلادك الأول', 'Type your birth date first')); return; }
+      copyText(txt, t('اتنسخ برجك', 'Sign copied'));
+    });
+    renderSign();
+  }
+
+  /* ---------------- Egypt map ---------------- */
+  var EG_OUTLINE = [
+    [25.15, 31.57], [26.60, 31.45], [28.00, 31.30], [29.40, 31.15], [30.40, 31.35],
+    [31.60, 31.45], [32.30, 31.26], [33.00, 31.15], [34.25, 31.20], [34.90, 29.50],
+    [34.60, 29.05], [34.30, 28.45], [34.25, 27.85], [33.90, 28.35], [33.40, 28.95],
+    [32.90, 29.50], [32.55, 29.97], [32.35, 29.60], [32.70, 29.05], [33.10, 28.35],
+    [33.80, 27.25], [34.30, 26.10], [34.90, 25.10], [35.60, 24.00], [36.60, 23.10],
+    [36.90, 22.00], [25.00, 22.00], [25.00, 31.60]
+  ];
+  var EG_GOV_XY = {
+    '01': [31.30, 30.10], '02': [29.92, 31.20], '03': [32.30, 31.26], '04': [32.55, 29.97],
+    '11': [31.81, 31.42], '12': [31.38, 31.04], '13': [31.50, 30.59], '14': [31.20, 30.46],
+    '15': [30.94, 31.11], '16': [30.95, 30.95], '17': [30.94, 30.55], '18': [30.47, 31.03],
+    '19': [32.27, 30.60], '21': [31.02, 29.95], '22': [31.09, 29.07], '23': [30.84, 29.31],
+    '24': [30.75, 28.10], '25': [31.18, 27.18], '26': [31.70, 26.56], '27': [32.72, 26.16],
+    '28': [32.90, 24.09], '29': [32.64, 25.69], '31': [33.81, 27.26], '32': [30.55, 25.44],
+    '33': [27.24, 31.35], '34': [33.80, 31.13], '35': [33.62, 28.24]
+  };
+  var EG_BOX = { lon0: 24.6, lon1: 37.2, lat0: 31.9, lat1: 21.8 };
+  var EG_W = 300, EG_H = 277;
+
+  function egXY(lon, lat) {
+    var x = (lon - EG_BOX.lon0) / (EG_BOX.lon1 - EG_BOX.lon0) * EG_W;
+    var y = (EG_BOX.lat0 - lat) / (EG_BOX.lat0 - EG_BOX.lat1) * EG_H;
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  }
+
+  function egMapCard(res) {
+    var on = res && res.gov ? res.gov.code : null;
+    var d = EG_OUTLINE.map(function (p, i) {
+      var xy = egXY(p[0], p[1]);
+      return (i ? 'L' : 'M') + xy[0] + ' ' + xy[1];
+    }).join(' ') + ' Z';
+    var dots = '';
+    Object.keys(EG_GOV_XY).forEach(function (code) {
+      var xy = egXY(EG_GOV_XY[code][0], EG_GOV_XY[code][1]);
+      var isOn = code === on;
+      var label = GOV_MAP[code] ? govName(GOV_MAP[code]) : code;
+      dots += '<circle class="egmap-dot' + (isOn ? ' is-on' : '') + '" data-gov="' + code + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="' + (isOn ? 5.4 : 3.1) + '"><title>' + xmlEsc(label) + '</title></circle>';
+      if (isOn) dots += '<circle class="egmap-ring" cx="' + xy[0] + '" cy="' + xy[1] + '" r="11"></circle>';
+    });
+    var gname, gmeta;
+    if (res && res.gov) { gname = govName(res.gov); gmeta = govRegion(res.gov) + ' · ' + t('كود ', 'code ') + res.govCode; }
+    else if (on === '88') { gname = t('خارج الجمهورية', 'Outside Egypt'); gmeta = t('مفيش موقع على خريطة مصر', 'No position on the country map'); }
+    else { gname = t('كود غير معتمد', 'Unrecognized code'); gmeta = t('مفيش موقع على الخريطة', 'No position on the map'); }
+    return '<div class="card egmap-card stagger-2">' +
+      '<div class="ms-head"><span class="ms-title">' + t('موقع المحافظة على الخريطة', 'The governorate on the map') + '</span>' +
+      '<span class="ms-sub">' + t('خريطة تخطيطية — المواقع تقريبية', 'Schematic map — positions are approximate') + '</span></div>' +
+      '<div class="egmap-body">' +
+      '<svg class="egmap-svg" id="egMapSvg" viewBox="0 0 ' + EG_W + ' ' + EG_H + '" role="img" aria-label="' + xmlEsc(t('خريطة مصر مع تحديد المحافظة', 'Map of Egypt with the governorate marked')) + '">' +
+      '<path class="egmap-land" d="' + d + '"></path>' + dots + '</svg>' +
+      '<div class="egmap-info">' +
+      '<div class="egmap-gov" id="egMapGov">' + xmlEsc(gname) + '</div>' +
+      '<div class="egmap-meta" id="egMapMeta">' + xmlEsc(gmeta) + '</div>' +
+      '<div class="egmap-key"><span><i class="k-on"></i>' + t('محافظة الرقم', 'the ID governorate') + '</span>' +
+      '<span><i class="k-off"></i>' + t('باقي المحافظات', 'the rest') + '</span></div>' +
+      '<p class="egmap-cap">' + t('النقاط مواقع تقريبية لمقر كل محافظة، ومش حدود إدارية. دوس على أي نقطة تشوف اسمها.', 'The dots are approximate capital positions, not administrative borders. Tap any dot to read its name.') + '</p>' +
+      '</div></div></div>';
+  }
+
+  /* ---------------- age in odd numbers ---------------- */
+  function weirdNumbers(res) {
+    if (!res || !res.dateValid || !res.birthDate) return null;
+    var secs = Math.max(0, Math.floor((Date.now() - res.birthDate.getTime()) / 1000));
+    return {
+      secs: secs,
+      beats: Math.round(secs / 60 * 75),
+      breaths: Math.round(secs / 60 * 16),
+      spins: Math.round((secs / 86400 / 365.2425) * 100) / 100
+    };
+  }
+
+  function fmtNum(n) {
+    try { return Number(n).toLocaleString('en-US'); } catch (_) { return String(n); }
+  }
+
+  function weirdCard(res) {
+    var w = weirdNumbers(res);
+    if (!w) return '';
+    var tiles = [
+      [fmtNum(w.secs), t('ثانية عشتها', 'seconds lived')],
+      [fmtNum(w.beats), t('ضربة قلب', 'heartbeats')],
+      [fmtNum(w.breaths), t('نفس', 'breaths')],
+      [fmtNum(w.spins), t('لفة حوالين الشمس', 'trips around the sun')]
+    ];
+    return '<div class="card weird-card stagger-2">' +
+      '<div class="ms-head"><span class="ms-title">' + t('عمرك بالتفاصيل الغريبة', 'Your age, oddly measured') + '</span>' +
+      '<span class="ms-sub">' + t('تقديري على أساس 75 ضربة قلب و16 نفس في الدقيقة', 'Estimated at 75 beats and 16 breaths per minute') + '</span></div>' +
+      '<div class="weird-grid">' + tiles.map(function (x) {
+        return '<div class="weird-tile"><div class="weird-num id-ltr">' + x[0] + '</div><div class="weird-lbl">' + xmlEsc(x[1]) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="bday-actions"><button type="button" class="btn-secondary" id="weirdCopy">' + t('انسخ الأرقام', 'Copy the numbers') + '</button></div>' +
+      '</div>';
+  }
+
+  function weirdText(res) {
+    var w = weirdNumbers(res);
+    if (!w) return '';
+    return t('عمرك بالتفاصيل الغريبة', 'Your age, oddly measured') + ':\n' +
+      fmtNum(w.secs) + ' ' + t('ثانية', 'seconds') + '\n' +
+      fmtNum(w.beats) + ' ' + t('ضربة قلب', 'heartbeats') + '\n' +
+      fmtNum(w.breaths) + ' ' + t('نفس', 'breaths') + '\n' +
+      fmtNum(w.spins) + ' ' + t('لفة حوالين الشمس', 'trips around the sun') + '\n' + appName();
+  }
+
+  /* ---------------- full analysis as plain text (WhatsApp) ---------------- */
+  function analysisText(res) {
+    var L = [];
+    L.push(appName() + ' — ' + t('تحليل الرقم القومي', 'National ID analysis'));
+    L.push(t('الرقم: ', 'ID: ') + group4(res.id));
+    if (state.userName) L.push(t('الاسم: ', 'Name: ') + state.userName);
+    L.push(t('الحالة: ', 'Status: ') + statusTitleOf(res));
+    if (res.dateValid) {
+      L.push(t('الميلاد: ', 'Born: ') + res.dayName + '، ' + res.gregText + ' (' + res.gregNum + ')');
+      L.push(t('هجري: ', 'Hijri: ') + res.hijriText);
+    }
+    if (res.age) {
+      L.push(t('العمر: ', 'Age: ') + res.age.years + t(' سنة · ', ' years · ') + res.age.months + t(' شهر · ', ' months · ') + res.age.days + t(' يوم', ' days'));
+    }
+    if (res.gov) L.push(t('المحافظة: ', 'Governorate: ') + govName(res.gov) + ' (' + res.govCode + ')');
+    L.push(t('النوع: ', 'Gender: ') + res.genderLabel);
+    if (res.dateValid) {
+      var z = zodiacOf(Number(res.gregNum.slice(0, 2)), Number(res.gregNum.slice(3, 5)));
+      L.push(t('البرج: ', 'Sign: ') + (LANG === 'en' ? z.en : z.ar));
+    }
+    if (res.bday) {
+      L.push(res.bday.isToday ? t('النهارده عيد ميلاده', 'Birthday today') : t('باقي ' + res.bday.daysLeft + ' يوم على عيد الميلاد', res.bday.daysLeft + ' days to the next birthday'));
+    }
+    L.push(t('التحقق الرياضي: ', 'Math check: ') + (res.checkValid ? t('مطابق', 'valid') : t('غير مطابق', 'mismatch')));
+    L.push('');
+    L.push(t('كله على جهازك — ', 'All on your device — ') + appName());
+    return L.join('\n');
+  }
+
+
+  /* ---------------- photo on the card (IndexedDB, local only) ---------------- */
+  var PHOTO = { dataUrl: null, img: null };
+  var memList = [];
+  function photoFromFile(file, cb) {
+    if (!file || !/^image\//.test(file.type)) { cb(null); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 720;
+        var iw = img.width || 1, ih = img.height || 1;
+        var sc = Math.min(1, max / Math.max(iw, ih));
+        var cw = Math.max(1, Math.round(iw * sc)), ch = Math.max(1, Math.round(ih * sc));
+        try {
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          cb(cv.toDataURL('image/jpeg', 0.82));
+        } catch (_) { cb(String(fr.result || '') || null); }
+      };
+      img.onerror = function () { cb(null); };
+      img.src = String(fr.result || '');
+    };
+    fr.onerror = function () { cb(null); };
+    fr.readAsDataURL(file);
+  }
+
+  function photoSetImg(url) {
+    if (!url) {
+      PHOTO.dataUrl = null;
+      PHOTO.img = null;
+      photoPaint();
+      return;
+    }
+    PHOTO.dataUrl = url;
+    var im = new Image();
+    im.onload = function () { PHOTO.img = im; photoPaint(); };
+    im.onerror = function () { PHOTO.img = null; photoPaint(); };
+    im.src = url;
+  }
+
+  function photoPaint() {
+    ['Bday', 'Oth'].forEach(function (k) {
+      var prev = document.getElementById('photoPrev' + k);
+      var clr = document.getElementById('photoClear' + k);
+      if (prev) {
+        if (PHOTO.dataUrl) { prev.src = PHOTO.dataUrl; prev.classList.remove('hidden'); }
+        else { prev.removeAttribute('src'); prev.classList.add('hidden'); }
+      }
+      if (clr) clr.classList.toggle('hidden', !PHOTO.dataUrl);
+    });
+    try { if (state.bday) bdayDrawCard(); } catch (_) {}
+    try { drawOtherCard(); } catch (_) {}
+  }
+
+  function photoDraw(ctx) {
+    if (!PHOTO.img) return;
+    var cx = 150, cy = 148, r = 78;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.clip();
+    var iw = PHOTO.img.width || 1, ih = PHOTO.img.height || 1;
+    var sc = Math.max((2 * r) / iw, (2 * r) / ih);
+    var dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(PHOTO.img, cx - dw / 2, cy - dh / 2, dw, dh);
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(240,192,64,0.85)';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+  }
+
+  function bindPhoto(prefix) {
+    var inp = document.getElementById('photoInput' + prefix);
+    var clr = document.getElementById('photoClear' + prefix);
+    if (inp) {
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        inp.value = '';
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { showToast(t('الملف ده مش صورة', 'That file is not an image')); return; }
+        photoFromFile(f, function (url) {
+          if (!url) { showToast(t('الملف ده مش صورة', 'That file is not an image')); return; }
+          photoSetImg(url);
+          showToast(t('الصورة جاهزة على الكارت — ومؤقتة', 'Photo is on the card — temporary'));
+        });
+      });
+    }
+    if (clr) {
+      clr.addEventListener('click', function () {
+        photoSetImg(null);
+        showToast(t('الصورة اتشالت من الذاكرة', 'Photo removed from memory'));
+      });
+    }
+  }
+
+  function initPhoto() {
+    bindPhoto('Bday');
+    bindPhoto('Oth');
+  }
+
+  /* photo + memories are session-only: nothing is written to the device */
+  function wipeTemp(silent) {
+    var had = !!PHOTO.dataUrl || memList.length > 0;
+    PHOTO.dataUrl = null;
+    PHOTO.img = null;
+    memList = [];
+    photoPaint();
+    memRender();
+    if (state.bday) { try { bdayDrawCard(); } catch (_) {} }
+    try { drawOtherCard(); } catch (_) {}
+    if (!silent && had) {
+      showToast(t('الصورة والذكريات اتمسحوا من الجهاز', 'The photo and memories were erased from this device'));
+    }
+  }
+
+  /* ---------------- memories (local) ---------------- */
+  function memLabel(m) {
+    var mo = bdayMonthNames();
+    return m.d + ' ' + mo[m.m - 1] + (m.y ? ' ' + m.y : '');
+  }
+
+  function memRender() {
+    var box = document.getElementById('memList');
+    if (!box) return;
+    if (!memList.length) {
+      box.innerHTML = '<p class="oc-empty">' + xmlEsc(t('لسه مفيش ذكريات. أول ذكرى بتفضل أحلى حاجة في الكارت.', 'No memories yet. The first one is the best thing on the card.')) + '</p>';
+      return;
+    }
+    box.innerHTML = memList.map(function (m) {
+      return '<div class="oc-item"><div class="oc-main">' +
+        '<div class="oc-name">' + xmlEsc(m.text) + '</div>' +
+        '<div class="oc-date">' + xmlEsc(memLabel(m)) + '</div></div>' +
+        '<button type="button" class="oc-del" data-memdel="' + m.id + '" aria-label="' + xmlEsc(t('مسح الذكرى', 'Delete memory')) + '">×</button></div>';
+    }).join('');
+    box.querySelectorAll('[data-memdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-memdel');
+        memList = memList.filter(function (m) { return m.id !== id; });
+        memRender();
+        if (state.bday) bdayDrawCard();
+      });
+    });
+  }
+
+  function memAdd() {
+    var txt = document.getElementById('memText');
+    var dEl = document.getElementById('memDay');
+    var mEl = document.getElementById('memMonth');
+    var yEl = document.getElementById('memYear');
+    var text = String((txt && txt.value) || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+    if (!text) { showToast(t('اكتب الذكرى الأول', 'Type the memory first')); return; }
+    if (memList.length >= 20) { showToast(t('الأقصى ٢٠ ذكرى', '20 memories max')); return; }
+    var yRaw = String((yEl && yEl.value) || '').replace(/[^0-9٠-٩]/g, '');
+    var y = yRaw ? Number(toWestern(yRaw)) : null;
+    if (y && (y < 1900 || y > 2100)) y = null;
+    memList.push({
+      id: 'm' + Date.now().toString(36) + Math.floor(Math.random() * 999).toString(36),
+      text: text,
+      d: Number(dEl ? dEl.value : 1) || 1,
+      m: Number(mEl ? mEl.value : 1) || 1,
+      y: y
+    });
+    if (txt) txt.value = '';
+    if (yEl) yEl.value = '';
+    memRender();
+    if (state.bday) bdayDrawCard();
+    showToast(t('الذكرى اتضافت', 'Memory added'));
+  }
+
+  function memCardText() {
+    if (!memList.length) return '';
+    var pick = memList[0];
+    if (state.bday) {
+      var hit = memList.filter(function (m) { return m.d === state.bday.d && m.m === state.bday.m; })[0];
+      if (hit) pick = hit;
+    }
+    return '«' + pick.text + '»' + (pick.y ? ' · ' + pick.y : '');
+  }
+
+  function clipText(ctx, text, maxWidth) {
+    var str = String(text);
+    if (ctx.measureText(str).width <= maxWidth) return str;
+    var out = str;
+    while (out.length > 1 && ctx.measureText(out + '…').width > maxWidth) out = out.slice(0, -1);
+    return out + '…';
+  }
+
+  function initMemories() {
+    fillDayMonth('memDay', 'memMonth', 1, 1);
+    var add = document.getElementById('memAdd');
+    if (add) add.addEventListener('click', memAdd);
+    var txt = document.getElementById('memText');
+    if (txt) txt.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); memAdd(); } });
+    memRender();
+  }
+
   /* ------------------------------------------------------------------ */
   /* 14. KEYBOARD SHORTCUTS                                               */
   /* ------------------------------------------------------------------ */
   var SHORTCUTS = [
-    ['1 … 7', ['تبديل الأقسام', 'Switch sections']],
+    ['1 … 8', ['تبديل الأقسام', 'Switch sections']],
     ['/', ['التركيز على خانة الرقم', 'Focus the ID field']],
     ['D', ['تبديل المظهر', 'Toggle theme']],
     ['L', ['تبديل اللغة', 'Toggle language']],
@@ -4068,7 +5857,7 @@ button { font-family: inherit; }
     if (e.key === 'Escape' && !typing) { setMainValue(''); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); switchWorkspace('analyzer'); mainInput.focus(); return; }
-    if (e.key >= '1' && e.key <= '7') { switchWorkspace(WS[Number(e.key) - 1]); return; }
+    if (e.key >= '1' && e.key <= '8') { switchWorkspace(WS[Number(e.key) - 1]); return; }
     if (e.key === 'd' || e.key === 'D') { applyTheme(state.theme === 'light' ? 'dark' : 'light'); return; }
     if (e.key === 'l' || e.key === 'L') { document.getElementById('langToggle').click(); }
   });
@@ -4118,6 +5907,12 @@ button { font-family: inherit; }
     renderRegionChips();
     renderGovGrid();
     drawStudioCanvas();
+    renderOthPhrases();
+    occRender();
+    renderSign();
+    renderMsChips();
+    memRender();
+    drawOtherCard();
     requestAnimationFrame(syncIndicators);
   }
 
@@ -4147,6 +5942,105 @@ button { font-family: inherit; }
     renderHistory();
   });
 
+
+  /* ------------------------------------------------------------------ */
+  /* 26. BIRTHDAY CELEBRATION (screen only · today only · session only)  */
+  /* ------------------------------------------------------------------ */
+  var celSeen = {};
+  var celTimer = 0;
+
+  function celToday(d, m) {
+    var now = new Date();
+    return !!Number(d) && !!Number(m) && now.getDate() === Number(d) && (now.getMonth() + 1) === Number(m);
+  }
+
+  function celBits(sky) {
+    var colors = ['#f0c040', '#ff8a5c', '#7ee0c8', '#8aa8ff', '#ff9fd0', '#fff3c4'];
+    var out = '';
+    var i, left, w, h, dur, del, dx;
+    for (i = 0; i < 32; i++) {
+      left = Math.round(Math.random() * 96);
+      w = 6 + Math.round(Math.random() * 7);
+      h = 10 + Math.round(Math.random() * 12);
+      dur = (2.6 + Math.random() * 2.4).toFixed(2);
+      del = (Math.random() * 1.8).toFixed(2);
+      dx = Math.round(Math.random() * 80) - 40;
+      out += '<span class="cel-bit" style="left:' + left + '%;width:' + w + 'px;height:' + h + 'px;animation-duration:' + dur + 's;animation-delay:' + del + 's;--dx:' + dx + 'px"><i style="background:' + colors[i % 6] + '"></i></span>';
+    }
+    for (i = 0; i < 6; i++) {
+      left = 3 + Math.round(Math.random() * 88);
+      w = 26 + Math.round(Math.random() * 12);
+      h = Math.round(w * 1.24);
+      dur = (6.5 + Math.random() * 3).toFixed(2);
+      del = (Math.random() * 2.6).toFixed(2);
+      dx = Math.round(Math.random() * 56) - 28;
+      out += '<span class="cel-bit balloon" style="left:' + left + '%;width:' + w + 'px;height:' + h + 'px;animation-duration:' + dur + 's;animation-delay:' + del + 's;--dx:' + dx + 'px"><i style="background:' + colors[(i + 2) % 6] + '"></i></span>';
+    }
+    sky.innerHTML = out;
+  }
+
+  function celHide() {
+    var el = document.getElementById('cel');
+    if (!el) return;
+    el.classList.remove('on');
+    el.setAttribute('aria-hidden', 'true');
+    if (celTimer) { clearTimeout(celTimer); celTimer = 0; }
+    var sky = document.getElementById('celSky');
+    if (sky) setTimeout(function () { sky.innerHTML = ''; }, 420);
+  }
+
+  function celebrate(name, kind) {
+    var el = document.getElementById('cel');
+    if (!el || !name) return false;
+    var nm = String(name).slice(0, 24);
+    var kicker = document.getElementById('celKicker');
+    var title = document.getElementById('celTitle');
+    var sub = document.getElementById('celSub');
+    var close = document.getElementById('celClose');
+    if (!kicker || !title || !sub || !close) return false;
+    kicker.textContent = t('عيد ميلاد سعيد', 'Happy birthday');
+    title.textContent = kind === 'other'
+      ? t('كل سنة وأنت طيب يا ' + nm, 'Happy birthday, ' + nm)
+      : t('كل سنة وأنت طيب يا ' + nm, 'Happy birthday, ' + nm);
+    sub.textContent = kind === 'other'
+      ? t('النهارده عيد ميلاد ' + nm + '. اعمله كارت من تاب «معايدة».', 'It is the birthday of ' + nm + ' today. Make them a card from the greeting tab.')
+      : t('النهارده عيد ميلادك. ' + appName() + ' بتهنيك.', 'It is your birthday today. ' + appName() + ' wishes you a good one.');
+    close.textContent = t('قفل', 'Close');
+    var sky = document.getElementById('celSky');
+    if (sky) celBits(sky);
+    el.classList.add('on');
+    el.setAttribute('aria-hidden', 'false');
+    if (celTimer) clearTimeout(celTimer);
+    celTimer = setTimeout(celHide, 9500);
+    return true;
+  }
+
+  function celMine(delay) {
+    if (!state.bday || celSeen.mine) return;
+    if (!celToday(state.bday.d, state.bday.m)) return;
+    celSeen.mine = 1;
+    setTimeout(function () {
+      celebrate(state.userName || t('صاحبي', 'friend'), 'me');
+    }, delay || 0);
+  }
+
+  function celOther() {
+    if (!othDateTouched) return;
+    var nm = othName(), d = othDate();
+    if (!nm || celSeen['o:' + nm]) return;
+    if (!celToday(d.d, d.m)) return;
+    celSeen['o:' + nm] = 1;
+    celebrate(nm, 'other');
+  }
+
+  function initCelebration() {
+    var el = document.getElementById('cel');
+    var close = document.getElementById('celClose');
+    if (close) close.addEventListener('click', celHide);
+    if (el) el.addEventListener('click', function (e) { if (e.target === el || e.target.id === 'celSky') celHide(); });
+    setTimeout(function () { celMine(0); }, 500);
+  }
+
   /* boot */
   applyStatic();
   renderShortcuts();
@@ -4154,6 +6048,15 @@ button { font-family: inherit; }
   initScan();
   initShareLink();
   initServices();
+  initBday();
+  initBdayTabs();
+  initOtherCard();
+  initOccasions();
+  initSign();
+  initPhoto();
+  initMemories();
+  initName();
+  initCelebration();
   loadHistory();
   renderHistory();
   buildCompSlot('compColA', 'a', S('cmp.tabA'), '0000 0000 0000 00');
