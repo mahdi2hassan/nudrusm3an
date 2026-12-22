@@ -1929,6 +1929,130 @@ body {
   .v5-all .v5-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+
+/* ==================== v6 tools layer ==================== */
+.v6-res {
+  margin-top: 12px; padding: 13px 15px; border-radius: 14px;
+  border: 1px solid var(--line-2); background: var(--surface-2);
+  font-size: .86rem; line-height: 1.85; color: var(--ink-2);
+}
+.v6-res:empty { display: none; }
+.v6-res b, .v6-res strong { color: var(--ink); }
+.v6-big { display: block; font-size: 1.45rem; font-weight: 900; color: var(--ink); line-height: 1.3; }
+.v6-big.gold { color: var(--gold-deep); }
+[data-theme="dark"] .v6-big.gold { color: var(--gold); }
+.v6-dim { display: block; font-size: .74rem; color: var(--muted); margin-top: 3px; }
+.v6-note { font-size: .72rem; color: var(--muted); line-height: 1.75; margin: 9px 0 0; }
+.v6-note a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.v6-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.v6-tiles > div {
+  padding: 9px 10px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--line); text-align: center; min-width: 0;
+}
+.v6-tiles b { display: block; font-size: 1rem; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+.v6-tiles span { display: block; font-size: .66rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.v6-kv { display: grid; gap: 6px; margin: 0; }
+.v6-kv > div {
+  display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  padding-bottom: 6px; border-bottom: 1px dashed var(--line);
+}
+.v6-kv > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.v6-kv dt { font-size: .76rem; color: var(--muted); font-weight: 700; margin: 0; }
+.v6-kv dd { font-size: .84rem; font-weight: 800; color: var(--ink); margin: 0; text-align: end; }
+.v6-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.v6-table th, .v6-table td { padding: 6px 8px; text-align: start; border-bottom: 1px solid var(--line); }
+.v6-table th { font-size: .66rem; font-weight: 800; color: var(--muted); background: var(--surface); }
+.v6-table td.mono, .v6-table th.mono { font-family: var(--font-mono); }
+.v6-table tr.is-here td { background: var(--accent-soft); font-weight: 800; }
+.v6-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.v6-chip {
+  display: inline-flex; align-items: center; gap: 5px; font-size: .7rem; font-weight: 800;
+  padding: 4px 9px; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--ink-2);
+}
+.v6-chip.is-on { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+.v6-split2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.v6-canvas-wrap { display: grid; place-items: center; gap: 10px; }
+.v6-canvas-wrap canvas {
+  max-width: 100%; height: auto; border-radius: 16px; background: #0b1530;
+  box-shadow: var(--shadow-2); touch-action: manipulation;
+}
+#qrCanvas, #zdCanvas { width: 100%; max-width: 300px; background: transparent; box-shadow: none; }
+#whCanvas { width: 100%; max-width: 380px; border-radius: 50%; background: transparent; box-shadow: none; }
+#frCanvas { width: 100%; max-width: 360px; }
+.v6-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 330px; }
+.v6-cell {
+  aspect-ratio: 1 / 1; border-radius: 14px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink); font-size: 2rem; font-weight: 900;
+  font-family: var(--font-mono); cursor: pointer; display: grid; place-items: center;
+  transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.v6-cell:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent-border); }
+.v6-cell.is-x { color: var(--gold-deep); }
+[data-theme="dark"] .v6-cell.is-x { color: var(--gold); }
+.v6-cell.is-o { color: var(--sage-2); }
+[data-theme="dark"] .v6-cell.is-o { color: var(--sage); }
+.v6-cell.is-win { background: var(--accent-soft); border-color: var(--accent-border); }
+.v6-cell:disabled { cursor: default; }
+.v6-quiz-q { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 10px; line-height: 1.6; }
+.v6-quiz-opts { display: grid; gap: 7px; }
+.v6-quiz-opt {
+  text-align: start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink-2); font: inherit; font-size: .82rem;
+  font-weight: 700; cursor: pointer; transition: border-color .12s ease, background .12s ease;
+}
+.v6-quiz-opt:hover:not(:disabled) { border-color: var(--accent-border); background: var(--surface-2); }
+.v6-quiz-opt.is-right { border-color: var(--sage); background: color-mix(in srgb, var(--sage) 14%, var(--surface)); color: var(--ink); }
+.v6-quiz-opt.is-wrong { border-color: var(--err); background: color-mix(in srgb, var(--err) 12%, var(--surface)); color: var(--ink); }
+.v6-quiz-opt:disabled { cursor: default; }
+.v6-bar { height: 8px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; margin: 8px 0 0; }
+.v6-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.v6-deco-row {
+  display: flex; gap: 8px; align-items: center; justify-content: space-between;
+  padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--surface); margin-bottom: 6px;
+}
+.v6-deco-txt { font-size: .95rem; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.v6-copy {
+  flex: 0 0 auto; border: 1px solid var(--line-2); background: var(--surface-2);
+  color: var(--ink-2); border-radius: 9px; padding: 4px 9px; font: inherit;
+  font-size: .68rem; font-weight: 800; cursor: pointer;
+}
+.v6-copy:hover { border-color: var(--gold); color: var(--ink); }
+.v6-pray { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.v6-pray > div { padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+.v6-pray b { display: block; font-size: 1.02rem; font-weight: 900; color: var(--ink); font-family: var(--font-mono); }
+.v6-pray span { display: block; font-size: .68rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.v6-pray > div.is-next { border-color: var(--accent-border); background: var(--accent-soft); }
+.v6-pray > div.is-next b { color: var(--accent-text); }
+.v6-compass { display: grid; place-items: center; }
+.v6-compass svg { width: 168px; height: 168px; }
+.v6-details { margin-top: 10px; }
+.v6-details summary {
+  cursor: pointer; font-size: .74rem; font-weight: 800; color: var(--accent-text);
+  padding: 4px 0;
+}
+[data-theme="dark"] .v6-details summary { color: var(--gold); }
+.v6-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 8px; }
+.v6-flag {
+  display: inline-flex; align-items: center; gap: 5px; font-size: .68rem; font-weight: 800;
+  padding: 3px 8px; border-radius: 999px; border: 1px solid var(--accent-border);
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.v6-flag.is-ok { border-color: color-mix(in srgb, var(--sage) 45%, transparent); background: color-mix(in srgb, var(--sage) 12%, var(--surface)); color: var(--ok-text); }
+.v6-flag.is-bad { border-color: color-mix(in srgb, var(--err) 45%, transparent); background: color-mix(in srgb, var(--err) 12%, var(--surface)); color: var(--err-text); }
+.v6-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 7px; margin-bottom: 12px; }
+.v6-quick > div { padding: 8px 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.v6-quick span { display: block; font-size: .64rem; font-weight: 800; color: var(--muted); }
+.v6-quick b { display: block; font-size: .9rem; font-weight: 900; color: var(--ink); margin-top: 2px; overflow-wrap: anywhere; }
+.v6-quick > div.is-ok { border-color: color-mix(in srgb, var(--sage) 45%, transparent); background: color-mix(in srgb, var(--sage) 10%, var(--surface)); }
+.v6-quick > div.is-bad { border-color: color-mix(in srgb, var(--err) 45%, transparent); background: color-mix(in srgb, var(--err) 10%, var(--surface)); }
+@media (max-width: 560px) {
+  .v6-big { font-size: 1.25rem; }
+  .v6-tiles { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+  .v6-cell { font-size: 1.6rem; border-radius: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -2168,6 +2292,7 @@ body {
       <div class="history-list" id="historyList"></div>
     </div>
 
+    <div id="idQuick" class="hidden" aria-live="polite"></div>
     <div id="analyzerResults" class="hidden" aria-live="polite"></div>
   </section>
 
@@ -2932,6 +3057,819 @@ body {
     </div>
     <p class="promo-note" data-t="promo.note">المنصات بتفتح في تاب جديد، وشفرة مش بتبعت ليها أي بيانات.</p>
   </section>
+
+
+  <!-- ================= v6 · 1. EGYPTIAN UNITS ================= -->
+  <section id="ws-units" class="hidden" aria-label="محول الوحدات" data-ta="aria-label:v6.units.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.analyze">التحليل</span>
+        <h1 data-t="v6.units.t">محول الوحدات المصرية</h1>
+        <p data-t="v6.units.s">أردب، كيلة، فدان، قيراط، سهم، رطل — اكتب رقمك في أي وحدة وطلع الباقي كله.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label data-t="v6.units.kind">نوع التحويل</label>
+          <div class="v5-seg" id="unKind">
+            <button type="button" data-unk="w" aria-pressed="true" data-t="v6.units.w">وزن</button>
+            <button type="button" data-unk="a" aria-pressed="false" data-t="v6.units.a">مساحة</button>
+          </div>
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="unVal" data-t="v6.units.val">القيمة</label>
+            <input type="text" id="unVal" class="v5-input mono" inputmode="decimal" dir="ltr" value="1" />
+          </div>
+          <div class="v5-field">
+            <label for="unFrom" data-t="v6.units.from">الوحدة</label>
+            <select id="unFrom" class="v5-select"></select>
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;" id="unArdabWrap">
+          <label for="unArdab" data-t="v6.units.ardab">وزن الأردب بالكيلو (بيختلف حسب المحصول)</label>
+          <input type="text" id="unArdab" class="v5-input mono" inputmode="decimal" dir="ltr" value="150" />
+        </div>
+        <p class="v5-hint" style="margin-top:9px;" data-t="v6.units.hint">القيم المعتمدة: الفدان ٤٢٠٠٫٨٣ م²، القيراط ١٧٥٫٠٣ م²، السهم ٧٫٢٩ م²، الرطل ٤٤٩٫٢٨ جم، والأردب ٢٤ كيلة.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.units.outTitle">النتيجة بكل الوحدات</span></div>
+        <div id="unOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 3. HIJRI <-> GREGORIAN ================= -->
+  <section id="ws-hijri" class="hidden" aria-label="التاريخ الهجري" data-ta="aria-label:v6.hijri.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.analyze">التحليل</span>
+        <h1 data-t="v6.hijri.t">محول التاريخ الهجري ↔ الميلادي</h1>
+        <p data-t="v6.hijri.s">تحويل في الاتجاهين بتقويم أم القرى، مع اليوم والفرق عن النهارده.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label data-t="v6.hijri.dir">الاتجاه</label>
+          <div class="v5-seg" id="hjDir">
+            <button type="button" data-hjd="g2h" aria-pressed="true" data-t="v6.hijri.g2h">ميلادي ← هجري</button>
+            <button type="button" data-hjd="h2g" aria-pressed="false" data-t="v6.hijri.h2g">هجري ← ميلادي</button>
+          </div>
+        </div>
+        <div id="hjGreg" style="margin-top:10px;">
+          <div class="v5-field">
+            <label for="hjDate" data-t="v6.hijri.gDate">التاريخ الميلادي</label>
+            <input type="date" id="hjDate" class="v5-input" min="1900-01-01" max="2200-12-31" />
+          </div>
+        </div>
+        <div id="hjHij" class="hidden" style="margin-top:10px;">
+          <div class="v5-grid-3">
+            <div class="v5-field">
+              <label for="hjD" data-t="v6.hijri.day">اليوم</label>
+              <select id="hjD" class="v5-select"></select>
+            </div>
+            <div class="v5-field">
+              <label for="hjM" data-t="v6.hijri.month">الشهر</label>
+              <select id="hjM" class="v5-select"></select>
+            </div>
+            <div class="v5-field">
+              <label for="hjY" data-t="v6.hijri.year">السنة</label>
+              <input type="text" id="hjY" class="v5-input mono" inputmode="numeric" maxlength="4" dir="ltr" value="1448" />
+            </div>
+          </div>
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="hjToday" data-t="v6.hijri.today">النهارده</button>
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.hijri.outTitle">النتيجة</span></div>
+        <div id="hjOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 4. DATE DIFF ================= -->
+  <section id="ws-dates" class="hidden" aria-label="مقارنة تاريخين" data-ta="aria-label:v6.dates.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.analyze">التحليل</span>
+        <h1 data-t="v6.dates.t">مقارنة تاريخين</h1>
+        <p data-t="v6.dates.s">بين أي تاريخين: كام سنة وشهر ويوم، وكام يوم وكم أسبوع بالظبط.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="dt1" data-t="v6.dates.a">التاريخ الأول</label>
+          <input type="date" id="dt1" class="v5-input" min="1900-01-01" max="2200-12-31" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="dt2" data-t="v6.dates.b">التاريخ التاني</label>
+          <input type="date" id="dt2" class="v5-input" min="1900-01-01" max="2200-12-31" />
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-secondary" id="dtSwap" data-t="v6.dates.swap">بدّل التاريخين</button>
+          <button type="button" class="btn-secondary" id="dtToday" data-t="v6.dates.today">الثاني = النهارده</button>
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.dates.outTitle">الفرق</span></div>
+        <div id="dtOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 5. TAFQEET ================= -->
+  <section id="ws-tafqeet" class="hidden" aria-label="تفقيط الفلوس" data-ta="aria-label:v6.taf.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.analyze">التحليل</span>
+        <h1 data-t="v6.taf.t">تفقيط الفلوس</h1>
+        <p data-t="v6.taf.s">حوّل الرقم لكلام عربي سليم: «خمسة آلاف جنيه مصري وخمسون قرشًا فقط لا غير» — للفواتير والشيكات.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="tfAmount" data-t="v6.taf.amount">المبلغ</label>
+          <input type="text" id="tfAmount" class="v5-input mono" inputmode="decimal" dir="ltr" value="5000" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="tfCur" data-t="v6.taf.cur">العملة</label>
+          <select id="tfCur" class="v5-select"></select>
+        </div>
+        <p class="v5-hint" style="margin-top:9px;" data-t="v6.taf.hint">اكتب الرقم بأرقام عربية أو إنجليزية، والكسور بفاصلة أو نقطة.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.taf.outTitle">بالحروف</span></div>
+        <div id="tfOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 6. BILL SPLIT ================= -->
+  <section id="ws-split" class="hidden" aria-label="تقسيم الفاتورة" data-ta="aria-label:v6.split.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.money">فلوس</span>
+        <h1 data-t="v6.split.t">تقسيم الفاتورة</h1>
+        <p data-t="v6.split.s">الحساب على كام شخص، مع البقشيش والخدمة، والتقريب عشان الأرقام تبقى مريحة.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="spTotal" data-t="v6.split.total">إجمالي الفاتورة</label>
+          <input type="text" id="spTotal" class="v5-input mono" inputmode="decimal" dir="ltr" value="600" />
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="spPeople" data-t="v6.split.people">عدد الأشخاص</label>
+            <input type="text" id="spPeople" class="v5-input mono" inputmode="numeric" dir="ltr" value="4" />
+          </div>
+          <div class="v5-field">
+            <label for="spTip" data-t="v6.split.tip">بقشيش %</label>
+            <input type="text" id="spTip" class="v5-input mono" inputmode="decimal" dir="ltr" value="10" />
+          </div>
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="spService" data-t="v6.split.service">خدمة %</label>
+            <input type="text" id="spService" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+          </div>
+          <div class="v5-field">
+            <label for="spRound" data-t="v6.split.round">تقريب لأقرب</label>
+            <select id="spRound" class="v5-select">
+              <option value="0">بدون</option>
+              <option value="1">1</option>
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.split.outTitle">نصيب الفرد</span></div>
+        <div id="spOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 7. ZAKAT ================= -->
+  <section id="ws-zakat" class="hidden" aria-label="حاسبة الزكاة" data-ta="aria-label:v6.zk.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.money">فلوس</span>
+        <h1 data-t="v6.zk.t">حاسبة الزكاة</h1>
+        <p data-t="v6.zk.s">فلوس ودهب وفضة ناقص اللي عليك، والنصاب، والمطلوب ٢٫٥٪.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="zkCash" data-t="v6.zk.cash">الكاش والحسابات (جنيه)</label>
+          <input type="text" id="zkCash" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="zkGoldG" data-t="v6.zk.goldG">دهب (جرام)</label>
+            <input type="text" id="zkGoldG" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+          </div>
+          <div class="v5-field">
+            <label for="zkGoldK" data-t="v6.zk.karat">العيار</label>
+            <select id="zkGoldK" class="v5-select">
+              <option value="24">24</option>
+              <option value="21" selected>21</option>
+              <option value="18">18</option>
+              <option value="14">14</option>
+            </select>
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="zkGoldPrice" data-t="v6.zk.goldPrice">سعر جرام عيار ٢٤ النهارده (جنيه)</label>
+          <input type="text" id="zkGoldPrice" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="zkSilverG" data-t="v6.zk.silverG">فضة (جرام)</label>
+            <input type="text" id="zkSilverG" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+          </div>
+          <div class="v5-field">
+            <label for="zkSilverPrice" data-t="v6.zk.silverPrice">سعر جرام الفضة (جنيه)</label>
+            <input type="text" id="zkSilverPrice" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="zkDebt" data-t="v6.zk.debt">ديون عليك (جنيه)</label>
+          <input type="text" id="zkDebt" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.zk.outTitle">النتيجة</span></div>
+        <div id="zkOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 8. NET SALARY ================= -->
+  <section id="ws-salary" class="hidden" aria-label="الراتب الصافي" data-ta="aria-label:v6.sal.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.money">فلوس</span>
+        <h1 data-t="v6.sal.t">حاسبة الراتب الصافي</h1>
+        <p data-t="v6.sal.s">من الإجمالي للصافي: التأمينات، الإعفاء الشخصي، وشرائح ضريبة المرتبات.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="slGross" data-t="v6.sal.gross">الراتب الإجمالي شهريًا (جنيه)</label>
+          <input type="text" id="slGross" class="v5-input mono" inputmode="decimal" dir="ltr" value="15000" />
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="slIns" data-t="v6.sal.ins">تأمينات حصة العامل %</label>
+            <input type="text" id="slIns" class="v5-input mono" inputmode="decimal" dir="ltr" value="11" />
+          </div>
+          <div class="v5-field">
+            <label for="slInsBase" data-t="v6.sal.insBase">الأجر التأميني (اختياري)</label>
+            <input type="text" id="slInsBase" class="v5-input mono" inputmode="decimal" dir="ltr" placeholder="16700" />
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="slExempt" data-t="v6.sal.exempt">الإعفاء الشخصي السنوي (جنيه)</label>
+          <input type="text" id="slExempt" class="v5-input mono" inputmode="decimal" dir="ltr" value="20000" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="slOther" data-t="v6.sal.other">خصومات تانية شهريًا (جنيه)</label>
+          <input type="text" id="slOther" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+        <details class="v6-details">
+          <summary data-t="v6.sal.bandsTitle">شرائح الضريبة المستخدمة</summary>
+          <div id="slBands" style="margin-top:6px;"></div>
+        </details>
+        <p class="v6-note" data-t="v6.sal.note">الأرقام دي بتعريفة قانون ٧ لسنة ٢٠٢٤ وتأمينات ٢٠٢٦ (حصة العامل ١١٪ وأقصى أجر تأميني ١٦٧٠٠). راجعها مع محاسبك قبل أي قرار مالي.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.sal.outTitle">الصافي</span></div>
+        <div id="slOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 9. GOLD ================= -->
+  <section id="ws-gold" class="hidden" aria-label="حاسبة الذهب" data-ta="aria-label:v6.gd.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.money">فلوس</span>
+        <h1 data-t="v6.gd.t">حاسبة الذهب</h1>
+        <p data-t="v6.gd.s">سعر الجرام بالعيارات، وقيمة المصوغات بالمصنعية. السعر بتكتبه انت.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="gdPrice" data-t="v6.gd.price">سعر جرام عيار ٢٤ (جنيه)</label>
+          <input type="text" id="gdPrice" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="gdWeight" data-t="v6.gd.weight">الوزن (جرام)</label>
+            <input type="text" id="gdWeight" class="v5-input mono" inputmode="decimal" dir="ltr" value="10" />
+          </div>
+          <div class="v5-field">
+            <label for="gdKarat" data-t="v6.gd.karat">العيار</label>
+            <select id="gdKarat" class="v5-select">
+              <option value="24">24</option>
+              <option value="21" selected>21</option>
+              <option value="18">18</option>
+              <option value="14">14</option>
+            </select>
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="gdCraft" data-t="v6.gd.craft">المصنعية للجرام (جنيه)</label>
+          <input type="text" id="gdCraft" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+        <p class="v5-hint" style="margin-top:9px;" data-t="v6.gd.hint">بيتحدّث لحظيًا وانت بتكتب. الناتج تقديري ومش بيشمل ضريبة أو فاتورة.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.gd.outTitle">الأسعار والقيمة</span></div>
+        <div id="gdOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 10. INSTALLMENT ================= -->
+  <section id="ws-install" class="hidden" aria-label="حاسبة القسط" data-ta="aria-label:v6.ins.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.money">فلوس</span>
+        <h1 data-t="v6.ins.t">حاسبة القسط الشهري</h1>
+        <p data-t="v6.ins.s">قرض أو تقسيط: القسط، وإجمالي اللي هتدفعه، وفايدة كلها كام.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="inAmount" data-t="v6.ins.amount">المبلغ (جنيه)</label>
+          <input type="text" id="inAmount" class="v5-input mono" inputmode="decimal" dir="ltr" value="50000" />
+        </div>
+        <div class="v5-grid-2" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="inRate" data-t="v6.ins.rate">الفايدة السنوية %</label>
+            <input type="text" id="inRate" class="v5-input mono" inputmode="decimal" dir="ltr" value="24" />
+          </div>
+          <div class="v5-field">
+            <label for="inMonths" data-t="v6.ins.months">عدد الشهور</label>
+            <input type="text" id="inMonths" class="v5-input mono" inputmode="numeric" dir="ltr" value="12" />
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="inFee" data-t="v6.ins.fee">مصاريف إدارية (جنيه، اختياري)</label>
+          <input type="text" id="inFee" class="v5-input mono" inputmode="decimal" dir="ltr" value="0" />
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.ins.outTitle">القسط</span></div>
+        <div id="inOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 11. ELECTRICITY ================= -->
+  <section id="ws-power" class="hidden" aria-label="فاتورة الكهرباء" data-ta="aria-label:v6.pw.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.money">فلوس</span>
+        <h1 data-t="v6.pw.t">حاسبة فاتورة الكهرباء</h1>
+        <p data-t="v6.pw.s">بالشرائح المصرية للاستهلاك المنزلي، ومقابل خدمة العملاء، بطريقة الحساب الرسمية.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="pwKwh" data-t="v6.pw.kwh">الاستهلاك في الشهر (كيلووات ساعة)</label>
+          <input type="text" id="pwKwh" class="v5-input mono" inputmode="decimal" dir="ltr" value="250" />
+        </div>
+        <details class="v6-details">
+          <summary data-t="v6.pw.tiersTitle">أسعار الشرائح (تعدّلها لو اتغيرت)</summary>
+          <div class="v6-tiers" id="pwTiers"></div>
+        </details>
+        <p class="v6-note" data-t="v6.pw.note">الأسعار دي تعريفة أغسطس ٢٠٢٦: ٦٨ و٨٧ قرش و١٫٠٠ و١٫٧٣ و٢٫١٨ و٢٫٣٥ و٢٫٨٩ جنيه. فوق ٦٥٠ ك.و.س الشهر بيتحسب كله بسعر واحد من أول كيلو، وفوق ١٠٠٠ كمان.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.pw.outTitle">الفاتورة</span></div>
+        <div id="pwOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 12. PRAYER TIMES ================= -->
+  <section id="ws-prayer" class="hidden" aria-label="مواقيت الصلاة" data-ta="aria-label:v6.pr.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.daily">حاجات يومية</span>
+        <h1 data-t="v6.pr.t">مواقيت الصلاة والقبلة</h1>
+        <p data-t="v6.pr.s">حساب فلكي محلي للمدينة واليوم اللي تختاره، واتجاه القبلة من مكانك.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="prCity" data-t="v6.pr.city">المدينة</label>
+          <select id="prCity" class="v5-select"></select>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="prDate" data-t="v6.pr.date">التاريخ</label>
+          <input type="date" id="prDate" class="v5-input" />
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-secondary" id="prToday" data-t="v6.pr.today">النهارده</button>
+        </div>
+        <p class="v6-note" data-t="v6.pr.note">الحساب جوّه الصفحة من إحداثيات المدينة (طريقة الهيئة المصرية العامة للمساحة). مفيش أي طلب على النت، وممكن يفرق دقيقة أو دقيقتين عن مسجد حيّك.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.pr.outTitle">المواقيت</span></div>
+        <div id="prOut" aria-live="polite"></div>
+        <div id="prQibla" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 13. SIZES ================= -->
+  <section id="ws-sizes" class="hidden" aria-label="مقاسات الهدوم" data-ta="aria-label:v6.sz.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.daily">حاجات يومية</span>
+        <h1 data-t="v6.sz.t">محول مقاسات الهدوم والأحذية</h1>
+        <p data-t="v6.sz.s">المقاس الأوروبي والأمريكي والبريطاني والسنتيمتر — رجالي ونسائي وأطفال.</p>
+      </div>
+    </div>
+    <div class="v5-panel">
+      <div class="v5-row">
+        <div class="v5-seg" id="szWho">
+          <button type="button" data-szw="m" aria-pressed="true" data-t="v6.sz.m">رجالي</button>
+          <button type="button" data-szw="w" aria-pressed="false" data-t="v6.sz.w">نسائي</button>
+          <button type="button" data-szw="k" aria-pressed="false" data-t="v6.sz.k">أطفال</button>
+        </div>
+        <div class="v5-seg" id="szKind">
+          <button type="button" data-szk="shoe" aria-pressed="true" data-t="v6.sz.shoe">أحذية</button>
+          <button type="button" data-szk="cloth" aria-pressed="false" data-t="v6.sz.cloth">هدوم</button>
+        </div>
+      </div>
+      <div id="szOut" style="margin-top:12px;" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 14. RECIPE ================= -->
+  <section id="ws-recipe" class="hidden" aria-label="حاسبة الوصفة" data-ta="aria-label:v6.rc.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.daily">حاجات يومية</span>
+        <h1 data-t="v6.rc.t">حاسبة الوصفة</h1>
+        <p data-t="v6.rc.s">اكتب مقادير أكلة لعدد أشخاص، وطلع نفس الأكلة لعدد تاني من غير ما تحسب بدماغك.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-grid-2">
+          <div class="v5-field">
+            <label for="rcBase" data-t="v6.rc.base">الوصفة الأصلية لكام شخص</label>
+            <input type="text" id="rcBase" class="v5-input mono" inputmode="numeric" dir="ltr" value="4" />
+          </div>
+          <div class="v5-field">
+            <label for="rcTarget" data-t="v6.rc.target">عايزها لكام شخص</label>
+            <input type="text" id="rcTarget" class="v5-input mono" inputmode="numeric" dir="ltr" value="7" />
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="rcText" data-t="v6.rc.text">المقادير — كل مقدار في سطر</label>
+          <textarea id="rcText" class="v5-textarea mono" dir="auto" style="min-height:170px;">2 كوب رز
+1 كيلو لحمة
+3 ملاعق سمنة
+1 بصلة كبيرة
+ملح وفلفل</textarea>
+        </div>
+        <p class="v5-hint" style="margin-top:8px;" data-t="v6.rc.hint">لو السطر مش بادي برقم، بيتكتب زي ما هو (زي «ملح وفلفل»).</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.rc.outTitle">المقادير الجديدة</span></div>
+        <div id="rcOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 15. PAINT ================= -->
+  <section id="ws-paint" class="hidden" aria-label="حاسبة الدهان" data-ta="aria-label:v6.pt.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.daily">حاجات يومية</span>
+        <h1 data-t="v6.pt.t">حاسبة الدهان</h1>
+        <p data-t="v6.pt.s">أوضة بمساحتها: كام لتر دهان تكفي، وكام علبة تشتري.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-grid-3">
+          <div class="v5-field">
+            <label for="ptL" data-t="v6.pt.len">الطول (م)</label>
+            <input type="text" id="ptL" class="v5-input mono" inputmode="decimal" dir="ltr" value="4" />
+          </div>
+          <div class="v5-field">
+            <label for="ptW" data-t="v6.pt.wid">العرض (م)</label>
+            <input type="text" id="ptW" class="v5-input mono" inputmode="decimal" dir="ltr" value="3.5" />
+          </div>
+          <div class="v5-field">
+            <label for="ptH" data-t="v6.pt.hei">الارتفاع (م)</label>
+            <input type="text" id="ptH" class="v5-input mono" inputmode="decimal" dir="ltr" value="3" />
+          </div>
+        </div>
+        <div class="v5-grid-3" style="margin-top:9px;">
+          <div class="v5-field">
+            <label for="ptCoats" data-t="v6.pt.coats">عدد الأوجه</label>
+            <input type="text" id="ptCoats" class="v5-input mono" inputmode="numeric" dir="ltr" value="2" />
+          </div>
+          <div class="v5-field">
+            <label for="ptCover" data-t="v6.pt.cover">تغطية اللتر (م²)</label>
+            <input type="text" id="ptCover" class="v5-input mono" inputmode="decimal" dir="ltr" value="10" />
+          </div>
+          <div class="v5-field">
+            <label for="ptOpen" data-t="v6.pt.open">أبواب وشبابيك</label>
+            <input type="text" id="ptOpen" class="v5-input mono" inputmode="numeric" dir="ltr" value="2" />
+          </div>
+        </div>
+        <p class="v5-hint" style="margin-top:9px;" data-t="v6.pt.hint">بنطرح ١٫٨ م² لكل باب أو شباك، والسقف مش داخل في الحساب.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.pt.outTitle">الكمية</span></div>
+        <div id="ptOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 16. QR ================= -->
+  <section id="ws-qr" class="hidden" aria-label="مولد QR" data-ta="aria-label:v6.qr.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.daily">حاجات يومية</span>
+        <h1 data-t="v6.qr.t">مولد QR</h1>
+        <p data-t="v6.qr.s">أي لينك أو رقم أو كلام يتحول لكود، ويتحفظ صورة — الكود بيتولد جوّه الصفحة من غير نت.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="qrText" data-t="v6.qr.text">النص أو اللينك</label>
+          <textarea id="qrText" class="v5-textarea" dir="auto" style="min-height:120px;">https://nudrusm3an.vercel.app/shafra/</textarea>
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="qrDownload" data-t="v6.qr.download">تحميل الصورة</button>
+          <button type="button" class="btn-secondary" id="qrCopy" data-t="v6.qr.copy">نسخ النص</button>
+        </div>
+        <p class="v6-note" data-t="v6.qr.note">أقصى طول حوالي ١٠٠ حرف — كفاية لأي لينك أو رقم تليفون أو رسالة قصيرة.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v6-canvas-wrap">
+          <canvas id="qrCanvas" width="600" height="600" role="img" aria-label="كود QR" data-ta="aria-label:v6.qr.canvas"></canvas>
+          <div id="qrOut" aria-live="polite" style="width:100%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 17. OCCASION COUNTDOWN ================= -->
+  <section id="ws-occasion" class="hidden" aria-label="عدّاد مناسبة" data-ta="aria-label:v6.oc.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.oc.t">عدّاد مناسبة</h1>
+        <p data-t="v6.oc.s">كام يوم فاضل لرمضان أو العيد أو عيد ميلاد حد — بيتحسب من التقويم الهجري تلقائيًا.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="ocPick" data-t="v6.oc.pick">المناسبة</label>
+          <select id="ocPick" class="v5-select"></select>
+        </div>
+        <div class="v5-field" id="ocDateWrap" style="margin-top:9px;">
+          <label for="ocDate" data-t="v6.oc.date">التاريخ (لو مناسبة شخصية)</label>
+          <input type="date" id="ocDate" class="v5-input" />
+        </div>
+        <div class="v5-field" id="ocNameWrap" style="margin-top:9px;">
+          <label for="ocName" data-t="v6.oc.name">اسم صاحب المناسبة (اختياري)</label>
+          <input type="text" id="ocName" class="v5-input" maxlength="24" placeholder="مهدي" />
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.oc.outTitle">الباقي</span></div>
+        <div id="ocOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 18. ZODIAC ================= -->
+  <section id="ws-zodiac" class="hidden" aria-label="البرج" data-ta="aria-label:v6.zd.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.zd.t">البرج وصفاته</h1>
+        <p data-t="v6.zd.s">من تاريخ الميلاد: برجك وعنصره وأرقامه، وكارت تتحفظ صورة وتتبعت.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="zdDate" data-t="v6.zd.date">تاريخ الميلاد</label>
+          <input type="date" id="zdDate" class="v5-input" min="1900-01-01" max="2100-12-31" />
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="zdDownload" data-t="v6.zd.download">تحميل الكارت</button>
+        </div>
+        <div id="zdOut" style="margin-top:12px;" aria-live="polite"></div>
+      </div>
+      <div class="v5-panel">
+        <div class="v6-canvas-wrap">
+          <canvas id="zdCanvas" width="900" height="1125" role="img" aria-label="كارت البرج" data-ta="aria-label:v6.zd.canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 19. LUCKY WHEEL ================= -->
+  <section id="ws-wheel" class="hidden" aria-label="عجلة الحظ" data-ta="aria-label:v6.wh.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.wh.t">عجلة الحظ</h1>
+        <p data-t="v6.wh.s">اكتب الأسماء أو الاختيارات، لف العجلة، وطلع واحد — وتقدر تحفظ الصورة.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="whNames" data-t="v6.wh.names">الاختيارات — كل واحد في سطر</label>
+          <textarea id="whNames" class="v5-textarea" dir="auto" style="min-height:170px;">أحمد
+محمود
+سارة
+ياسمين
+كريم
+نور</textarea>
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="whSpin" data-t="v6.wh.spin">لف العجلة</button>
+          <button type="button" class="btn-secondary" id="whSave" data-t="v6.wh.save">حفظ الصورة</button>
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v6-canvas-wrap">
+          <canvas id="whCanvas" width="760" height="760" role="img" aria-label="عجلة الحظ" data-ta="aria-label:v6.wh.canvas"></canvas>
+          <div id="whOut" style="width:100%;" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 20. TEXT DECORATOR ================= -->
+  <section id="ws-decorate" class="hidden" aria-label="زخرفة النص" data-ta="aria-label:v6.dc.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.dc.t">زخرفة النص</h1>
+        <p data-t="v6.dc.s">حوّل اسمك لأشكال تنفع للستوري والبايو — انسخ اللي يعجبك بضغطة.</p>
+      </div>
+    </div>
+    <div class="v5-panel">
+      <div class="v5-field">
+        <label for="dcText" data-t="v6.dc.text">الاسم أو النص</label>
+        <input type="text" id="dcText" class="v5-input" maxlength="40" value="مهدي" />
+      </div>
+      <div id="dcOut" style="margin-top:12px;" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 21. PHOTO FRAME ================= -->
+  <section id="ws-frame" class="hidden" aria-label="إطار صورة" data-ta="aria-label:v6.fr.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.fr.t">إطار صورة</h1>
+        <p data-t="v6.fr.s">حط صورتك، اختار إطار وسطر، وحمّلها — كله جوّه المتصفح، الصورة مش بتطلع من جهازك.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="frFile" data-t="v6.fr.file">الصورة</label>
+          <input type="file" id="frFile" accept="image/*" class="v5-input" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label data-t="v6.fr.style">الإطار</label>
+          <div class="v5-seg" id="frStyle">
+            <button type="button" data-frs="gold" aria-pressed="true" data-t="v6.fr.gold">ذهبي</button>
+            <button type="button" data-frs="navy" aria-pressed="false" data-t="v6.fr.navy">كحلي</button>
+            <button type="button" data-frs="rose" aria-pressed="false" data-t="v6.fr.rose">وردي</button>
+            <button type="button" data-frs="polaroid" aria-pressed="false" data-t="v6.fr.polaroid">بولارويد</button>
+            <button type="button" data-frs="circle" aria-pressed="false" data-t="v6.fr.circle">دائري</button>
+          </div>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="frCaption" data-t="v6.fr.caption">سطر تحت الصورة (اختياري)</label>
+          <input type="text" id="frCaption" class="v5-input" maxlength="40" />
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="frDownload" data-t="v6.fr.download">تحميل الصورة</button>
+        </div>
+        <p class="v6-note" data-t="v6.fr.note">الصورة بتتقري من جهازك وبتترسم على canvas محلي — مفيش رفع لأي سيرفر.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v6-canvas-wrap">
+          <canvas id="frCanvas" width="1080" height="1350" role="img" aria-label="معاينة الإطار" data-ta="aria-label:v6.fr.canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 22. QUICK QUIZ ================= -->
+  <section id="ws-quiz" class="hidden" aria-label="اختبار سريع" data-ta="aria-label:v6.qz.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.qz.t">اختبار سريع</h1>
+        <p data-t="v6.qz.s">٨ أسئلة عامة، في الآخر نتيجتك وتقييم على مزاج.</p>
+      </div>
+    </div>
+    <div class="v5-panel" style="max-width:640px;">
+      <div id="qzWrap" aria-live="polite"></div>
+      <div class="v5-row" style="margin-top:12px;">
+        <button type="button" class="btn-secondary" id="qzRestart" data-t="v6.qz.restart">من الأول</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 23. DAYS SINCE ================= -->
+  <section id="ws-since" class="hidden" aria-label="عداد الذكرى" data-ta="aria-label:v6.sc.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.sc.t">عداد الذكرى</h1>
+        <p data-t="v6.sc.s">كام يوم وشهر وسنة من يوم ما اتعرفت على حد أو بدأت حاجة، والذكرى الجاية بعد كام يوم.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="scDate" data-t="v6.sc.date">يوم البداية</label>
+          <input type="date" id="scDate" class="v5-input" min="1900-01-01" max="2100-12-31" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="scName" data-t="v6.sc.name">اسم الشخص أو الحاجة (اختياري)</label>
+          <input type="text" id="scName" class="v5-input" maxlength="30" placeholder="صاحبي" />
+        </div>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.sc.outTitle">العداد</span></div>
+        <div id="scOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v6 · 24. LINK GAME ================= -->
+  <section id="ws-game" class="hidden" aria-label="لعبة باللينك" data-ta="aria-label:v6.gm.t">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="v6.g.fun">ترفيه</span>
+        <h1 data-t="v6.gm.t">لعبة باللينك — إكس أو</h1>
+        <p data-t="v6.gm.s">العب دورك، ابعت اللينك لصاحبك، وهو يلعب ويكمّل ويرجّعهولك. مفيش سيرفر خالص.</p>
+      </div>
+    </div>
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v6-board" id="gmBoard" role="grid" aria-label="لوحة إكس أو" data-ta="aria-label:v6.gm.board"></div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-secondary" id="gmNew" data-t="v6.gm.new">لعبة جديدة</button>
+        </div>
+        <p class="v6-note" data-t="v6.gm.note">دور X بيبدأ. بعد كل حركة اللينك بيتحدّث — انسخه وابعته، واللي يفتحه بيكمّل من نفس الوضع.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="v5-panel-title"><span data-t="v6.gm.statusTitle">الوضع</span></div>
+        <div id="gmOut" aria-live="polite"></div>
+        <div class="v5-field" style="margin-top:10px;">
+          <label for="gmLink" data-t="v6.gm.link">لينك اللعبة</label>
+          <input type="text" id="gmLink" class="v5-input mono" dir="ltr" readonly />
+        </div>
+        <div class="v5-row" style="margin-top:10px;">
+          <button type="button" class="btn-primary" id="gmCopy" data-t="v6.gm.copy">انسخ اللينك</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
 </main>
 
@@ -8697,6 +9635,2134 @@ body {
     } catch (_) {}
   }
 
+/* ==========================================================================
+   v6 layer — 24 more tools (analyze · money · daily · fun)
+   ========================================================================== */
+Object.assign(STR, {
+  'v6.g.analyze': ['التحليل', 'Analysis'],
+  'v6.g.money': ['فلوس', 'Money'],
+  'v6.g.daily': ['حاجات يومية', 'Everyday'],
+  'v6.g.fun': ['ترفيه', 'Fun'],
+
+  'v6.units.t': ['محول الوحدات المصرية', 'Egyptian units converter'],
+  'v6.units.s': ['أردب، كيلة، فدان، قيراط، سهم، رطل — اكتب رقمك في أي وحدة وطلع الباقي كله.', 'Ardab, keela, feddan, qirat, sahm and pound: type a number in any unit and get all the rest.'],
+  'v6.units.kind': ['نوع التحويل', 'Conversion type'],
+  'v6.units.w': ['وزن', 'Weight'],
+  'v6.units.a': ['مساحة', 'Area'],
+  'v6.units.val': ['القيمة', 'Value'],
+  'v6.units.from': ['الوحدة', 'Unit'],
+  'v6.units.ardab': ['وزن الأردب بالكيلو (بيختلف حسب المحصول)', 'Ardab weight in kg (varies by crop)'],
+  'v6.units.hint': ['القيم المعتمدة: الفدان ٤٢٠٠٫٨٣ م²، القيراط ١٧٥٫٠٣ م²، السهم ٧٫٢٩ م²، الرطل ٤٤٩٫٢٨ جم، والأردب ٢٤ كيلة.', 'Fixed values: feddan 4,200.83 m², qirat 175.03 m², sahm 7.29 m², pound 449.28 g, and one ardab is 24 keelas.'],
+  'v6.units.outTitle': ['النتيجة بكل الوحدات', 'Every unit'],
+  'v6.units.same': ['الوحدة اللي كتبت فيها', 'Your unit'],
+
+  'v6.hijri.t': ['محول التاريخ الهجري ↔ الميلادي', 'Hijri ↔ Gregorian date'],
+  'v6.hijri.s': ['تحويل في الاتجاهين بتقويم أم القرى، مع اليوم والفرق عن النهارده.', 'Both directions on the Umm al-Qura calendar, with the weekday and the gap from today.'],
+  'v6.hijri.dir': ['الاتجاه', 'Direction'],
+  'v6.hijri.g2h': ['ميلادي ← هجري', 'Gregorian → Hijri'],
+  'v6.hijri.h2g': ['هجري ← ميلادي', 'Hijri → Gregorian'],
+  'v6.hijri.gDate': ['التاريخ الميلادي', 'Gregorian date'],
+  'v6.hijri.day': ['اليوم', 'Day'],
+  'v6.hijri.month': ['الشهر', 'Month'],
+  'v6.hijri.year': ['السنة', 'Year'],
+  'v6.hijri.today': ['النهارده', 'Today'],
+  'v6.hijri.outTitle': ['النتيجة', 'Result'],
+  'v6.hijri.weekday': ['اليوم', 'Weekday'],
+  'v6.hijri.fromToday': ['الفرق عن النهارده', 'Gap from today'],
+  'v6.hijri.bad': ['التاريخ مش موجود في التقويم الهجري — راجع اليوم والشهر.', 'That date does not exist in the Hijri calendar — check the day and month.'],
+
+  'v6.dates.t': ['مقارنة تاريخين', 'Compare two dates'],
+  'v6.dates.s': ['بين أي تاريخين: كام سنة وشهر ويوم، وكام يوم وكم أسبوع بالظبط.', 'Between any two dates: years, months and days, plus exact days and weeks.'],
+  'v6.dates.a': ['التاريخ الأول', 'First date'],
+  'v6.dates.b': ['التاريخ التاني', 'Second date'],
+  'v6.dates.swap': ['بدّل التاريخين', 'Swap dates'],
+  'v6.dates.today': ['الثاني = النهارده', 'Second = today'],
+  'v6.dates.outTitle': ['الفرق', 'Difference'],
+  'v6.dates.same': ['التاريخين زي بعض', 'Same date'],
+  'v6.dates.between': ['بين', 'Between'],
+
+  'v6.taf.t': ['تفقيط الفلوس', 'Amount in words'],
+  'v6.taf.s': ['حوّل الرقم لكلام عربي سليم: «خمسة آلاف جنيه مصري وخمسون قرشًا فقط لا غير» — للفواتير والشيكات.', 'Turn a number into proper Arabic words, ready for invoices and cheques.'],
+  'v6.taf.amount': ['المبلغ', 'Amount'],
+  'v6.taf.cur': ['العملة', 'Currency'],
+  'v6.taf.hint': ['اكتب الرقم بأرقام عربية أو إنجليزية، والكسور بفاصلة أو نقطة.', 'Arabic or Western digits both work; use a dot or comma for the fraction.'],
+  'v6.taf.outTitle': ['بالحروف', 'In words'],
+  'v6.taf.copy': ['انسخ', 'Copy'],
+  'v6.taf.empty': ['اكتب مبلغ الأول', 'Type an amount first'],
+  'v6.taf.big': ['الرقم كبير أوي — أقصى حد ٩٩٩ مليار.', 'That number is too large — the limit is 999 billion.'],
+
+  'v6.split.t': ['تقسيم الفاتورة', 'Split the bill'],
+  'v6.split.s': ['الحساب على كام شخص، مع البقشيش والخدمة، والتقريب عشان الأرقام تبقى مريحة.', 'Divide a bill between any number of people, with tip, service and a tidy round-up.'],
+  'v6.split.total': ['إجمالي الفاتورة', 'Bill total'],
+  'v6.split.people': ['عدد الأشخاص', 'People'],
+  'v6.split.tip': ['بقشيش %', 'Tip %'],
+  'v6.split.service': ['خدمة %', 'Service %'],
+  'v6.split.round': ['تقريب لأقرب', 'Round to'],
+  'v6.split.outTitle': ['نصيب الفرد', 'Per person'],
+  'v6.split.perPerson': ['نصيب الفرد', 'Per person'],
+  'v6.split.each': ['كل واحد يدفع', 'Each pays'],
+  'v6.split.collected': ['اللي هيتجمع', 'Collected'],
+  'v6.split.extra': ['فرق التقريب', 'Rounding gap'],
+  'v6.split.peopleBad': ['عدد الأشخاص لازم يكون ١ على الأقل', 'There has to be at least one person'],
+
+  'v6.zk.t': ['حاسبة الزكاة', 'Zakat calculator'],
+  'v6.zk.s': ['فلوس ودهب وفضة ناقص اللي عليك، والنصاب، والمطلوب ٢٫٥٪.', 'Cash, gold and silver minus what you owe: the nisab and the 2.5% due.'],
+  'v6.zk.cash': ['الكاش والحسابات (جنيه)', 'Cash and accounts (EGP)'],
+  'v6.zk.goldG': ['دهب (جرام)', 'Gold (grams)'],
+  'v6.zk.karat': ['العيار', 'Karat'],
+  'v6.zk.goldPrice': ['سعر جرام عيار ٢٤ النهارده (جنيه)', 'Price of a 24k gram today (EGP)'],
+  'v6.zk.silverG': ['فضة (جرام)', 'Silver (grams)'],
+  'v6.zk.silverPrice': ['سعر جرام الفضة (جنيه)', 'Silver gram price (EGP)'],
+  'v6.zk.debt': ['ديون عليك (جنيه)', 'Debts on you (EGP)'],
+  'v6.zk.outTitle': ['النتيجة', 'Result'],
+  'v6.zk.assets': ['إجمالي اللي معاك', 'Total assets'],
+  'v6.zk.net': ['بعد الدين', 'After debts'],
+  'v6.zk.nisab': ['النصاب', 'Nisab'],
+  'v6.zk.due': ['الزكاة المستحقة', 'Zakat due'],
+  'v6.zk.below': ['تحت النصاب — مفيش زكاة عليك دلوقتي.', 'Below the nisab, so nothing is due right now.'],
+  'v6.zk.above': ['فوق النصاب — ٢٫٥٪ من الصافي.', 'Above the nisab: 2.5% of the net.'],
+  'v6.zk.needPrice': ['اكتب سعر الجرام عشان نحسب قيمة الدهب والفضة.', 'Enter the gram price so the gold and silver can be valued.'],
+  'v6.zk.goldN': ['نصاب الدهب (٨٥ جرام)', 'Gold nisab (85 g)'],
+  'v6.zk.silverN': ['نصاب الفضة (٥٩٥ جرام)', 'Silver nisab (595 g)'],
+  'v6.zk.note': ['الحساب على رأي إن النصاب بيتم بأسعار اليوم، وبناخد الأقل بين نصاب الدهب والفضة احتياطًا. اسأل شيخك لو حالتك فيها تفاصيل.', 'Nisab is valued at today prices and the lower of the two is used to be safe. Ask a scholar for your specific case.'],
+
+  'v6.sal.t': ['حاسبة الراتب الصافي', 'Net salary'],
+  'v6.sal.s': ['من الإجمالي للصافي: التأمينات، الإعفاء الشخصي، وشرائح ضريبة المرتبات.', 'From gross to net: insurance, the personal exemption and the salary tax bands.'],
+  'v6.sal.gross': ['الراتب الإجمالي شهريًا (جنيه)', 'Gross salary per month (EGP)'],
+  'v6.sal.ins': ['تأمينات حصة العامل %', 'Employee insurance %'],
+  'v6.sal.insBase': ['الأجر التأميني (اختياري)', 'Insurable wage (optional)'],
+  'v6.sal.exempt': ['الإعفاء الشخصي السنوي (جنيه)', 'Yearly personal exemption (EGP)'],
+  'v6.sal.other': ['خصومات تانية شهريًا (جنيه)', 'Other monthly deductions (EGP)'],
+  'v6.sal.bandsTitle': ['شرائح الضريبة المستخدمة', 'Tax bands used'],
+  'v6.sal.outTitle': ['الصافي', 'Net'],
+  'v6.sal.net': ['الصافي شهريًا', 'Monthly net'],
+  'v6.sal.netYear': ['الصافي في السنة', 'Yearly net'],
+  'v6.sal.insCut': ['التأمينات', 'Insurance'],
+  'v6.sal.taxCut': ['الضريبة', 'Income tax'],
+  'v6.sal.otherCut': ['خصومات تانية', 'Other deductions'],
+  'v6.sal.taxable': ['الوعاء الخاضع للضريبة', 'Taxable income'],
+  'v6.sal.note': ['الأرقام دي بتعريفة قانون ٧ لسنة ٢٠٢٤ وتأمينات ٢٠٢٦ (حصة العامل ١١٪ وأقصى أجر تأميني ١٦٧٠٠). راجعها مع محاسبك قبل أي قرار مالي.', 'These use Law 7/2024 tax bands and 2026 insurance (11% employee share, cap EGP 16,700). Check with your accountant before acting on it.'],
+  'v6.sal.high': ['الدخل فوق ٦٠٠ ألف في السنة، وساعتها القانون بيسقط الشرائح الأقل — الحساب هنا تقريبي.', 'Above EGP 600k a year the law drops the lower bands, so this figure is approximate.'],
+  'v6.sal.band': ['الشريحة', 'Band'],
+
+  'v6.gd.t': ['حاسبة الذهب', 'Gold calculator'],
+  'v6.gd.s': ['سعر الجرام بالعيارات، وقيمة المصوغات بالمصنعية. السعر بتكتبه انت.', 'Gram prices for every karat and the value of a piece including workmanship. You enter the price.'],
+  'v6.gd.price': ['سعر جرام عيار ٢٤ (جنيه)', '24k gram price (EGP)'],
+  'v6.gd.weight': ['الوزن (جرام)', 'Weight (grams)'],
+  'v6.gd.karat': ['العيار', 'Karat'],
+  'v6.gd.craft': ['المصنعية للجرام (جنيه)', 'Workmanship per gram (EGP)'],
+  'v6.gd.hint': ['بيتحدّث لحظيًا وانت بتكتب. الناتج تقديري ومش بيشمل ضريبة أو فاتورة.', 'Updates as you type. It is an estimate and excludes tax or invoice extras.'],
+  'v6.gd.outTitle': ['الأسعار والقيمة', 'Prices and value'],
+  'v6.gd.table': ['سعر الجرام', 'Gram price'],
+  'v6.gd.value': ['قيمة المصوغات', 'Piece value'],
+  'v6.gd.metal': ['قيمة الدهب', 'Gold value'],
+  'v6.gd.craftTotal': ['المصنعية', 'Workmanship'],
+  'v6.gd.needPrice': ['اكتب سعر جرام ٢٤ الأول.', 'Enter the 24k gram price first.'],
+
+  'v6.ins.t': ['حاسبة القسط الشهري', 'Monthly installment'],
+  'v6.ins.s': ['قرض أو تقسيط: القسط، وإجمالي اللي هتدفعه، وفايدة كلها كام.', 'Loan or installments: the monthly payment, the total and the interest inside it.'],
+  'v6.ins.amount': ['المبلغ (جنيه)', 'Amount (EGP)'],
+  'v6.ins.rate': ['الفايدة السنوية %', 'Annual rate %'],
+  'v6.ins.months': ['عدد الشهور', 'Months'],
+  'v6.ins.fee': ['مصاريف إدارية (جنيه، اختياري)', 'Admin fee (EGP, optional)'],
+  'v6.ins.outTitle': ['القسط', 'Payment'],
+  'v6.ins.monthly': ['القسط الشهري', 'Monthly payment'],
+  'v6.ins.total': ['إجمالي المدفوع', 'Total paid'],
+  'v6.ins.interest': ['الفايدة', 'Interest'],
+  'v6.ins.bad': ['اكتب مبلغ وعدد شهور أكبر من صفر.', 'Enter an amount and a number of months above zero.'],
+
+  'v6.pw.t': ['حاسبة فاتورة الكهرباء', 'Electricity bill'],
+  'v6.pw.s': ['بالشرائح المصرية للاستهلاك المنزلي، ومقابل خدمة العملاء، بطريقة الحساب الرسمية.', 'Egyptian household tiers with the customer-service fee, using the official calculation.'],
+  'v6.pw.kwh': ['الاستهلاك في الشهر (كيلووات ساعة)', 'Monthly usage (kWh)'],
+  'v6.pw.tiersTitle': ['أسعار الشرائح (تعدّلها لو اتغيرت)', 'Tier prices (edit if they change)'],
+  'v6.pw.outTitle': ['الفاتورة', 'Bill'],
+  'v6.pw.amount': ['قيمة الاستهلاك', 'Energy charge'],
+  'v6.pw.fee': ['خدمة العملاء', 'Customer service'],
+  'v6.pw.total': ['الإجمالي', 'Total'],
+  'v6.pw.tier': ['الشريحة', 'Tier'],
+  'v6.pw.kwhCol': ['ك.و.س', 'kWh'],
+  'v6.pw.price': ['السعر', 'Price'],
+  'v6.pw.cost': ['التكلفة', 'Cost'],
+  'v6.pw.flat': ['فوق ٦٥٠ ك.و.س الحساب بيتحسب كله بسعر واحد من أول كيلو (طريقة التعريفة الرسمية).', 'Above 650 kWh the whole month is charged at a single rate from the first unit (the official method).'],
+  'v6.pw.note': ['الأسعار دي تعريفة أغسطس ٢٠٢٦: ٦٨ و٨٧ قرش و١٫٠٠ و١٫٧٣ و٢٫١٨ و٢٫٣٥ و٢٫٨٩ جنيه. فوق ٦٥٠ ك.و.س الشهر بيتحسب كله بسعر واحد من أول كيلو، وفوق ١٠٠٠ كمان.', 'These are the August 2026 tariffs: 0.68, 0.87, 1.00, 1.73, 2.18, 2.35 and 2.89 EGP. Above 650 kWh the month is charged at one rate from the first unit, and again above 1,000.'],
+
+  'v6.pr.t': ['مواقيت الصلاة والقبلة', 'Prayer times and qibla'],
+  'v6.pr.s': ['حساب فلكي محلي للمدينة واليوم اللي تختاره، واتجاه القبلة من مكانك.', 'Local astronomical times for the city and day you pick, plus the qibla bearing from your spot.'],
+  'v6.pr.city': ['المدينة', 'City'],
+  'v6.pr.date': ['التاريخ', 'Date'],
+  'v6.pr.today': ['النهارده', 'Today'],
+  'v6.pr.outTitle': ['المواقيت', 'Times'],
+  'v6.pr.note': ['الحساب جوّه الصفحة من إحداثيات المدينة (طريقة الهيئة المصرية العامة للمساحة). مفيش أي طلب على النت، وممكن يفرق دقيقة أو دقيقتين عن مسجد حيّك.', 'Computed inside the page from the city coordinates (Egyptian General Authority of Survey method). No network request, and it may differ a minute or two from your local mosque.'],
+  'v6.pr.qibla': ['اتجاه القبلة', 'Qibla'],
+  'v6.pr.qiblaDeg': ['درجة من الشمال', 'degrees from north'],
+  'v6.pr.next': ['الصلاة الجاية', 'Next prayer'],
+  'v6.pr.in': ['بعد', 'in'],
+  'v6.pr.now': ['دلوقتي', 'now'],
+  'v6.pr.fajr': ['الفجر', 'Fajr'],
+  'v6.pr.sunrise': ['الشروق', 'Sunrise'],
+  'v6.pr.dhuhr': ['الظهر', 'Dhuhr'],
+  'v6.pr.asr': ['العصر', 'Asr'],
+  'v6.pr.maghrib': ['المغرب', 'Maghrib'],
+  'v6.pr.isha': ['العشاء', 'Isha'],
+  'v6.pr.method': ['طريقة الحساب: الهيئة المصرية العامة للمساحة (الفجر ١٩٫٥° والعشاء ١٧٫٥°).', 'Method: Egyptian General Authority of Survey (Fajr 19.5°, Isha 17.5°).'],
+
+  'v6.sz.t': ['محول مقاسات الهدوم والأحذية', 'Clothing and shoe sizes'],
+  'v6.sz.s': ['المقاس الأوروبي والأمريكي والبريطاني والسنتيمتر — رجالي ونسائي وأطفال.', 'EU, US, UK and centimetres for men, women and kids.'],
+  'v6.sz.m': ['رجالي', 'Men'],
+  'v6.sz.w': ['نسائي', 'Women'],
+  'v6.sz.k': ['أطفال', 'Kids'],
+  'v6.sz.shoe': ['أحذية', 'Shoes'],
+  'v6.sz.cloth': ['هدوم', 'Clothing'],
+  'v6.sz.eu': ['أوروبي', 'EU'],
+  'v6.sz.us': ['أمريكي', 'US'],
+  'v6.sz.uk': ['بريطاني', 'UK'],
+  'v6.sz.cm': ['سنتيمتر', 'cm'],
+  'v6.sz.size': ['المقاس', 'Size'],
+  'v6.sz.chest': ['الصدر (سم)', 'Chest (cm)'],
+  'v6.sz.waist': ['الوسط (سم)', 'Waist (cm)'],
+  'v6.sz.note': ['المقاسات تقريبية وبتختلف بين الماركات — خد السنتيمتر كأساس.', 'Sizes are approximate and vary by brand — trust the centimetres.'],
+
+  'v6.rc.t': ['حاسبة الوصفة', 'Recipe scaler'],
+  'v6.rc.s': ['اكتب مقادير أكلة لعدد أشخاص، وطلع نفس الأكلة لعدد تاني من غير ما تحسب بدماغك.', 'Type a recipe for a number of people and get it for another number, without the mental maths.'],
+  'v6.rc.base': ['الوصفة الأصلية لكام شخص', 'Recipe serves'],
+  'v6.rc.target': ['عايزها لكام شخص', 'You want to serve'],
+  'v6.rc.text': ['المقادير — كل مقدار في سطر', 'Ingredients — one per line'],
+  'v6.rc.hint': ['لو السطر مش بادي برقم، بيتكتب زي ما هو (زي «ملح وفلفل»).', 'A line with no leading number is copied as it is (like "salt and pepper").'],
+  'v6.rc.outTitle': ['المقادير الجديدة', 'Scaled ingredients'],
+  'v6.rc.factor': ['معامل التحويل', 'Multiplier'],
+  'v6.rc.empty': ['اكتب المقادير الأول', 'Add the ingredients first'],
+  'v6.rc.badServings': ['عدد الأشخاص لازم يكون أكبر من صفر', 'Servings must be above zero'],
+
+  'v6.pt.t': ['حاسبة الدهان', 'Paint calculator'],
+  'v6.pt.s': ['أوضة بمساحتها: كام لتر دهان تكفي، وكام علبة تشتري.', 'For a room: how many litres of paint you need and how many cans to buy.'],
+  'v6.pt.len': ['الطول (م)', 'Length (m)'],
+  'v6.pt.wid': ['العرض (م)', 'Width (m)'],
+  'v6.pt.hei': ['الارتفاع (م)', 'Height (m)'],
+  'v6.pt.coats': ['عدد الأوجه', 'Coats'],
+  'v6.pt.cover': ['تغطية اللتر (م²)', 'Coverage per litre (m²)'],
+  'v6.pt.open': ['أبواب وشبابيك', 'Doors and windows'],
+  'v6.pt.hint': ['بنطرح ١٫٨ م² لكل باب أو شباك، والسقف مش داخل في الحساب.', 'Each door or window takes 1.8 m² off, and the ceiling is not included.'],
+  'v6.pt.outTitle': ['الكمية', 'Quantity'],
+  'v6.pt.wall': ['مساحة الحوائط', 'Wall area'],
+  'v6.pt.liters': ['اللترات المطلوبة', 'Litres needed'],
+  'v6.pt.cans': ['أقرب علب', 'Closest cans'],
+  'v6.pt.can': ['علبة', 'can'],
+
+  'v6.qr.t': ['مولد QR', 'QR generator'],
+  'v6.qr.s': ['أي لينك أو رقم أو كلام يتحول لكود، ويتحفظ صورة — الكود بيتولد جوّه الصفحة من غير نت.', 'Any link, number or text becomes a code you can save as an image, generated inside the page with no network.'],
+  'v6.qr.text': ['النص أو اللينك', 'Text or link'],
+  'v6.qr.download': ['تحميل الصورة', 'Download image'],
+  'v6.qr.copy': ['نسخ النص', 'Copy text'],
+  'v6.qr.note': ['أقصى طول حوالي ١٠٠ حرف — كفاية لأي لينك أو رقم تليفون أو رسالة قصيرة.', 'Up to about 100 characters: enough for any link, phone number or short message.'],
+  'v6.qr.canvas': ['كود QR', 'QR code'],
+  'v6.qr.empty': ['اكتب حاجة الأول عشان يطلع الكود.', 'Type something first and the code appears.'],
+  'v6.qr.long': ['النص طويل شوية على المولد المحلي — قصّره شوية أو قسمه.', 'That text is a bit long for the built-in encoder — shorten or split it.'],
+  'v6.qr.ready': ['الكود جاهز — تقدر تحمله صورة.', 'Ready — you can save it as an image.'],
+  'v6.qr.copied': ['اتنسخ', 'Copied'],
+
+  'v6.oc.t': ['عدّاد مناسبة', 'Occasion countdown'],
+  'v6.oc.s': ['كام يوم فاضل لرمضان أو العيد أو عيد ميلاد حد — بيتحسب من التقويم الهجري تلقائيًا.', 'How many days until Ramadan, Eid or a birthday — Hijri dates are worked out automatically.'],
+  'v6.oc.pick': ['المناسبة', 'Occasion'],
+  'v6.oc.date': ['التاريخ (لو مناسبة شخصية)', 'Date (for a personal occasion)'],
+  'v6.oc.name': ['اسم صاحب المناسبة (اختياري)', 'Whose occasion (optional)'],
+  'v6.oc.outTitle': ['الباقي', 'Time left'],
+  'v6.oc.days': ['يوم فاضل', 'days left'],
+  'v6.oc.today': ['النهارده!', 'Today!'],
+  'v6.oc.date': ['التاريخ', 'Date'],
+  'v6.oc.weeks': ['يعني', 'that is'],
+  'v6.oc.custom': ['تاريخ مخصص / عيد ميلاد', 'Custom date / birthday'],
+  'v6.oc.pickDate': ['اختار تاريخ.', 'Pick a date.'],
+  'v6.oc.ramadan': ['رمضان', 'Ramadan'],
+  'v6.oc.eidf': ['عيد الفطر', 'Eid al-Fitr'],
+  'v6.oc.eida': ['عيد الأضحى', 'Eid al-Adha'],
+  'v6.oc.mawlid': ['المولد النبوي', 'Prophet\u2019s birthday'],
+  'v6.oc.hijriNY': ['رأس السنة الهجرية', 'Hijri new year'],
+  'v6.oc.ashura': ['عاشوراء', 'Ashura'],
+  'v6.oc.xmas': ['عيد الميلاد المجيد', 'Coptic Christmas'],
+  'v6.oc.newyear': ['رأس السنة الميلادية', 'New year'],
+  'v6.oc.hijriNote': ['التواريخ الهجرية محسوبة بتقويم أم القرى — ممكن تفرق يوم عن الرؤية الشرعية.', 'Hijri dates follow Umm al-Qura and may differ a day from the local sighting.'],
+
+  'v6.zd.t': ['البرج وصفاته', 'Your star sign'],
+  'v6.zd.s': ['من تاريخ الميلاد: برجك وعنصره وأرقامه، وكارت تتحفظ صورة وتتبعت.', 'From your birth date: sign, element and numbers, plus a card you can save and send.'],
+  'v6.zd.date': ['تاريخ الميلاد', 'Birth date'],
+  'v6.zd.download': ['تحميل الكارت', 'Download card'],
+  'v6.zd.canvas': ['كارت البرج', 'Star sign card'],
+  'v6.zd.element': ['العنصر', 'Element'],
+  'v6.zd.planet': ['الكوكب', 'Planet'],
+  'v6.zd.color': ['اللون', 'Colour'],
+  'v6.zd.number': ['الرقم', 'Number'],
+  'v6.zd.day': ['اليوم', 'Day'],
+  'v6.zd.match': ['بيتوافق مع', 'Matches with'],
+  'v6.zd.traits': ['صفاته', 'Traits'],
+  'v6.zd.note': ['للترفيه بس — مفيش أي حاجة علمية هنا.', 'Just for fun, nothing scientific here.'],
+  'v6.zd.pick': ['اختار تاريخ ميلادك.', 'Pick your birth date.'],
+
+  'v6.wh.t': ['عجلة الحظ', 'Lucky wheel'],
+  'v6.wh.s': ['اكتب الأسماء أو الاختيارات، لف العجلة، وطلع واحد — وتقدر تحفظ الصورة.', 'Write the names or options, spin, and one comes out — save the picture if you like.'],
+  'v6.wh.names': ['الاختيارات — كل واحد في سطر', 'Options — one per line'],
+  'v6.wh.spin': ['لف العجلة', 'Spin'],
+  'v6.wh.save': ['حفظ الصورة', 'Save image'],
+  'v6.wh.canvas': ['عجلة الحظ', 'Lucky wheel'],
+  'v6.wh.result': ['النتيجة', 'Result'],
+  'v6.wh.need2': ['اكتب اختيارين على الأقل.', 'Add at least two options.'],
+  'v6.wh.spinning': ['بتلف…', 'Spinning…'],
+
+  'v6.dc.t': ['زخرفة النص', 'Text decorator'],
+  'v6.dc.s': ['حوّل اسمك لأشكال تنفع للستوري والبايو — انسخ اللي يعجبك بضغطة.', 'Turn your name into shapes for stories and bios — copy the one you like in a tap.'],
+  'v6.dc.text': ['الاسم أو النص', 'Name or text'],
+  'v6.dc.empty': ['اكتب اسم الأول.', 'Type a name first.'],
+  'v6.dc.latin': ['أشكال لاتينية', 'Latin styles'],
+  'v6.dc.arabic': ['أشكال عربية', 'Arabic styles'],
+
+  'v6.fr.t': ['إطار صورة', 'Photo frame'],
+  'v6.fr.s': ['حط صورتك، اختار إطار وسطر، وحمّلها — كله جوّه المتصفح، الصورة مش بتطلع من جهازك.', 'Drop a photo, pick a frame and a caption, and download it — all in the browser, the photo never leaves your device.'],
+  'v6.fr.file': ['الصورة', 'Photo'],
+  'v6.fr.style': ['الإطار', 'Frame'],
+  'v6.fr.gold': ['ذهبي', 'Gold'],
+  'v6.fr.navy': ['كحلي', 'Navy'],
+  'v6.fr.rose': ['وردي', 'Rose'],
+  'v6.fr.polaroid': ['بولارويد', 'Polaroid'],
+  'v6.fr.circle': ['دائري', 'Circle'],
+  'v6.fr.caption': ['سطر تحت الصورة (اختياري)', 'Caption (optional)'],
+  'v6.fr.download': ['تحميل الصورة', 'Download image'],
+  'v6.fr.canvas': ['معاينة الإطار', 'Frame preview'],
+  'v6.fr.note': ['الصورة بتتقري من جهازك وبتترسم على canvas محلي — مفيش رفع لأي سيرفر.', 'The photo is read from your device and drawn on a local canvas — nothing is uploaded.'],
+  'v6.fr.need': ['اختار صورة الأول.', 'Pick a photo first.'],
+
+  'v6.qz.t': ['اختبار سريع', 'Quick quiz'],
+  'v6.qz.s': ['٨ أسئلة عامة، في الآخر نتيجتك وتقييم على مزاج.', 'Eight general questions, then your score and a verdict.'],
+  'v6.qz.restart': ['من الأول', 'Start over'],
+  'v6.qz.q': ['سؤال', 'Question'],
+  'v6.qz.of': ['من', 'of'],
+  'v6.qz.score': ['نتيجتك', 'Your score'],
+  'v6.qz.again': ['تاني', 'again'],
+  'v6.qz.low': ['محاولة كويسة — جرّب تاني.', 'A fair try — go again.'],
+  'v6.qz.mid': ['مش وحش خالص.', 'Not bad at all.'],
+  'v6.qz.high': ['جامد!', 'Sharp!'],
+  'v6.qz.perfect': ['كامل العدد!', 'A perfect score!'],
+
+  'v6.sc.t': ['عداد الذكرى', 'Memory counter'],
+  'v6.sc.s': ['كام يوم وشهر وسنة من يوم ما اتعرفت على حد أو بدأت حاجة، والذكرى الجاية بعد كام يوم.', 'How many days, months and years since you met someone or started something, and the next anniversary.'],
+  'v6.sc.date': ['يوم البداية', 'Start date'],
+  'v6.sc.name': ['اسم الشخص أو الحاجة (اختياري)', 'Who or what (optional)'],
+  'v6.sc.outTitle': ['العداد', 'Counter'],
+  'v6.sc.days': ['يوم عدّوا', 'days together'],
+  'v6.sc.since': ['من', 'since'],
+  'v6.sc.next': ['الذكرى الجاية', 'Next anniversary'],
+  'v6.sc.inDays': ['بعد', 'in'],
+  'v6.sc.pick': ['اختار يوم البداية.', 'Pick the start date.'],
+
+  'v6.gm.t': ['لعبة باللينك — إكس أو', 'Link game — tic-tac-toe'],
+  'v6.gm.s': ['العب دورك، ابعت اللينك لصاحبك، وهو يلعب ويكمّل ويرجّعهولك. مفيش سيرفر خالص.', 'Take your turn, send the link to a friend, and they play on and send it back. No server at all.'],
+  'v6.gm.board': ['لوحة إكس أو', 'Tic-tac-toe board'],
+  'v6.gm.new': ['لعبة جديدة', 'New game'],
+  'v6.gm.note': ['دور X بيبدأ. بعد كل حركة اللينك بيتحدّث — انسخه وابعته، واللي يفتحه بيكمّل من نفس الوضع.', 'X starts. After every move the link updates — copy it and send it; whoever opens it carries on from the same position.'],
+  'v6.gm.statusTitle': ['الوضع', 'Position'],
+  'v6.gm.link': ['لينك اللعبة', 'Game link'],
+  'v6.gm.copy': ['انسخ اللينك', 'Copy link'],
+  'v6.gm.turnX': ['دور X', 'X to play'],
+  'v6.gm.turnO': ['دور O', 'O to play'],
+  'v6.gm.winX': ['X كسب', 'X wins'],
+  'v6.gm.winO': ['O كسب', 'O wins'],
+  'v6.gm.draw': ['تعادل', 'Draw'],
+  'v6.gm.copied': ['اللينك اتنسخ', 'Link copied'],
+  'v6.gm.moves': ['حركات', 'moves'],
+  'v6.gm.reset': ['اللعب من الأول', 'Reset'],
+
+  'mem.grid': ['شبكة الكروت', 'Card grid'],
+  'v6.an.quick': ['فحص سريع', 'Quick check'],
+  'v6.an.valid': ['الرقم سليم', 'Valid ID'],
+  'v6.an.invalid': ['الرقم فيه مشكلة', 'ID has a problem'],
+  'v6.an.gov': ['المحافظة', 'Governorate'],
+  'v6.an.gender': ['النوع', 'Gender'],
+  'v6.an.age': ['السن', 'Age'],
+  'v6.an.hint': ['الفحص بيتم في المتصفح على ١٤ رقم: صحة الخانات، المحافظة، النوع، والسن — وكل التفاصيل تحت.', 'Checked in your browser from the 14 digits: segments, governorate, gender and age — the full breakdown is below.']
+});
+/* ---------------------------------------------------------------------------
+   v6 · module (helpers + analyze + money)
+   --------------------------------------------------------------------------- */
+var V6 = (function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function put(id, html) { var e = $(id); if (e) e.innerHTML = html; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function num(id, dflt) {
+    var e = $(id); if (!e) return dflt || 0;
+    var s = toWestern(String(e.value)).replace(/[^0-9.]/g, '');
+    var v = parseFloat(s);
+    return isFinite(v) ? v : (dflt || 0);
+  }
+  function nf(v, d) {
+    if (!isFinite(v)) return '—';
+    var o = { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d };
+    try { return Number(v).toLocaleString('en-US', o); } catch (_) { return String(v); }
+  }
+  function money(v) { return nf(v, 2); }
+  function smart(v) {
+    if (!isFinite(v)) return '—';
+    var a = Math.abs(v);
+    if (a === 0) return '0';
+    if (a >= 1000) return (Math.round(v) === v) ? nf(v, 0) : nf(v, 2);
+    if (a >= 1) return String(parseFloat(v.toFixed(3)));
+    return String(parseFloat(v.toFixed(6)));
+  }
+  function iso(d) { return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+  function todayUTC() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+  function parseISO(v) {
+    if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+    var p = v.split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function dayDiff(a, b) { return Math.round((b - a) / 86400000); }
+  function ymdDiff(a, b) {
+    var y = b.getUTCFullYear() - a.getUTCFullYear();
+    var m = b.getUTCMonth() - a.getUTCMonth();
+    var d = b.getUTCDate() - a.getUTCDate();
+    if (d < 0) { m -= 1; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); }
+    if (m < 0) { y -= 1; m += 12; }
+    return { y: y, m: m, d: d };
+  }
+  var AR_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function dateText(d) {
+    return d.getUTCDate() + ' ' + (LANG === 'en' ? EN_MONTHS : AR_MONTHS)[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  function dayName(d) { return (LANG === 'en' ? EN_DAYS : AR_DAYS)[d.getUTCDay()]; }
+  function bind(ids, ev, fn) {
+    ids.forEach(function (id) { var e = $(id); if (e) e.addEventListener(ev, fn); });
+  }
+
+  /* ======================= 1. EGYPTIAN UNITS ======================= */
+  var UNITS = {
+    w: [
+      { k: 'kg', ar: 'كيلوجرام', en: 'Kilogram', f: 1 },
+      { k: 'g', ar: 'جرام', en: 'Gram', f: 0.001 },
+      { k: 'lb', ar: 'رطل مصري', en: 'Egyptian pound', f: 0.44928 },
+      { k: 'ardab', ar: 'أردب', en: 'Ardab', f: 0 },
+      { k: 'keela', ar: 'كيلة', en: 'Keela', f: 0 },
+      { k: 'ton', ar: 'طن', en: 'Tonne', f: 1000 }
+    ],
+    a: [
+      { k: 'm2', ar: 'متر مربع', en: 'Square metre', f: 1 },
+      { k: 'feddan', ar: 'فدان', en: 'Feddan', f: 4200.83 },
+      { k: 'qirat', ar: 'قيراط', en: 'Qirat', f: 175.03 },
+      { k: 'sahm', ar: 'سهم', en: 'Sahm', f: 7.29 },
+      { k: 'hectare', ar: 'هكتار', en: 'Hectare', f: 10000 },
+      { k: 'km2', ar: 'كيلومتر مربع', en: 'Square kilometre', f: 1000000 }
+    ]
+  };
+  var unKind = 'w';
+
+  function unFactor(u, ardabKg) {
+    if (u.k === 'ardab') return ardabKg;
+    if (u.k === 'keela') return ardabKg / 24;
+    return u.f;
+  }
+  function unFillUnits() {
+    var sel = $('unFrom'); if (!sel) return;
+    var list = UNITS[unKind];
+    var keep = sel.value;
+    sel.innerHTML = list.map(function (u) {
+      return '<option value="' + u.k + '">' + esc(LANG === 'en' ? u.en : u.ar) + '</option>';
+    }).join('');
+    if (list.some(function (u) { return u.k === keep; })) sel.value = keep;
+  }
+  function unRender() {
+    var list = UNITS[unKind];
+    var ardabKg = unKind === 'w' ? (num('unArdab', 150) || 150) : 150;
+    var wrap = $('unArdabWrap');
+    if (wrap) wrap.classList.toggle('hidden', unKind !== 'w');
+    var valEl = $('unVal');
+    var raw = toWestern(String(valEl ? valEl.value : '1')).replace(/[^0-9.]/g, '');
+    var val = parseFloat(raw);
+    if (!isFinite(val)) { put('unOut', '<p class="v6-note">' + esc(t('اكتب رقم الأول.', 'Type a number first.')) + '</p>'); return; }
+    var fromK = $('unFrom') ? $('unFrom').value : list[0].k;
+    var from = null;
+    list.forEach(function (u) { if (u.k === fromK) from = u; });
+    if (!from) from = list[0];
+    var base = val * unFactor(from, ardabKg);
+    var rows = list.map(function (u) {
+      var out = base / unFactor(u, ardabKg);
+      var here = u.k === from.k ? ' class="is-here"' : '';
+      return '<tr' + here + '><td>' + esc(LANG === 'en' ? u.en : u.ar) + '</td>' +
+        '<td class="mono" style="text-align:end;font-weight:800;">' + smart(out) + '</td></tr>';
+    }).join('');
+    var extra = unKind === 'w'
+      ? '<p class="v6-note">' + esc(t('الأردب = ٢٤ كيلة = ' + smart(ardabKg) + ' كجم. غيّر وزن الأردب فوق لو المحصول مختلف.',
+        'One ardab is 24 keelas = ' + smart(ardabKg) + ' kg. Change the ardab weight above for a different crop.')) + '</p>'
+      : '<p class="v6-note">' + esc(t('الفدان = ٢٤ قيراط = ٥٧٦ سهم.', 'One feddan is 24 qirats or 576 sahms.')) + '</p>';
+    put('unOut', '<table class="v6-table"><tbody>' + rows + '</tbody></table>' + extra);
+  }
+  function unBind() {
+    var seg = $('unKind');
+    if (seg) seg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-unk]'); if (!b) return;
+      unKind = b.getAttribute('data-unk');
+      seg.querySelectorAll('[data-unk]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      unFillUnits(); unRender();
+    });
+    bind(['unVal', 'unArdab'], 'input', unRender);
+    bind(['unFrom'], 'change', unRender);
+    unFillUnits(); unRender();
+  }
+
+  /* ======================= 3. HIJRI <-> GREGORIAN ======================= */
+  var HJ_MONTHS_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+  var HJ_MONTHS_EN = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhira', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qada', 'Dhul Hijja'];
+  var hjDir = 'g2h';
+
+  function hjParts(d) {
+    try {
+      var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      var o = {};
+      f.formatToParts(d).forEach(function (p) { if (p.type !== 'literal') o[p.type] = p.value; });
+      return { d: parseInt(o.day, 10), m: parseInt(o.month, 10), y: parseInt(o.year, 10) };
+    } catch (_) { return null; }
+  }
+  function hjToGreg(hy, hm, hd) {
+    var est = Date.UTC(622, 6, 16) + Math.round(((hy - 1) * 354.367 + (hm - 1) * 29.5306 + (hd - 1)) * 86400000);
+    var base = new Date(est);
+    for (var off = 0; off <= 50; off++) {
+      for (var s = 0; s < 2; s++) {
+        var d = new Date(base.getTime() + (s ? off : -off) * 86400000);
+        var p = hjParts(d);
+        if (p && p.y === hy && p.m === hm && p.d === hd) return d;
+      }
+    }
+    return null;
+  }
+  function hjText(p) {
+    return p.d + ' ' + (LANG === 'en' ? HJ_MONTHS_EN : HJ_MONTHS_AR)[p.m - 1] + ' ' + p.y + (LANG === 'en' ? ' AH' : ' هـ');
+  }
+  function hjFill() {
+    var dSel = $('hjD'), mSel = $('hjM');
+    if (dSel && !dSel.options.length) {
+      var o = '';
+      for (var i = 1; i <= 30; i++) o += '<option value="' + i + '">' + i + '</option>';
+      dSel.innerHTML = o;
+    }
+    if (mSel && !mSel.options.length) {
+      mSel.innerHTML = HJ_MONTHS_AR.map(function (m, i) {
+        return '<option value="' + (i + 1) + '">' + esc((LANG === 'en' ? HJ_MONTHS_EN : HJ_MONTHS_AR)[i]) + '</option>';
+      }).join('');
+    }
+  }
+  function hjRender() {
+    hjFill();
+    if (hjDir === 'g2h') {
+      var d = parseISO($('hjDate') ? $('hjDate').value : '') || todayUTC();
+      var p = hjParts(d);
+      if (!p) { put('hjOut', '<p class="v6-note">' + esc(t('التقويم الهجري مش مدعوم في المتصفح ده.', 'This browser does not support the Hijri calendar.')) + '</p>'); return; }
+      var gap = dayDiff(todayUTC(), d);
+      put('hjOut',
+        '<b class="v6-big gold">' + esc(hjText(p)) + '</b>' +
+        '<div class="v6-tiles" style="margin-top:10px;">' +
+          '<div><b>' + esc(dayName(d)) + '</b><span>' + esc(S('v6.hijri.weekday')) + '</span></div>' +
+          '<div><b>' + esc(dateText(d)) + '</b><span>' + esc(S('v6.hijri.gDate')) + '</span></div>' +
+          '<div><b>' + (gap === 0 ? esc(t('النهارده', 'Today')) : nf(Math.abs(gap))) + '</b><span>' + esc(gap === 0 ? '—' : (gap > 0 ? t('يوم فاضل', 'days ahead') : t('يوم عدّى', 'days ago'))) + '</span></div>' +
+        '</div>' +
+        '<p class="v6-note">' + esc(t('بتقويم أم القرى — ممكن يفرق يوم عن الرؤية عندك.', 'Umm al-Qura calendar; it can differ a day from your local sighting.')) + '</p>');
+    } else {
+      var hy = Math.round(num('hjY', 1448)) || 1448;
+      var hm = parseInt($('hjM') ? $('hjM').value : '1', 10) || 1;
+      var hd = parseInt($('hjD') ? $('hjD').value : '1', 10) || 1;
+      var g = hjToGreg(hy, hm, hd);
+      if (!g) { put('hjOut', '<p class="v6-note">' + esc(S('v6.hijri.bad')) + '</p>'); return; }
+      var gap2 = dayDiff(todayUTC(), g);
+      put('hjOut',
+        '<b class="v6-big gold">' + esc(dateText(g)) + '</b>' +
+        '<div class="v6-tiles" style="margin-top:10px;">' +
+          '<div><b>' + esc(dayName(g)) + '</b><span>' + esc(S('v6.hijri.weekday')) + '</span></div>' +
+          '<div><b class="mono">' + g.getUTCFullYear() + '/' + pad2(g.getUTCMonth() + 1) + '/' + pad2(g.getUTCDate()) + '</b><span>' + esc(S('v6.hijri.gDate')) + '</span></div>' +
+          '<div><b>' + (gap2 === 0 ? esc(t('النهارده', 'Today')) : nf(Math.abs(gap2))) + '</b><span>' + esc(gap2 === 0 ? '—' : (gap2 > 0 ? t('يوم فاضل', 'days ahead') : t('يوم عدّى', 'days ago'))) + '</span></div>' +
+        '</div>' +
+        '<p class="v6-note">' + esc(t('بتقويم أم القرى — ممكن يفرق يوم عن الرؤية عندك.', 'Umm al-Qura calendar; it can differ a day from your local sighting.')) + '</p>');
+    }
+  }
+  function hjBind() {
+    var seg = $('hjDir');
+    if (seg) seg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hjd]'); if (!b) return;
+      hjDir = b.getAttribute('data-hjd');
+      seg.querySelectorAll('[data-hjd]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var g = $('hjGreg'), h = $('hjHij');
+      if (g) g.classList.toggle('hidden', hjDir !== 'g2h');
+      if (h) h.classList.toggle('hidden', hjDir !== 'h2g');
+      hjRender();
+    });
+    var today = $('hjToday');
+    if (today) today.addEventListener('click', function () {
+      var d = todayUTC();
+      if ($('hjDate')) $('hjDate').value = iso(d);
+      var p = hjParts(d);
+      if (p && $('hjY')) { $('hjY').value = p.y; if ($('hjM')) $('hjM').value = p.m; if ($('hjD')) $('hjD').value = p.d; }
+      hjRender();
+    });
+    bind(['hjDate', 'hjY', 'hjM', 'hjD'], 'change', hjRender);
+    bind(['hjY'], 'input', hjRender);
+    if ($('hjDate') && !$('hjDate').value) $('hjDate').value = iso(todayUTC());
+    hjFill(); hjRender();
+  }
+
+  /* ======================= 4. DATE DIFFERENCE ======================= */
+  function dtRender() {
+    var a = parseISO($('dt1') ? $('dt1').value : '');
+    var b = parseISO($('dt2') ? $('dt2').value : '');
+    if (!a || !b) { put('dtOut', '<p class="v6-note">' + esc(t('اختار التاريخين.', 'Pick both dates.')) + '</p>'); return; }
+    var sign = b < a ? -1 : 1;
+    var x = sign < 0 ? b : a, y = sign < 0 ? a : b;
+    var days = dayDiff(x, y);
+    var d = ymdDiff(x, y);
+    if (days === 0) { put('dtOut', '<b class="v6-big">' + esc(S('v6.dates.same')) + '</b>'); return; }
+    put('dtOut',
+      '<b class="v6-big gold">' + d.y + ' ' + esc(t('سنة', 'y')) + ' و ' + d.m + ' ' + esc(t('شهر', 'm')) + ' و ' + d.d + ' ' + esc(t('يوم', 'd')) + '</b>' +
+      '<span class="v6-dim">' + esc(S('v6.dates.between') + ' ' + dateText(x) + ' — ' + dateText(y)) + '</span>' +
+      '<div class="v6-tiles" style="margin-top:10px;">' +
+        '<div><b>' + nf(days) + '</b><span>' + esc(t('يوم', 'days')) + '</span></div>' +
+        '<div><b>' + nf(Math.floor(days / 7)) + '</b><span>' + esc(t('أسبوع', 'weeks')) + '</span></div>' +
+        '<div><b>' + nf(Math.floor(days / 30.4375)) + '</b><span>' + esc(t('شهر تقريبًا', 'months (approx)')) + '</span></div>' +
+        '<div><b>' + nf(days * 24) + '</b><span>' + esc(t('ساعة', 'hours')) + '</span></div>' +
+      '</div>');
+  }
+  function dtBind() {
+    if ($('dt2') && !$('dt2').value) $('dt2').value = iso(todayUTC());
+    if ($('dt1') && !$('dt1').value) {
+      var t0 = todayUTC();
+      $('dt1').value = iso(new Date(Date.UTC(t0.getUTCFullYear() - 1, t0.getUTCMonth(), t0.getUTCDate())));
+    }
+    bind(['dt1', 'dt2'], 'change', dtRender);
+    var sw = $('dtSwap');
+    if (sw) sw.addEventListener('click', function () {
+      var a = $('dt1').value; $('dt1').value = $('dt2').value; $('dt2').value = a; dtRender();
+    });
+    var td = $('dtToday');
+    if (td) td.addEventListener('click', function () { $('dt2').value = iso(todayUTC()); dtRender(); });
+    dtRender();
+  }
+
+  /* ======================= 5. AMOUNT IN WORDS ======================= */
+  var AR_ONES = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+  var AR_TEENS = ['عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+  var AR_TENS = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+  var AR_HUND = ['', 'مائة', 'مئتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+  var AR_SCALES = [
+    { one: '', two: '', few: '', many: '' },
+    { one: 'ألف', two: 'ألفان', few: 'آلاف', many: 'ألفًا' },
+    { one: 'مليون', two: 'مليونان', few: 'ملايين', many: 'مليونًا' },
+    { one: 'مليار', two: 'ملياران', few: 'مليارات', many: 'مليارًا' }
+  ];
+  function arThree(n) {
+    var parts = [], h = Math.floor(n / 100), r = n % 100;
+    if (h) parts.push(AR_HUND[h]);
+    if (r) {
+      if (r < 10) parts.push(AR_ONES[r]);
+      else if (r < 20) parts.push(AR_TEENS[r - 10]);
+      else {
+        var t = Math.floor(r / 10), o = r % 10;
+        parts.push(o ? AR_ONES[o] + ' و' + AR_TENS[t] : AR_TENS[t]);
+      }
+    }
+    return parts.join(' و');
+  }
+  function arIntWords(n) {
+    if (n === 0) return 'صفر';
+    var groups = [], i = 0, rest = n;
+    while (rest > 0 && i < AR_SCALES.length) {
+      groups.push({ v: rest % 1000, s: i });
+      rest = Math.floor(rest / 1000);
+      i++;
+    }
+    var out = [];
+    for (var j = groups.length - 1; j >= 0; j--) {
+      var g = groups[j];
+      if (!g.v) continue;
+      var sc = AR_SCALES[g.s];
+      if (g.s === 0) { out.push(arThree(g.v)); continue; }
+      if (g.v === 1) out.push(sc.one);
+      else if (g.v === 2) out.push(sc.two);
+      else if (g.v <= 10) out.push(arThree(g.v) + ' ' + sc.few);
+      else out.push(arThree(g.v) + ' ' + sc.many);
+    }
+    return out.join(' و');
+  }
+  var CURS = [
+    { k: 'egp', ar: ['جنيه مصري', 'جنيهان مصريان', 'جنيهات مصرية', 'جنيهًا مصريًا'], sub: ['قرش', 'قرشان', 'قروش', 'قرشًا'], en: 'Egyptian pound' },
+    { k: 'sar', ar: ['ريال سعودي', 'ريالان سعوديان', 'ريالات سعودية', 'ريالًا سعوديًا'], sub: ['هللة', 'هللتان', 'هللات', 'هللةً'], en: 'Saudi riyal' },
+    { k: 'aed', ar: ['درهم إماراتي', 'درهمان إماراتيان', 'دراهم إماراتية', 'درهمًا إماراتيًا'], sub: ['فلس', 'فلسان', 'فلوس', 'فلسًا'], en: 'UAE dirham' },
+    { k: 'usd', ar: ['دولار أمريكي', 'دولاران أمريكيان', 'دولارات أمريكية', 'دولارًا أمريكيًا'], sub: ['سنت', 'سنتان', 'سنتات', 'سنتًا'], en: 'US dollar' },
+    { k: 'kwd', ar: ['دينار كويتي', 'ديناران كويتيان', 'دنانير كويتية', 'دينارًا كويتيًا'], sub: ['فلس', 'فلسان', 'فلوس', 'فلسًا'], en: 'Kuwaiti dinar' }
+  ];
+  function curForm(n, forms) {
+    var m = n % 100;
+    if (n === 0) return forms[0];
+    if (m === 1) return forms[0];
+    if (m === 2) return forms[1];
+    if (m >= 3 && m <= 10) return forms[2];
+    if (m >= 11) return forms[3];
+    return forms[0];
+  }
+  function tafqeet(amount, cur) {
+    var whole = Math.floor(amount);
+    var frac = Math.round((amount - whole) * 100);
+    if (frac === 100) { whole += 1; frac = 0; }
+    if (whole > 999999999999) return null;
+    var txt;
+    if (whole === 1) txt = cur.ar[0] + ' واحد';
+    else if (whole === 2) txt = cur.ar[1];
+    else txt = arIntWords(whole) + ' ' + curForm(whole, cur.ar);
+    if (frac > 0) {
+      var sub;
+      if (frac === 1) sub = cur.sub[0] + ' واحد';
+      else if (frac === 2) sub = cur.sub[1];
+      else sub = arIntWords(frac) + ' ' + curForm(frac, cur.sub);
+      txt += ' و' + sub;
+    }
+    return txt + ' فقط لا غير';
+  }
+  function tfRender() {
+    var sel = $('tfCur');
+    if (sel && !sel.options.length) {
+      sel.innerHTML = CURS.map(function (c) { return '<option value="' + c.k + '">' + esc(LANG === 'en' ? c.en : c.ar[0]) + '</option>'; }).join('');
+    }
+    var raw = toWestern(String($('tfAmount') ? $('tfAmount').value : '')).replace(/[^0-9.]/g, '');
+    var v = parseFloat(raw);
+    if (!isFinite(v) || v <= 0) { put('tfOut', '<p class="v6-note">' + esc(S('v6.taf.empty')) + '</p>'); return; }
+    var cur = CURS[0];
+    CURS.forEach(function (c) { if (sel && c.k === sel.value) cur = c; });
+    var txt = tafqeet(v, cur);
+    if (!txt) { put('tfOut', '<p class="v6-note">' + esc(S('v6.taf.big')) + '</p>'); return; }
+    put('tfOut',
+      '<b class="v6-big gold" style="font-size:1.12rem;line-height:1.9;">' + esc(txt) + '</b>' +
+      '<div class="v5-row" style="margin-top:10px;">' +
+        '<button type="button" class="btn-secondary" id="tfCopy">' + esc(S('v6.taf.copy')) + '</button>' +
+      '</div>' +
+      '<p class="v6-note">' + esc(nf(v, 2)) + ' ' + esc(LANG === 'en' ? cur.en : cur.ar[0]) + '</p>');
+    var cp = $('tfCopy');
+    if (cp) cp.addEventListener('click', function () { copyText(txt); });
+  }
+  function tfBind() {
+    bind(['tfAmount', 'tfCur'], 'input', tfRender);
+    bind(['tfCur'], 'change', tfRender);
+    tfRender();
+  }
+  function copyText(txt) {
+    var done = function () { showToast(t('اتنسخ ✓', 'Copied ✓')); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+        return;
+      }
+    } catch (_) {}
+    fallbackCopy(txt, done);
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (_) { showToast(t('مقدرتش أنسخ — حدد النص وانسخه بإيدك.', 'Copy failed — select the text and copy it manually.')); }
+  }
+  /* ======================= 6. SPLIT THE BILL ======================= */
+  function spRender() {
+    var total = num('spTotal', 0);
+    var people = Math.max(1, Math.round(num('spPeople', 1)));
+    var tip = num('spTip', 0);
+    var svc = num('spService', 0);
+    var step = parseFloat($('spRound') ? $('spRound').value : '0') || 0;
+    if (total <= 0) { put('spOut', '<p class="v6-note">' + esc(t('اكتب إجمالي الفاتورة.', 'Enter the bill total.')) + '</p>'); return; }
+    var tipAmt = total * tip / 100;
+    var svcAmt = total * svc / 100;
+    var grand = total + tipAmt + svcAmt;
+    var each = grand / people;
+    var eachR = step > 0 ? Math.ceil(each / step) * step : each;
+    var collected = eachR * people;
+    put('spOut',
+      '<b class="v6-big gold">' + esc(money(eachR)) + ' <span style="font-size:.7em;font-weight:800;">' + esc(t('جنيه', 'EGP')) + '</span></b>' +
+      '<span class="v6-dim">' + esc(S('v6.split.each') + ' × ' + people) + '</span>' +
+      '<div class="v6-tiles" style="margin-top:10px;">' +
+        '<div><b>' + esc(money(grand)) + '</b><span>' + esc(t('الإجمالي بعد الإضافات', 'Total with extras')) + '</span></div>' +
+        '<div><b>' + esc(money(tipAmt)) + '</b><span>' + esc(t('البقشيش', 'Tip')) + '</span></div>' +
+        '<div><b>' + esc(money(svcAmt)) + '</b><span>' + esc(t('الخدمة', 'Service')) + '</span></div>' +
+        '<div><b>' + esc(money(collected)) + '</b><span>' + esc(S('v6.split.collected')) + '</span></div>' +
+      '</div>' +
+      (step > 0 ? '<p class="v6-note">' + esc(t('فرق التقريب ' + money(collected - grand) + ' جنيه — بيتحط في البقشيش أو بيرجع.',
+        'Rounding adds ' + money(collected - grand) + ' EGP, which goes to the tip or comes back.')) + '</p>' : ''));
+  }
+  function spBind() {
+    bind(['spTotal', 'spPeople', 'spTip', 'spService'], 'input', spRender);
+    bind(['spRound'], 'change', spRender);
+    spRender();
+  }
+
+  /* ======================= 7. ZAKAT ======================= */
+  function zkRender() {
+    var cash = num('zkCash', 0);
+    var goldG = num('zkGoldG', 0);
+    var karat = parseFloat($('zkGoldK') ? $('zkGoldK').value : '21') || 21;
+    var g24 = num('zkGoldPrice', 0);
+    var silG = num('zkSilverG', 0);
+    var silP = num('zkSilverPrice', 0);
+    var debt = num('zkDebt', 0);
+    var goldVal = g24 > 0 ? goldG * (g24 * karat / 24) : 0;
+    var silVal = silP > 0 ? silG * silP : 0;
+    var assets = cash + goldVal + silVal;
+    var net = Math.max(0, assets - debt);
+    var nisabGold = g24 > 0 ? 85 * g24 : 0;
+    var nisabSil = silP > 0 ? 595 * silP : 0;
+    var nisab = 0;
+    if (nisabGold && nisabSil) nisab = Math.min(nisabGold, nisabSil);
+    else nisab = nisabGold || nisabSil;
+    var due = nisab > 0 && net >= nisab ? net * 0.025 : 0;
+    var html = '<div class="v6-kv"><div><dt>' + esc(S('v6.zk.assets')) + '</dt><dd>' + esc(money(assets)) + '</dd></div>' +
+      '<div><dt>' + esc(t('قيمة الدهب', 'Gold value')) + '</dt><dd>' + esc(money(goldVal)) + '</dd></div>' +
+      '<div><dt>' + esc(t('قيمة الفضة', 'Silver value')) + '</dt><dd>' + esc(money(silVal)) + '</dd></div>' +
+      '<div><dt>' + esc(S('v6.zk.net')) + '</dt><dd>' + esc(money(net)) + '</dd></div>' +
+      '<div><dt>' + esc(S('v6.zk.nisab')) + '</dt><dd>' + (nisab ? esc(money(nisab)) : '—') + '</dd></div></div>';
+    if (!nisab) {
+      html += '<p class="v6-note">' + esc(S('v6.zk.needPrice')) + '</p>';
+    } else if (due <= 0) {
+      html += '<b class="v6-big" style="margin-top:10px;">' + esc(S('v6.zk.below')) + '</b>';
+    } else {
+      html += '<b class="v6-big gold" style="margin-top:10px;">' + esc(money(due)) + ' ' + esc(t('جنيه', 'EGP')) + '</b>' +
+        '<span class="v6-dim">' + esc(S('v6.zk.above')) + '</span>';
+    }
+    html += '<p class="v6-note">' + esc(S('v6.zk.note')) + '</p>';
+    put('zkOut', html);
+  }
+  function zkBind() {
+    bind(['zkCash', 'zkGoldG', 'zkGoldPrice', 'zkSilverG', 'zkSilverPrice', 'zkDebt'], 'input', zkRender);
+    bind(['zkGoldK'], 'change', zkRender);
+    zkRender();
+  }
+
+  /* ======================= 8. NET SALARY ======================= */
+  var TAX_BANDS = [
+    { up: 40000, r: 0 },
+    { up: 55000, r: 0.10 },
+    { up: 70000, r: 0.15 },
+    { up: 200000, r: 0.20 },
+    { up: 400000, r: 0.225 },
+    { up: 1200000, r: 0.25 },
+    { up: Infinity, r: 0.275 }
+  ];
+  function taxOf(taxable) {
+    var tax = 0, prev = 0;
+    for (var i = 0; i < TAX_BANDS.length; i++) {
+      var b = TAX_BANDS[i];
+      if (taxable <= prev) break;
+      var slice = Math.min(taxable, b.up) - prev;
+      tax += slice * b.r;
+      prev = b.up;
+    }
+    return tax;
+  }
+  function slBandsTable() {
+    var prev = 0, rows = '';
+    TAX_BANDS.forEach(function (b) {
+      var label = b.up === Infinity
+        ? t('أكثر من ١٫٢ مليون', 'Above 1.2M')
+        : t('حتى ' + nf(b.up), 'up to ' + nf(b.up));
+      rows += '<tr><td>' + esc(label) + '</td><td class="mono" style="text-align:end;">' + nf(b.r * 100, b.r ? 1 : 0) + '%</td></tr>';
+      prev = b.up;
+    });
+    put('slBands', '<table class="v6-table"><thead><tr><th>' + esc(S('v6.sal.band')) + '</th><th style="text-align:end;">' + esc(t('النسبة', 'Rate')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="v6-note">' + esc(t('الإعفاء الشخصي ' + nf(num('slExempt', 20000)) + ' جنيه في السنة بيتخصم قبل الشرائح.',
+        'The personal exemption of ' + nf(num('slExempt', 20000)) + ' EGP a year is taken off before the bands.')) + '</p>');
+  }
+  function slRender() {
+    var gross = num('slGross', 0);
+    var insRate = num('slIns', 11);
+    var insBase = num('slInsBase', 0);
+    var exempt = num('slExempt', 20000);
+    var other = num('slOther', 0);
+    var annual = gross * 12;
+    var base = insBase > 0 ? Math.min(insBase, gross) : gross;
+    var insY = base * (insRate / 100) * 12;
+    var insM = insY / 12;
+    var taxable = Math.max(0, annual - insY - exempt);
+    var taxY = taxOf(taxable);
+    var taxM = taxY / 12;
+    var netM = gross - insM - taxM - other;
+    put('slOut',
+      '<b class="v6-big gold">' + esc(money(netM)) + ' <span style="font-size:.7em;font-weight:800;">' + esc(t('جنيه / شهر', 'EGP / month')) + '</span></b>' +
+      '<span class="v6-dim">' + esc(S('v6.sal.netYear') + ': ' + money(netM * 12)) + '</span>' +
+      '<div class="v6-kv" style="margin-top:10px;">' +
+        '<div><dt>' + esc(S('v6.sal.insCut')) + '</dt><dd>' + esc(money(insM)) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.sal.taxCut')) + '</dt><dd>' + esc(money(taxM)) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.sal.otherCut')) + '</dt><dd>' + esc(money(other)) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.sal.taxable')) + '</dt><dd>' + esc(money(taxable)) + '</dd></div>' +
+      '</div>' +
+      '<div class="v6-bar"><span style="width:' + Math.max(0, Math.min(100, netM / (gross || 1) * 100)).toFixed(1) + '%"></span></div>' +
+      (taxable > 600000 ? '<p class="v6-note">' + esc(S('v6.sal.high')) + '</p>' : '') +
+      '<p class="v6-note">' + esc(S('v6.sal.note')) + '</p>');
+    slBandsTable();
+  }
+  function slBind() {
+    bind(['slGross', 'slIns', 'slInsBase', 'slExempt', 'slOther'], 'input', slRender);
+    slRender();
+  }
+
+  /* ======================= 9. GOLD ======================= */
+  var KARATS = [24, 21, 18, 14, 12];
+  function gdRender() {
+    var p24 = num('gdPrice', 0);
+    var w = num('gdWeight', 0);
+    var k = parseFloat($('gdKarat') ? $('gdKarat').value : '21') || 21;
+    var craft = num('gdCraft', 0);
+    if (p24 <= 0) { put('gdOut', '<p class="v6-note">' + esc(S('v6.gd.needPrice')) + '</p>'); return; }
+    var rows = KARATS.map(function (kk) {
+      var price = p24 * kk / 24;
+      return '<tr' + (kk === k ? ' class="is-here"' : '') + '><td>' + esc(t('عيار ' + kk, kk + 'k')) + '</td>' +
+        '<td class="mono" style="text-align:end;font-weight:800;">' + esc(money(price)) + '</td></tr>';
+    }).join('');
+    var price = p24 * k / 24;
+    var metal = w * price;
+    var craftTotal = w * craft;
+    put('gdOut',
+      '<b class="v6-big gold">' + esc(money(metal + craftTotal)) + ' <span style="font-size:.7em;font-weight:800;">' + esc(t('جنيه', 'EGP')) + '</span></b>' +
+      '<span class="v6-dim">' + esc(t(w + ' جرام عيار ' + k, w + ' g of ' + k + 'k')) + '</span>' +
+      '<div class="v6-kv" style="margin-top:10px;">' +
+        '<div><dt>' + esc(S('v6.gd.metal')) + '</dt><dd>' + esc(money(metal)) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.gd.craftTotal')) + '</dt><dd>' + esc(money(craftTotal)) + '</dd></div>' +
+      '</div>' +
+      '<table class="v6-table" style="margin-top:10px;"><thead><tr><th>' + esc(t('العيار', 'Karat')) + '</th><th style="text-align:end;">' + esc(S('v6.gd.table')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>');
+  }
+  function gdBind() {
+    bind(['gdPrice', 'gdWeight', 'gdCraft'], 'input', gdRender);
+    bind(['gdKarat'], 'change', gdRender);
+    gdRender();
+  }
+
+  /* ======================= 10. INSTALLMENT ======================= */
+  function inRender() {
+    var A = num('inAmount', 0), rate = num('inRate', 0), n = Math.round(num('inMonths', 0)), fee = num('inFee', 0);
+    if (A <= 0 || n <= 0) { put('inOut', '<p class="v6-note">' + esc(S('v6.ins.bad')) + '</p>'); return; }
+    var r = rate / 100 / 12;
+    var m = r === 0 ? A / n : A * r / (1 - Math.pow(1 + r, -n));
+    var total = m * n + fee;
+    var interest = total - A;
+    put('inOut',
+      '<b class="v6-big gold">' + esc(money(m)) + ' <span style="font-size:.7em;font-weight:800;">' + esc(t('جنيه / شهر', 'EGP / month')) + '</span></b>' +
+      '<span class="v6-dim">' + esc(t(n + ' شهر', n + ' months')) + '</span>' +
+      '<div class="v6-tiles" style="margin-top:10px;">' +
+        '<div><b>' + esc(money(total)) + '</b><span>' + esc(S('v6.ins.total')) + '</span></div>' +
+        '<div><b>' + esc(money(interest)) + '</b><span>' + esc(S('v6.ins.interest')) + '</span></div>' +
+        '<div><b>' + esc(money(A)) + '</b><span>' + esc(t('المبلغ الأصلي', 'Principal')) + '</span></div>' +
+      '</div>' +
+      '<p class="v6-note">' + esc(t('الحساب على فايدة متناقصة. لو البنك بيحسب فايدة ثابتة (بسيطة) الرقم بيختلف — اسألهم عن الطريقة.',
+        'This assumes a reducing balance. A flat-rate loan gives a different number — ask your bank which they use.')) + '</p>');
+  }
+  function inBind() {
+    bind(['inAmount', 'inRate', 'inMonths', 'inFee'], 'input', inRender);
+    inRender();
+  }
+
+  /* ======================= 11. ELECTRICITY ======================= */
+  var PW_DEFAULT = [0.68, 0.87, 1.00, 1.73, 2.18, 2.35, 2.89];
+  var PW_FEES = [1, 2, 6, 11, 15, 25, 40];
+  var PW_CAPS = [50, 100, 200, 350, 650, 1000, Infinity];
+  function pwPrices() {
+    return PW_DEFAULT.map(function (d, i) {
+      var e = $('pwP' + i);
+      var v = e ? parseFloat(toWestern(e.value).replace(/[^0-9.]/g, '')) : d;
+      return isFinite(v) ? v : d;
+    });
+  }
+  function pwRenderTiers() {
+    var wrap = $('pwTiers'); if (!wrap) return;
+    var labels = ['0–50', '51–100', '101–200', '201–350', '351–650', '651–1000', '>1000'];
+    wrap.innerHTML = labels.map(function (l, i) {
+      return '<div class="v5-field"><label>' + esc(l) + '</label>' +
+        '<input type="text" id="pwP' + i + '" class="v5-input mono" inputmode="decimal" dir="ltr" value="' + PW_DEFAULT[i] + '" /></div>';
+    }).join('');
+    wrap.querySelectorAll('input').forEach(function (inp) { inp.addEventListener('input', pwRender); });
+  }
+  function pwBill(kwh, prices) {
+    var rows = [], total = 0, fee = 0, tierIdx = 0, prev = 0;
+    if (kwh <= 650) {
+      for (var i = 0; i < 5; i++) {
+        var slice = Math.min(kwh, PW_CAPS[i]) - prev;
+        if (slice > 0) {
+          var cost = slice * prices[i];
+          total += cost;
+          rows.push({ i: i, kwh: slice, cost: cost });
+        }
+        if (kwh <= PW_CAPS[i]) { tierIdx = i; break; }
+        prev = PW_CAPS[i];
+      }
+    } else if (kwh <= 1000) {
+      total = kwh * prices[5]; tierIdx = 5;
+      rows.push({ i: 5, kwh: kwh, cost: total });
+    } else {
+      total = kwh * prices[6]; tierIdx = 6;
+      rows.push({ i: 6, kwh: kwh, cost: total });
+    }
+    fee = PW_FEES[tierIdx];
+    return { rows: rows, energy: total, fee: fee, total: total + fee, tier: tierIdx, flat: kwh > 650 };
+  }
+  function pwRender() {
+    var kwh = num('pwKwh', 0);
+    var prices = pwPrices();
+    var b = pwBill(kwh, prices);
+    var labels = ['0–50', '51–100', '101–200', '201–350', '351–650', '651–1000', '>1000'];
+    var rows = b.rows.map(function (r) {
+      return '<tr><td>' + esc(labels[r.i]) + '</td><td class="mono" style="text-align:end;">' + nf(r.kwh, 1) + '</td>' +
+        '<td class="mono" style="text-align:end;">' + money(prices[r.i]) + '</td>' +
+        '<td class="mono" style="text-align:end;font-weight:800;">' + money(r.cost) + '</td></tr>';
+    }).join('');
+    put('pwOut',
+      '<b class="v6-big gold">' + esc(money(b.total)) + ' <span style="font-size:.7em;font-weight:800;">' + esc(t('جنيه', 'EGP')) + '</span></b>' +
+      '<span class="v6-dim">' + esc(t('الشريحة: ' + labels[b.tier], 'Tier: ' + labels[b.tier])) + '</span>' +
+      '<div class="v6-kv" style="margin-top:10px;">' +
+        '<div><dt>' + esc(S('v6.pw.amount')) + '</dt><dd>' + esc(money(b.energy)) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.pw.fee')) + '</dt><dd>' + esc(money(b.fee)) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.pw.total')) + '</dt><dd>' + esc(money(b.total)) + '</dd></div>' +
+      '</div>' +
+      '<table class="v6-table" style="margin-top:10px;"><thead><tr><th>' + esc(S('v6.pw.tier')) + '</th><th style="text-align:end;">' + esc(S('v6.pw.kwhCol')) + '</th><th style="text-align:end;">' + esc(S('v6.pw.price')) + '</th><th style="text-align:end;">' + esc(S('v6.pw.cost')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      (b.flat ? '<p class="v6-note">' + esc(S('v6.pw.flat')) + '</p>' : '') +
+      '<p class="v6-note">' + esc(t('الفاتورة الحقيقية ممكن يزيد عليها رسوم نظافة أو تقسيط أو غرامة تأخير.', 'Real bills can add cleaning fees, instalments or late charges.')) + '</p>');
+  }
+  function pwBind() {
+    pwRenderTiers();
+    bind(['pwKwh'], 'input', pwRender);
+    pwRender();
+  }
+  /* ======================= 12. PRAYER TIMES ======================= */
+  var CITIES = [
+    { ar: 'القاهرة', en: 'Cairo', la: 30.0444, lo: 31.2357, tz: 'Africa/Cairo' },
+    { ar: 'الجيزة', en: 'Giza', la: 30.0131, lo: 31.2089, tz: 'Africa/Cairo' },
+    { ar: 'الإسكندرية', en: 'Alexandria', la: 31.2001, lo: 29.9187, tz: 'Africa/Cairo' },
+    { ar: 'بورسعيد', en: 'Port Said', la: 31.2653, lo: 32.3019, tz: 'Africa/Cairo' },
+    { ar: 'السويس', en: 'Suez', la: 29.9668, lo: 32.5498, tz: 'Africa/Cairo' },
+    { ar: 'الإسماعيلية', en: 'Ismailia', la: 30.5965, lo: 32.2715, tz: 'Africa/Cairo' },
+    { ar: 'دمياط', en: 'Damietta', la: 31.4165, lo: 31.8133, tz: 'Africa/Cairo' },
+    { ar: 'المنصورة', en: 'Mansoura', la: 31.0409, lo: 31.3785, tz: 'Africa/Cairo' },
+    { ar: 'الزقازيق', en: 'Zagazig', la: 30.5877, lo: 31.5020, tz: 'Africa/Cairo' },
+    { ar: 'بنها', en: 'Banha', la: 30.4667, lo: 31.1833, tz: 'Africa/Cairo' },
+    { ar: 'كفر الشيخ', en: 'Kafr el-Sheikh', la: 31.1107, lo: 30.9388, tz: 'Africa/Cairo' },
+    { ar: 'طنطا', en: 'Tanta', la: 30.7865, lo: 31.0004, tz: 'Africa/Cairo' },
+    { ar: 'شبين الكوم', en: 'Shebin el-Kom', la: 30.5556, lo: 31.0090, tz: 'Africa/Cairo' },
+    { ar: 'دمنهور', en: 'Damanhour', la: 31.0341, lo: 30.4682, tz: 'Africa/Cairo' },
+    { ar: 'الفيوم', en: 'Fayoum', la: 29.3084, lo: 30.8428, tz: 'Africa/Cairo' },
+    { ar: 'بني سويف', en: 'Beni Suef', la: 29.0661, lo: 31.0994, tz: 'Africa/Cairo' },
+    { ar: 'المنيا', en: 'Minya', la: 28.1099, lo: 30.7503, tz: 'Africa/Cairo' },
+    { ar: 'أسيوط', en: 'Asyut', la: 27.1809, lo: 31.1837, tz: 'Africa/Cairo' },
+    { ar: 'سوهاج', en: 'Sohag', la: 26.5591, lo: 31.6957, tz: 'Africa/Cairo' },
+    { ar: 'قنا', en: 'Qena', la: 26.1551, lo: 32.7160, tz: 'Africa/Cairo' },
+    { ar: 'الأقصر', en: 'Luxor', la: 25.6872, lo: 32.6396, tz: 'Africa/Cairo' },
+    { ar: 'أسوان', en: 'Aswan', la: 24.0889, lo: 32.8998, tz: 'Africa/Cairo' },
+    { ar: 'الغردقة', en: 'Hurghada', la: 27.2579, lo: 33.8116, tz: 'Africa/Cairo' },
+    { ar: 'مرسى مطروح', en: 'Marsa Matruh', la: 31.3543, lo: 27.2373, tz: 'Africa/Cairo' },
+    { ar: 'العريش', en: 'Arish', la: 31.1316, lo: 33.7984, tz: 'Africa/Cairo' },
+    { ar: 'شرم الشيخ', en: 'Sharm el-Sheikh', la: 27.9158, lo: 34.3300, tz: 'Africa/Cairo' },
+    { ar: 'الخارجة', en: 'Kharga', la: 25.4390, lo: 30.5586, tz: 'Africa/Cairo' },
+    { ar: 'مكة المكرمة', en: 'Makkah', la: 21.4225, lo: 39.8262, tz: 'Asia/Riyadh' },
+    { ar: 'المدينة المنورة', en: 'Madinah', la: 24.4672, lo: 39.6111, tz: 'Asia/Riyadh' },
+    { ar: 'الرياض', en: 'Riyadh', la: 24.7136, lo: 46.6753, tz: 'Asia/Riyadh' },
+    { ar: 'جدة', en: 'Jeddah', la: 21.4858, lo: 39.1925, tz: 'Asia/Riyadh' },
+    { ar: 'دبي', en: 'Dubai', la: 25.2048, lo: 55.2708, tz: 'Asia/Dubai' },
+    { ar: 'الدوحة', en: 'Doha', la: 25.2854, lo: 51.5310, tz: 'Asia/Qatar' },
+    { ar: 'الكويت', en: 'Kuwait City', la: 29.3759, lo: 47.9774, tz: 'Asia/Kuwait' },
+    { ar: 'إسطنبول', en: 'Istanbul', la: 41.0082, lo: 28.9784, tz: 'Europe/Istanbul' },
+    { ar: 'لندن', en: 'London', la: 51.5074, lo: -0.1278, tz: 'Europe/London' }
+  ];
+  var KAABA = { la: 21.4225, lo: 39.8262 };
+
+  function dsin(d) { return Math.sin(d * Math.PI / 180); }
+  function dcos(d) { return Math.cos(d * Math.PI / 180); }
+  function datan2(y, x) { return Math.atan2(y, x) * 180 / Math.PI; }
+  function dasin(x) { return Math.asin(Math.max(-1, Math.min(1, x))) * 180 / Math.PI; }
+  function dacos(x) { return Math.acos(Math.max(-1, Math.min(1, x))) * 180 / Math.PI; }
+  function fixAngle(a) { a = a - 360 * Math.floor(a / 360); return a < 0 ? a + 360 : a; }
+  function fixHour(h) { h = h - 24 * Math.floor(h / 24); return h < 0 ? h + 24 : h; }
+
+  function jdUTC(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+  function sunPos(jd) {
+    var D = jd - 2451545.0;
+    var g = fixAngle(357.529 + 0.98560028 * D);
+    var q = fixAngle(280.459 + 0.98564736 * D);
+    var L = fixAngle(q + 1.915 * dsin(g) + 0.020 * dsin(2 * g));
+    var e = 23.439 - 0.00000036 * D;
+    var RA = fixHour(datan2(dcos(e) * dsin(L), dcos(L)) / 15);
+    var decl = dasin(dsin(e) * dsin(L));
+    var eqt = q / 15 - RA;
+    return { decl: decl, eqt: eqt };
+  }
+  function tzOffsetHours(tz, when) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' }).formatToParts(when);
+      var s = '';
+      parts.forEach(function (p) { if (p.type === 'timeZoneName') s = p.value; });
+      var m = /GMT([+-])(\d{1,2})(?::?(\d{2}))?/.exec(s);
+      if (!m) return 0;
+      var sign = m[1] === '-' ? -1 : 1;
+      return sign * (parseInt(m[2], 10) + (m[3] ? parseInt(m[3], 10) / 60 : 0));
+    } catch (_) { return -when.getTimezoneOffset() / 60; }
+  }
+  function prayerTimes(dateUTC, city) {
+    var jd = jdUTC(dateUTC.getUTCFullYear(), dateUTC.getUTCMonth() + 1, dateUTC.getUTCDate()) - city.lo / (15 * 24);
+    var sp = sunPos(jd + 0.5);
+    var noon = 12 - sp.eqt - city.lo / 15; /* UT hours */
+    var tz = tzOffsetHours(city.tz, new Date(Date.UTC(dateUTC.getUTCFullYear(), dateUTC.getUTCMonth(), dateUTC.getUTCDate(), 10)));
+    function angleTime(angle, dir) {
+      var cosH = (dsin(angle) - dsin(city.la) * dsin(sp.decl)) / (dcos(city.la) * dcos(sp.decl));
+      if (cosH > 1 || cosH < -1) return null;
+      var H = dacos(cosH) / 15;
+      return noon + (dir === 'before' ? -H : H);
+    }
+    var fajr = angleTime(-19.5, 'before');
+    var sunrise = angleTime(-0.833, 'before');
+    var sunset = angleTime(-0.833, 'after');
+    var isha = angleTime(-17.5, 'after');
+    var asrAlt = datan2(1, 1 + Math.abs(Math.tan(Math.abs(city.la - sp.decl) * Math.PI / 180)));
+    var asr = angleTime(asrAlt, 'after');
+    function toLocal(h) { if (h == null) return null; return fixHour(h + tz); }
+    function fmt(h) {
+      if (h == null) return '—';
+      var total = Math.round(h * 60);
+      var hh = Math.floor(total / 60) % 24, mm = total % 60;
+      return pad2(hh) + ':' + pad2(mm);
+    }
+    var L = {
+      fajr: toLocal(fajr), sunrise: toLocal(sunrise), dhuhr: toLocal(noon),
+      asr: toLocal(asr), maghrib: toLocal(sunset), isha: toLocal(isha)
+    };
+    return { L: L, txt: { fajr: fmt(L.fajr), sunrise: fmt(L.sunrise), dhuhr: fmt(L.dhuhr), asr: fmt(L.asr), maghrib: fmt(L.maghrib), isha: fmt(L.isha) } };
+  }
+  function qiblaBearing(city) {
+    var dL = (KAABA.lo - city.lo) * Math.PI / 180;
+    var p1 = city.la * Math.PI / 180, p2 = KAABA.la * Math.PI / 180;
+    var b = Math.atan2(Math.sin(dL), Math.cos(p1) * Math.tan(p2) - Math.sin(p1) * Math.cos(dL)) * 180 / Math.PI;
+    return (b + 360) % 360;
+  }
+  function prCity() {
+    var sel = $('prCity');
+    var idx = sel ? parseInt(sel.value, 10) || 0 : 0;
+    return CITIES[idx] || CITIES[0];
+  }
+  function prRender() {
+    var sel = $('prCity');
+    if (sel && !sel.options.length) {
+      sel.innerHTML = CITIES.map(function (c, i) { return '<option value="' + i + '">' + esc(LANG === 'en' ? c.en : c.ar) + '</option>'; }).join('');
+    }
+    var d = parseISO($('prDate') ? $('prDate').value : '') || todayUTC();
+    var city = prCity();
+    var res = prayerTimes(d, city);
+    var order = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    var names = { fajr: S('v6.pr.fajr'), sunrise: S('v6.pr.sunrise'), dhuhr: S('v6.pr.dhuhr'), asr: S('v6.pr.asr'), maghrib: S('v6.pr.maghrib'), isha: S('v6.pr.isha') };
+    var nowMin = null;
+    if (iso(d) === iso(todayUTC())) {
+      var now = new Date();
+      nowMin = now.getHours() * 60 + now.getMinutes();
+    }
+    var nextKey = null;
+    if (nowMin != null) {
+      for (var i = 0; i < order.length; i++) {
+        var t = res.L[order[i]];
+        if (t != null && t * 60 > nowMin + 0.5) { nextKey = order[i]; break; }
+      }
+      if (!nextKey) nextKey = 'fajr';
+    }
+    put('prOut',
+      '<div class="v6-pray">' + order.map(function (k) {
+        return '<div' + (k === nextKey ? ' class="is-next"' : '') + '><b>' + res.txt[k] + '</b><span>' + esc(names[k]) + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="v6-note">' + esc(dayName(d) + ' · ' + dateText(d) + ' · ' + (LANG === 'en' ? city.en : city.ar)) + '</p>' +
+      '<p class="v6-note">' + esc(S('v6.pr.method')) + '</p>');
+    var q = qiblaBearing(city);
+    var needle = '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+      '<circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>' +
+      '<circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>' +
+      '<g transform="rotate(' + q.toFixed(1) + ' 100 100)">' +
+        '<path d="M100 34 L108 100 L100 112 L92 100 Z" fill="#d4a83a"/>' +
+      '</g>' +
+      '<circle cx="100" cy="100" r="4" fill="currentColor"/>' +
+      '<text x="100" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">N</text>' +
+      '</svg>';
+    put('prQibla',
+      '<div class="v6-compass">' + needle + '</div>' +
+      '<b class="v6-big" style="text-align:center;font-size:1.05rem;">' + esc(S('v6.pr.qibla')) + ': ' + q.toFixed(1) + '°</b>' +
+      '<span class="v6-dim" style="text-align:center;">' + esc(S('v6.pr.qiblaDeg')) + '</span>');
+  }
+  function prBind() {
+    var sel = $('prCity');
+    if (sel && !sel.options.length) {
+      sel.innerHTML = CITIES.map(function (c, i) { return '<option value="' + i + '">' + esc(LANG === 'en' ? c.en : c.ar) + '</option>'; }).join('');
+      sel.value = '0';
+    }
+    if ($('prDate') && !$('prDate').value) $('prDate').value = iso(todayUTC());
+    bind(['prCity', 'prDate'], 'change', prRender);
+    var t = $('prToday');
+    if (t) t.addEventListener('click', function () { if ($('prDate')) $('prDate').value = iso(todayUTC()); prRender(); });
+    prRender();
+  }
+
+  /* ======================= 13. SIZES ======================= */
+  var SIZE_DATA = {
+    'm-shoe': {
+      head: ['EU', 'US', 'UK', 'cm'],
+      rows: [
+        ['39', '7', '6', '24.5'], ['40', '7.5', '6.5', '25'], ['41', '8', '7.5', '25.5'],
+        ['42', '9', '8', '26.5'], ['43', '10', '9', '27.5'], ['44', '10.5', '9.5', '28'],
+        ['45', '11.5', '10.5', '29'], ['46', '12.5', '11.5', '29.5']
+      ]
+    },
+    'w-shoe': {
+      head: ['EU', 'US', 'UK', 'cm'],
+      rows: [
+        ['35', '5', '2.5', '22'], ['36', '5.5', '3.5', '22.5'], ['37', '6.5', '4', '23.5'],
+        ['38', '7.5', '5', '24'], ['39', '8.5', '6', '25'], ['40', '9', '6.5', '25.5'],
+        ['41', '10', '7.5', '26'], ['42', '11', '8', '26.5']
+      ]
+    },
+    'k-shoe': {
+      head: ['EU', 'US', 'UK', 'cm'],
+      rows: [
+        ['24', '8', '7', '14'], ['26', '9.5', '8.5', '15.5'], ['28', '11', '10', '17'],
+        ['30', '12.5', '11.5', '18'], ['32', '1Y', '13', '19.5'], ['34', '2Y', '1.5', '21'], ['35', '3Y', '2.5', '22']
+      ]
+    },
+    'm-cloth': {
+      head: ['SIZE', 'chest', 'waist'],
+      rows: [['S', '90–95', '76–80'], ['M', '96–101', '81–86'], ['L', '102–107', '87–93'], ['XL', '108–113', '94–100'], ['XXL', '114–119', '101–107']]
+    },
+    'w-cloth': {
+      head: ['SIZE', 'chest', 'waist'],
+      rows: [['S', '82–86', '64–68'], ['M', '87–92', '69–74'], ['L', '93–98', '75–80'], ['XL', '99–104', '81–87'], ['XXL', '105–110', '88–94']]
+    },
+    'k-cloth': {
+      head: ['SIZE', 'age', 'height'],
+      rows: [['2–3', '2–3', '92–98'], ['4–5', '4–5', '104–110'], ['6–7', '6–7', '116–122'], ['8–9', '8–9', '128–134'], ['10–11', '10–11', '140–146'], ['12–13', '12–13', '152–158']]
+    }
+  };
+  var szWho = 'm', szKind = 'shoe';
+  function szRender() {
+    var key = szWho + '-' + szKind;
+    var data = SIZE_DATA[key] || SIZE_DATA['m-shoe'];
+    var heads = data.head.map(function (h) {
+      if (h === 'EU') return S('v6.sz.eu');
+      if (h === 'US') return S('v6.sz.us');
+      if (h === 'UK') return S('v6.sz.uk');
+      if (h === 'cm') return S('v6.sz.cm');
+      if (h === 'chest') return S('v6.sz.chest');
+      if (h === 'waist') return S('v6.sz.waist');
+      if (h === 'age') return t('السن', 'Age');
+      if (h === 'height') return t('الطول (سم)', 'Height (cm)');
+      return S('v6.sz.size');
+    });
+    put('szOut',
+      '<table class="v6-table"><thead><tr>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      data.rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) { return '<td' + (i === 0 ? ' style="font-weight:900;"' : ' class="mono"') + '>' + esc(c) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table>' +
+      '<p class="v6-note">' + esc(S('v6.sz.note')) + '</p>');
+  }
+  function szBind() {
+    var w = $('szWho');
+    if (w) w.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-szw]'); if (!b) return;
+      szWho = b.getAttribute('data-szw');
+      w.querySelectorAll('[data-szw]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      szRender();
+    });
+    var k = $('szKind');
+    if (k) k.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-szk]'); if (!b) return;
+      szKind = b.getAttribute('data-szk');
+      k.querySelectorAll('[data-szk]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      szRender();
+    });
+    szRender();
+  }
+
+  /* ======================= 14. RECIPE ======================= */
+  var FRACTIONS = { '½': 0.5, '⅓': 1 / 3, '⅔': 2 / 3, '¼': 0.25, '¾': 0.75, '⅛': 0.125 };
+  function niceQty(v) {
+    var whole = Math.floor(v + 1e-9);
+    var frac = v - whole;
+    var cands = [[0, ''], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾']];
+    var best = null, bestD = 1;
+    cands.forEach(function (c) {
+      var d = Math.abs(frac - c[0]);
+      if (d < bestD) { bestD = d; best = c; }
+    });
+    if (best && bestD < 0.06) {
+      if (best[1] === '') return String(whole);
+      return (whole ? whole + ' ' : '') + best[1];
+    }
+    return String(Math.round(v * 100) / 100);
+  }
+  function rcRender() {
+    var base = num('rcBase', 0), target = num('rcTarget', 0);
+    var text = $('rcText') ? $('rcText').value : '';
+    if (base <= 0 || target <= 0) { put('rcOut', '<p class="v6-note">' + esc(S('v6.rc.badServings')) + '</p>'); return; }
+    var lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) { put('rcOut', '<p class="v6-note">' + esc(S('v6.rc.empty')) + '</p>'); return; }
+    var k = target / base;
+    var out = lines.map(function (line) {
+      var m = /^([0-9]+(?:[.,][0-9]+)?|[0-9]+\s*\/\s*[0-9]+|[٠-٩]+(?:[.,][٠-٩]+)?)\s*(.*)$/.exec(line);
+      var qty = null, rest = line;
+      if (m) {
+        var raw = toWestern(m[1]).replace(',', '.');
+        if (raw.indexOf('/') > -1) {
+          var p = raw.split('/');
+          qty = parseFloat(p[0]) / parseFloat(p[1]);
+        } else qty = parseFloat(raw);
+        rest = m[2];
+      } else {
+        for (var f in FRACTIONS) {
+          if (line.indexOf(f) === 0) { qty = FRACTIONS[f]; rest = line.slice(f.length).trim(); break; }
+        }
+      }
+      if (qty == null || !isFinite(qty)) {
+        return '<tr><td style="color:var(--muted);">—</td><td>' + esc(rest) + '</td></tr>';
+      }
+      return '<tr><td class="mono" style="font-weight:900;white-space:nowrap;">' + esc(niceQty(qty * k)) + '</td><td>' + esc(rest) + '</td></tr>';
+    }).join('');
+    put('rcOut',
+      '<b class="v6-big" style="font-size:1.05rem;">' + esc(t('لـ ' + target + ' أشخاص', 'for ' + target + ' people')) + '</b>' +
+      '<span class="v6-dim">' + esc(S('v6.rc.factor') + ': ×' + (Math.round(k * 100) / 100)) + '</span>' +
+      '<table class="v6-table" style="margin-top:10px;"><tbody>' + out + '</tbody></table>');
+  }
+  function rcBind() {
+    bind(['rcBase', 'rcTarget'], 'input', rcRender);
+    if ($('rcText')) $('rcText').addEventListener('input', rcRender);
+    rcRender();
+  }
+
+  /* ======================= 15. PAINT ======================= */
+  function ptRender() {
+    var L = num('ptL', 0), W = num('ptW', 0), H = num('ptH', 0);
+    var coats = Math.max(1, Math.round(num('ptCoats', 2)));
+    var cover = num('ptCover', 10) || 10;
+    var openings = Math.max(0, Math.round(num('ptOpen', 0)));
+    var walls = 2 * (L + W) * H;
+    var area = Math.max(0, walls - openings * 1.8);
+    var liters = area * coats / cover;
+    var cans9 = Math.floor(liters / 9), rest = liters - cans9 * 9;
+    var cans4 = Math.ceil(rest / 4);
+    put('ptOut',
+      '<b class="v6-big gold">' + esc(nf(Math.ceil(liters), 0)) + ' ' + esc(t('لتر', 'litres')) + '</b>' +
+      '<span class="v6-dim">' + esc(t('تقريبًا مع ' + coats + ' وجه', 'about ' + coats + ' coats')) + '</span>' +
+      '<div class="v6-kv" style="margin-top:10px;">' +
+        '<div><dt>' + esc(S('v6.pt.wall')) + '</dt><dd>' + esc(nf(walls, 2)) + ' م²</dd></div>' +
+        '<div><dt>' + esc(t('بعد الأبواب والشبابيك', 'after doors and windows')) + '</dt><dd>' + esc(nf(area, 2)) + ' م²</dd></div>' +
+        '<div><dt>' + esc(S('v6.pt.liters')) + '</dt><dd>' + esc(nf(liters, 2)) + ' ' + esc(t('لتر', 'L')) + '</dd></div>' +
+      '</div>' +
+      '<p class="v6-note">' + esc(t('أقرب توزيع علب: ' + cans9 + ' × ٩ لتر' + (cans4 ? ' + ' + cans4 + ' × ٤ لتر' : '') + '.',
+        'Closest cans: ' + cans9 + ' × 9 L' + (cans4 ? ' + ' + cans4 + ' × 4 L' : '') + '.')) + '</p>');
+  }
+  function ptBind() {
+    bind(['ptL', 'ptW', 'ptH', 'ptCoats', 'ptCover', 'ptOpen'], 'input', ptRender);
+    ptRender();
+  }
+
+  /* ======================= 16. QR ======================= */
+  function qrDraw() {
+    var cv = $('qrCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var txt = $('qrText') ? $('qrText').value : '';
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    if (!txt.trim()) { put('qrOut', '<p class="v6-note">' + esc(S('v6.qr.empty')) + '</p>'); return; }
+    var qr = null;
+    try { qr = qrEncode(txt); } catch (_) { qr = null; }
+    if (!qr) { put('qrOut', '<p class="v6-note">' + esc(S('v6.qr.long')) + '</p>'); return; }
+    var pad = Math.round(cv.width * 0.07);
+    var px = cv.width - pad * 2;
+    var ms = px / qr.size;
+    ctx.fillStyle = '#0b1530';
+    for (var r = 0; r < qr.size; r++) {
+      for (var c = 0; c < qr.size; c++) {
+        if (!qr.modules[r][c]) continue;
+        ctx.fillRect(Math.round(pad + c * ms), Math.round(pad + r * ms), Math.ceil(ms), Math.ceil(ms));
+      }
+    }
+    put('qrOut', '<p class="v6-note" style="text-align:center;">' + esc(S('v6.qr.ready')) + '</p>');
+  }
+  function qrBind() {
+    if ($('qrText')) $('qrText').addEventListener('input', qrDraw);
+    var dl = $('qrDownload');
+    if (dl) dl.addEventListener('click', function () {
+      var cv = $('qrCanvas'); if (!cv) return;
+      try {
+        var a = document.createElement('a');
+        a.href = cv.toDataURL('image/png');
+        a.download = 'shafra-qr.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast(t('الصورة اتحملت', 'Image saved'));
+      } catch (_) { showToast(t('مقدرتش أحفظ — جرب من متصفح تاني.', 'Could not save — try another browser.')); }
+    });
+    var cp = $('qrCopy');
+    if (cp) cp.addEventListener('click', function () { copyText($('qrText') ? $('qrText').value : ''); });
+    qrDraw();
+  }
+  /* ======================= 17. OCCASION COUNTDOWN ======================= */
+  var OCCASIONS = [
+    { k: 'ramadan', h: [9, 1] },
+    { k: 'eidf', h: [10, 1] },
+    { k: 'eida', h: [12, 10] },
+    { k: 'mawlid', h: [3, 12] },
+    { k: 'hijriNY', h: [1, 1] },
+    { k: 'ashura', h: [1, 10] },
+    { k: 'xmas', g: [1, 7] },
+    { k: 'newyear', g: [1, 1] },
+    { k: 'custom', custom: true }
+  ];
+  function ocFill() {
+    var sel = $('ocPick'); if (!sel || sel.options.length) return;
+    sel.innerHTML = OCCASIONS.map(function (o) {
+      return '<option value="' + o.k + '">' + esc(S('v6.oc.' + o.k)) + '</option>';
+    }).join('');
+  }
+  function nextHijriDate(hm, hd) {
+    var t = todayUTC();
+    var p = hjParts(t);
+    if (!p) return null;
+    var y = p.y;
+    for (var i = 0; i < 3; i++) {
+      var d = hjToGreg(y + i, hm, hd);
+      if (d && d >= t) return d;
+    }
+    return hjToGreg(y + 1, hm, hd);
+  }
+  function nextGregDate(gm, gd) {
+    var t = todayUTC();
+    var d = new Date(Date.UTC(t.getUTCFullYear(), gm - 1, gd));
+    if (d < t) d = new Date(Date.UTC(t.getUTCFullYear() + 1, gm - 1, gd));
+    return d;
+  }
+  function ocRender() {
+    ocFill();
+    var sel = $('ocPick');
+    var key = sel ? sel.value : 'ramadan';
+    var occ = null;
+    OCCASIONS.forEach(function (o) { if (o.k === key) occ = o; });
+    var custom = occ && occ.custom;
+    var dw = $('ocDateWrap'), nw = $('ocNameWrap');
+    if (dw) dw.classList.toggle('hidden', !custom);
+    if (nw) nw.classList.toggle('hidden', !custom);
+    var target = null, sub = '';
+    if (custom) {
+      target = parseISO($('ocDate') ? $('ocDate').value : '');
+      if (!target) { put('ocOut', '<p class="v6-note">' + esc(S('v6.oc.pickDate')) + '</p>'); return; }
+    } else if (occ && occ.h) {
+      target = nextHijriDate(occ.h[0], occ.h[1]);
+      sub = t('محسوبة من التقويم الهجري', 'Worked out from the Hijri calendar');
+    } else if (occ && occ.g) {
+      target = nextGregDate(occ.g[0], occ.g[1]);
+    }
+    if (!target) { put('ocOut', '<p class="v6-note">' + esc(S('v6.oc.pickDate')) + '</p>'); return; }
+    var days = dayDiff(todayUTC(), target);
+    var name = $('ocName') ? $('ocName').value.trim() : '';
+    var head = custom && name ? t('عيد ميلاد ' + name, name + "'s birthday") : S('v6.oc.' + key);
+    put('ocOut',
+      '<b class="v6-big gold">' + (days === 0 ? esc(S('v6.oc.today')) : nf(days) + ' ' + esc(S('v6.oc.days'))) + '</b>' +
+      '<span class="v6-dim">' + esc(head) + ' — ' + esc(dateText(target)) + ' (' + esc(dayName(target)) + ')</span>' +
+      (days > 0 ? '<div class="v6-bar" style="margin-top:10px;"><span style="width:' + Math.max(2, Math.min(100, (365 - days) / 365 * 100)).toFixed(0) + '%"></span></div>' +
+        '<p class="v6-note">' + esc(S('v6.oc.weeks') + ' ' + Math.floor(days / 7) + ' ' + t('أسبوع', 'weeks')) + '</p>' : '') +
+      '<p class="v6-note">' + esc(sub || S('v6.oc.hijriNote')) + '</p>');
+  }
+  function ocBind() {
+    ocFill();
+    if ($('ocDate') && !$('ocDate').value) $('ocDate').value = iso(todayUTC());
+    bind(['ocPick', 'ocDate'], 'change', ocRender);
+    if ($('ocName')) $('ocName').addEventListener('input', ocRender);
+    ocRender();
+  }
+
+  /* ======================= 18. ZODIAC ======================= */
+  var ZODIAC = [
+    { ar: 'الحمل', en: 'Aries', from: [3, 21], to: [4, 19], el: ['نار', 'Fire'], pl: ['المريخ', 'Mars'], col: ['أحمر', 'Red'], num: 9, day: ['الثلاثاء', 'Tuesday'], match: ['الأسد', 'القوس'], sym: '♈', traits: ['سريع في القرار', 'طاقة عالية', 'بيبدأ قبل ما يفكر'], traitsEn: ['Fast to decide', 'High energy', 'Acts before thinking'] },
+    { ar: 'الثور', en: 'Taurus', from: [4, 20], to: [5, 20], el: ['أرض', 'Earth'], pl: ['الزهرة', 'Venus'], col: ['أخضر', 'Green'], num: 6, day: ['الجمعة', 'Friday'], match: ['العذراء', 'الجدي'], sym: '♉', traits: ['ثابت على كلامه', 'بيحب الأكل', 'صبور'], traitsEn: ['Steady', 'Loves food', 'Patient'] },
+    { ar: 'الجوزاء', en: 'Gemini', from: [5, 21], to: [6, 20], el: ['هوا', 'Air'], pl: ['عطارد', 'Mercury'], col: ['أصفر', 'Yellow'], num: 5, day: ['الأربعاء', 'Wednesday'], match: ['الميزان', 'الدلو'], sym: '♊', traits: ['كلامه حلو', 'بيغيّر رأيه', 'فضولي'], traitsEn: ['Good talker', 'Changes his mind', 'Curious'] },
+    { ar: 'السرطان', en: 'Cancer', from: [6, 21], to: [7, 22], el: ['ماء', 'Water'], pl: ['القمر', 'Moon'], col: ['فضي', 'Silver'], num: 2, day: ['الاثنين', 'Monday'], match: ['العقرب', 'الحوت'], sym: '♋', traits: ['حنين', 'بيحس باللي حواليه', 'بيتعلق بسرعة'], traitsEn: ['Warm', 'Reads the room', 'Attaches fast'] },
+    { ar: 'الأسد', en: 'Leo', from: [7, 23], to: [8, 22], el: ['نار', 'Fire'], pl: ['الشمس', 'Sun'], col: ['ذهبي', 'Gold'], num: 1, day: ['الأحد', 'Sunday'], match: ['الحمل', 'القوس'], sym: '♌', traits: ['قيادي', 'بيحب الأضواء', 'كريم'], traitsEn: ['Leads', 'Loves the spotlight', 'Generous'] },
+    { ar: 'العذراء', en: 'Virgo', from: [8, 23], to: [9, 22], el: ['أرض', 'Earth'], pl: ['عطارد', 'Mercury'], col: ['بني', 'Brown'], num: 5, day: ['الأربعاء', 'Wednesday'], match: ['الثور', 'الجدي'], sym: '♍', traits: ['منظّم', 'بيركز في التفاصيل', 'بيصحّح لغيره'], traitsEn: ['Organised', 'Detail-minded', 'Corrects others'] },
+    { ar: 'الميزان', en: 'Libra', from: [9, 23], to: [10, 22], el: ['هوا', 'Air'], pl: ['الزهرة', 'Venus'], col: ['أزرق', 'Blue'], num: 6, day: ['الجمعة', 'Friday'], match: ['الجوزاء', 'الدلو'], sym: '♎', traits: ['بيدور على العدل', 'دبلوماسي', 'بيتردد'], traitsEn: ['Wants fairness', 'Diplomatic', 'Hesitates'] },
+    { ar: 'العقرب', en: 'Scorpio', from: [10, 23], to: [11, 21], el: ['ماء', 'Water'], pl: ['بلوتو', 'Pluto'], col: ['أسود', 'Black'], num: 8, day: ['الثلاثاء', 'Tuesday'], match: ['السرطان', 'الحوت'], sym: '♏', traits: ['قوي', 'غامض', 'مخلص جدًا'], traitsEn: ['Intense', 'Mysterious', 'Very loyal'] },
+    { ar: 'القوس', en: 'Sagittarius', from: [11, 22], to: [12, 21], el: ['نار', 'Fire'], pl: ['المشتري', 'Jupiter'], col: ['بنفسجي', 'Purple'], num: 3, day: ['الخميس', 'Thursday'], match: ['الحمل', 'الأسد'], sym: '♐', traits: ['بيحب السفر', 'صريح', 'متفائل'], traitsEn: ['Travel-hungry', 'Blunt', 'Optimistic'] },
+    { ar: 'الجدي', en: 'Capricorn', from: [12, 22], to: [1, 19], el: ['أرض', 'Earth'], pl: ['زحل', 'Saturn'], col: ['رمادي', 'Grey'], num: 8, day: ['السبت', 'Saturday'], match: ['الثور', 'العذراء'], sym: '♑', traits: ['طموح', 'منضبط', 'بيركز على الشغل'], traitsEn: ['Ambitious', 'Disciplined', 'Work-first'] },
+    { ar: 'الدلو', en: 'Aquarius', from: [1, 20], to: [2, 18], el: ['هوا', 'Air'], pl: ['أورانوس', 'Uranus'], col: ['تركواز', 'Turquoise'], num: 4, day: ['السبت', 'Saturday'], match: ['الجوزاء', 'الميزان'], sym: '♒', traits: ['مختلف', 'بيحب الحرية', 'صاحب أفكار'], traitsEn: ['Different', 'Freedom-loving', 'Full of ideas'] },
+    { ar: 'الحوت', en: 'Pisces', from: [2, 19], to: [3, 20], el: ['ماء', 'Water'], pl: ['نبتون', 'Neptune'], col: ['موف', 'Sea green'], num: 7, day: ['الخميس', 'Thursday'], match: ['السرطان', 'العقرب'], sym: '♓', traits: ['حسّاس', 'خياله واسع', 'بيساعد من غير ما يتكلم'], traitsEn: ['Sensitive', 'Imaginative', 'Quietly helpful'] }
+  ];
+  function zdSign(d) {
+    var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    for (var i = 0; i < ZODIAC.length; i++) {
+      var z = ZODIAC[i];
+      var f = z.from, t2 = z.to;
+      if (f[0] <= t2[0]) { if ((m === f[0] && day >= f[1]) || (m === t2[0] && day <= t2[1]) || (m > f[0] && m < t2[0])) return z; }
+      else { if ((m === f[0] && day >= f[1]) || (m === t2[0] && day <= t2[1])) return z; }
+    }
+    return ZODIAC[0];
+  }
+  function zdPick(a, b) { return LANG === 'en' ? b : a; }
+  function zdDraw(d) {
+    var cv = $('zdCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var z = d ? zdSign(d) : null;
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#14244d'); g.addColorStop(1, '#0b1530');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(240,192,64,.55)'; ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f0c040';
+    ctx.font = '700 40px Cairo, system-ui, sans-serif';
+    ctx.fillText('شفرة', W / 2, 110);
+    if (!z) {
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      ctx.font = '700 44px Cairo, system-ui, sans-serif';
+      ctx.fillText(ocText(t('اختار تاريخ ميلادك', 'Pick your birth date')), W / 2, H / 2);
+      return;
+    }
+    ctx.font = '700 190px system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(240,192,64,.92)';
+    ctx.fillText(z.sym, W / 2, 380);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 82px Cairo, system-ui, sans-serif';
+    ctx.fillText(zdPick(z.ar, z.en), W / 2, 500);
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = '700 34px Cairo, system-ui, sans-serif';
+    ctx.fillText(z.from[1] + '/' + z.from[0] + ' — ' + z.to[1] + '/' + z.to[0], W / 2, 556);
+    ctx.fillStyle = '#f0c040';
+    ctx.font = '700 34px Cairo, system-ui, sans-serif';
+    var traits = LANG === 'en' ? z.traitsEn : z.traits;
+    traits.forEach(function (tr, i) { ctx.fillText('• ' + ocText(tr), W / 2, 680 + i * 58); });
+    ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.font = '700 32px Cairo, system-ui, sans-serif';
+    ctx.fillText(ocText(S('v6.zd.element') + ': ' + zdPick(z.el[0], z.el[1])), W / 2, 930);
+    ctx.fillText(ocText(S('v6.zd.planet') + ': ' + zdPick(z.pl[0], z.pl[1])), W / 2, 980);
+    ctx.fillText(ocText(S('v6.zd.number') + ': ' + z.num + ' · ' + S('v6.zd.color') + ': ' + zdPick(z.col[0], z.col[1])), W / 2, 1030);
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.font = '600 24px Cairo, system-ui, sans-serif';
+    ctx.fillText('nudrusm3an.vercel.app/shafra', W / 2, H - 60);
+  }
+  function ocText(s) { return String(s == null ? '' : s); }
+  function zdRender() {
+    var d = parseISO($('zdDate') ? $('zdDate').value : '');
+    zdDraw(d);
+    if (!d) { put('zdOut', '<p class="v6-note">' + esc(S('v6.zd.pick')) + '</p>'); return; }
+    var z = zdSign(d);
+    put('zdOut',
+      '<b class="v6-big gold">' + esc(zdPick(z.ar, z.en)) + ' ' + z.sym + '</b>' +
+      '<span class="v6-dim">' + z.from[1] + '/' + z.from[0] + ' — ' + z.to[1] + '/' + z.to[0] + '</span>' +
+      '<div class="v6-kv" style="margin-top:10px;">' +
+        '<div><dt>' + esc(S('v6.zd.element')) + '</dt><dd>' + esc(zdPick(z.el[0], z.el[1])) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.zd.planet')) + '</dt><dd>' + esc(zdPick(z.pl[0], z.pl[1])) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.zd.color')) + '</dt><dd>' + esc(zdPick(z.col[0], z.col[1])) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.zd.number')) + '</dt><dd>' + z.num + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.zd.day')) + '</dt><dd>' + esc(zdPick(z.day[0], z.day[1])) + '</dd></div>' +
+        '<div><dt>' + esc(S('v6.zd.match')) + '</dt><dd>' + esc(zdPick(z.match[0], z.match[1])) + '</dd></div>' +
+      '</div>' +
+      '<div class="v6-chips">' + (LANG === 'en' ? z.traitsEn : z.traits).map(function (tr) { return '<span class="v6-chip">' + esc(tr) + '</span>'; }).join('') + '</div>' +
+      '<p class="v6-note">' + esc(S('v6.zd.note')) + '</p>');
+  }
+  function zdBind() {
+    bind(['zdDate'], 'change', zdRender);
+    var dl = $('zdDownload');
+    if (dl) dl.addEventListener('click', function () {
+      var cv = $('zdCanvas'); if (!cv) return;
+      if (!$('zdDate') || !$('zdDate').value) { showToast(S('v6.zd.pick')); return; }
+      try {
+        var a = document.createElement('a');
+        a.href = cv.toDataURL('image/png'); a.download = 'shafra-zodiac.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast(t('الكارت اتحمل', 'Card saved'));
+      } catch (_) {}
+    });
+    zdRender();
+  }
+
+  /* ======================= 19. LUCKY WHEEL ======================= */
+  var whRot = 0, whSpinning = false, whItems = [];
+  var WH_COLORS = ['#14244d', '#1d3568', '#d4a83a', '#a8842a', '#26406f', '#7c6420', '#33538c', '#c39b31'];
+  function whList() {
+    var txt = $('whNames') ? $('whNames').value : '';
+    return txt.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 14);
+  }
+  function whDraw() {
+    var cv = $('whCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 8;
+    ctx.clearRect(0, 0, W, H);
+    if (!whItems.length) return;
+    var n = whItems.length, seg = 2 * Math.PI / n;
+    for (var i = 0; i < n; i++) {
+      var a0 = whRot + i * seg, a1 = a0 + seg;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath();
+      ctx.fillStyle = WH_COLORS[i % WH_COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 2; ctx.stroke();
+      var mid = a0 + seg / 2;
+      var norm = ((mid % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      var flip = norm > Math.PI / 2 && norm < 1.5 * Math.PI;
+      var label = String(whItems[i]);
+      if (label.length > 22) label = label.slice(0, 21) + '…';
+      ctx.save();
+      ctx.translate(cx, cy); ctx.rotate(mid + (flip ? Math.PI : 0));
+      ctx.textAlign = flip ? 'left' : 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = (i % WH_COLORS.length === 2 || i % WH_COLORS.length === 3 || i % WH_COLORS.length === 5 || i % WH_COLORS.length === 7) ? '#1a0d00' : '#ffffff';
+      var maxW = R * 0.56, fs = Math.max(15, Math.round(R / 13));
+      ctx.font = '800 ' + fs + 'px Cairo, system-ui, sans-serif';
+      while (fs > 11 && ctx.measureText(label).width > maxW) {
+        fs -= 1;
+        ctx.font = '800 ' + fs + 'px Cairo, system-ui, sans-serif';
+      }
+      while (label.length > 4 && ctx.measureText(label + '…').width > maxW) label = label.slice(0, -1);
+      if (ctx.measureText(label).width > maxW) label = label + '…';
+      ctx.fillText(label, flip ? -(R - 16) : (R - 16), 0);
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.13, 0, 2 * Math.PI);
+    ctx.fillStyle = '#f0c040'; ctx.fill();
+    ctx.strokeStyle = '#14244d'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, 6); ctx.lineTo(cx - 18, 44); ctx.lineTo(cx + 18, 44); ctx.closePath();
+    ctx.fillStyle = '#d64545'; ctx.fill();
+  }
+  function whSet() {
+    whItems = whList();
+    if (whItems.length < 2) { put('whOut', '<p class="v6-note">' + esc(S('v6.wh.need2')) + '</p>'); whItems = []; whDraw(); return; }
+    whDraw();
+  }
+  function whWinner() {
+    var n = whItems.length, seg = 2 * Math.PI / n;
+    var pointer = -Math.PI / 2;
+    var rel = ((pointer - whRot) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    var idx = Math.floor(rel / seg) % n;
+    return whItems[idx];
+  }
+  function whSpin() {
+    if (whSpinning) return;
+    whItems = whList();
+    if (whItems.length < 2) { put('whOut', '<p class="v6-note">' + esc(S('v6.wh.need2')) + '</p>'); return; }
+    whSpinning = true;
+    var start = whRot;
+    var target = start + (5 + Math.random() * 3) * 2 * Math.PI + Math.random() * 2 * Math.PI;
+    var dur = 3600, t0 = performance.now();
+    put('whOut', '<p class="v6-note" style="text-align:center;">' + esc(S('v6.wh.spinning')) + '</p>');
+    function frame(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      whRot = start + (target - start) * e;
+      whDraw();
+      if (k < 1) requestAnimationFrame(frame);
+      else {
+        whSpinning = false;
+        var w = whWinner();
+        put('whOut',
+          '<b class="v6-big gold" style="text-align:center;">' + esc(w) + '</b>' +
+          '<span class="v6-dim" style="text-align:center;">' + esc(S('v6.wh.result')) + '</span>');
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  function whBind() {
+    if ($('whNames')) $('whNames').addEventListener('input', function () { if (!whSpinning) whSet(); });
+    var sp = $('whSpin');
+    if (sp) sp.addEventListener('click', whSpin);
+    var sv = $('whSave');
+    if (sv) sv.addEventListener('click', function () {
+      var cv = $('whCanvas'); if (!cv) return;
+      try {
+        var a = document.createElement('a');
+        a.href = cv.toDataURL('image/png'); a.download = 'shafra-wheel.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast(t('الصورة اتحملت', 'Image saved'));
+      } catch (_) {}
+    });
+    whSet();
+  }
+
+  /* ======================= 20. TEXT DECORATOR ======================= */
+  var LATIN_MAPS = [
+    { ar: 'عريض', en: 'Bold', from: 0x1D400, skip: 'italic' },
+    { ar: 'مائل', en: 'Italic', from: 0x1D434, skip: 'italic' },
+    { ar: 'مزخرف', en: 'Script', from: 0x1D49C, skip: 'script' },
+    { ar: 'قوطي', en: 'Fraktur', from: 0x1D504, skip: 'fraktur' },
+    { ar: 'مزدوج', en: 'Double', from: 0x1D538, skip: 'double' },
+    { ar: 'آلة كاتبة', en: 'Mono', from: 0x1D670, skip: 'mono' }
+  ];
+  var LATIN_HOLES = {
+    script: { 'B': 'ℬ', 'E': 'ℰ', 'F': 'ℱ', 'H': 'ℋ', 'I': 'ℐ', 'L': 'ℒ', 'M': 'ℳ', 'R': 'ℛ', 'e': 'ℯ', 'g': 'ℊ', 'o': 'ℴ' },
+    fraktur: { 'C': 'ℭ', 'H': 'ℌ', 'I': 'ℑ', 'R': 'ℜ', 'Z': 'ℨ' },
+    double: { 'C': 'ℂ', 'H': 'ℍ', 'N': 'ℕ', 'P': 'ℙ', 'Q': 'ℚ', 'R': 'ℝ', 'Z': 'ℤ' }
+  };
+  function mapLatin(str, from, kind) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i], code = ch.charCodeAt(0);
+      if (kind && LATIN_HOLES[kind] && LATIN_HOLES[kind][ch]) { out += LATIN_HOLES[kind][ch]; continue; }
+      if (code >= 65 && code <= 90) out += String.fromCodePoint(from + (code - 65));
+      else if (code >= 97 && code <= 122) out += String.fromCodePoint(from + 26 + (code - 97));
+      else out += ch;
+    }
+    return out;
+  }
+  function circled(str) {
+    return str.split('').map(function (ch) {
+      var c = ch.charCodeAt(0);
+      if (c >= 65 && c <= 90) return String.fromCodePoint(0x24B6 + c - 65);
+      if (c >= 97 && c <= 122) return String.fromCodePoint(0x24D0 + c - 97);
+      if (c >= 48 && c <= 57) return String.fromCodePoint(0x2460 + c - 49);
+      return ch;
+    }).join('');
+  }
+  function fullwidth(str) {
+    return str.split('').map(function (ch) {
+      var c = ch.charCodeAt(0);
+      if (c >= 33 && c <= 126) return String.fromCharCode(c + 0xFEE0);
+      if (c === 32) return '\u3000';
+      return ch;
+    }).join('');
+  }
+  function dcRender() {
+    var raw = $('dcText') ? $('dcText').value.trim() : '';
+    if (!raw) { put('dcOut', '<p class="v6-note">' + esc(S('v6.dc.empty')) + '</p>'); return; }
+    var rows = [];
+    LATIN_MAPS.forEach(function (m) {
+      rows.push({ label: LANG === 'en' ? m.en : m.ar, text: mapLatin(raw, m.from, m.skip) });
+    });
+    rows.push({ label: t('دواير', 'Circled'), text: circled(raw) });
+    rows.push({ label: t('عريض كامل', 'Fullwidth'), text: fullwidth(raw) });
+    var arabic = [
+      '✧ ' + raw + ' ✧', '﴿ ' + raw + ' ﴾', '『 ' + raw + ' 』', '• ' + raw + ' •',
+      '٭ ' + raw + ' ٭', '❈ ' + raw + ' ❈', '✦ ' + raw.split('').join(' ') + ' ✦',
+      '☾ ' + raw + ' ☽', '「 ' + raw + ' 」', '⸻ ' + raw + ' ⸻'
+    ];
+    var html = '<div class="v6-note" style="margin-bottom:6px;">' + esc(S('v6.dc.latin')) + '</div>';
+    rows.forEach(function (r) {
+      html += '<div class="v6-deco-row"><span class="v6-deco-txt" dir="ltr">' + esc(r.text) + '</span>' +
+        '<button type="button" class="v6-copy" data-copy="' + esc(r.text) + '">' + esc(t('نسخ', 'Copy')) + '</button></div>';
+    });
+    html += '<div class="v6-note" style="margin:12px 0 6px;">' + esc(S('v6.dc.arabic')) + '</div>';
+    arabic.forEach(function (a) {
+      html += '<div class="v6-deco-row"><span class="v6-deco-txt">' + esc(a) + '</span>' +
+        '<button type="button" class="v6-copy" data-copy="' + esc(a) + '">' + esc(t('نسخ', 'Copy')) + '</button></div>';
+    });
+    put('dcOut', html);
+    var box = $('dcOut');
+    if (box) box.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () { copyText(b.getAttribute('data-copy')); });
+    });
+  }
+  function dcBind() {
+    if ($('dcText')) $('dcText').addEventListener('input', dcRender);
+    dcRender();
+  }
+  /* ======================= 21. PHOTO FRAME ======================= */
+  var frImg = null, frStyle = 'gold';
+  var FR_THEMES = {
+    gold: { bg: ['#14244d', '#0b1530'], ring: '#f0c040', text: '#ffffff' },
+    navy: { bg: ['#0b1530', '#060a16'], ring: '#2f4f8f', text: '#ffffff' },
+    rose: { bg: ['#3a1024', '#1a0710'], ring: '#e08aa0', text: '#ffe8ee' },
+    polaroid: { bg: ['#ffffff', '#f2f2f2'], ring: '#ffffff', text: '#1a1a1a' },
+    circle: { bg: ['#14244d', '#0b1530'], ring: '#f0c040', text: '#ffffff' }
+  };
+  function frDraw() {
+    var cv = $('frCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var th = FR_THEMES[frStyle] || FR_THEMES.gold;
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var pad = frStyle === 'polaroid' ? 70 : 64;
+    var boxW = W - pad * 2;
+    var boxH = H - pad * 2 - (frStyle === 'polaroid' ? 90 : 0);
+    if (!frImg) {
+      ctx.strokeStyle = th.ring; ctx.lineWidth = 6;
+      ctx.setLineDash([16, 12]);
+      ctx.strokeRect(pad, pad, boxW, boxH);
+      ctx.setLineDash([]);
+      ctx.fillStyle = th.text;
+      ctx.globalAlpha = 0.75;
+      ctx.textAlign = 'center';
+      ctx.font = '700 44px Cairo, system-ui, sans-serif';
+      ctx.fillText(S('v6.fr.need'), W / 2, H / 2);
+      ctx.globalAlpha = 1;
+      return;
+    }
+    var iw = frImg.width, ih = frImg.height;
+    if (frStyle === 'circle') {
+      var R = Math.min(boxW, boxH) / 2;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 2 * Math.PI); ctx.closePath(); ctx.clip();
+      var side = Math.min(iw, ih);
+      ctx.drawImage(frImg, (iw - side) / 2, (ih - side) / 2, side, side, W / 2 - R, H / 2 - R, R * 2, R * 2);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, R + 10, 0, 2 * Math.PI);
+      ctx.strokeStyle = th.ring; ctx.lineWidth = 16; ctx.stroke();
+    } else {
+      var scale = Math.max(boxW / iw, boxH / ih);
+      var dw = iw * scale, dh = ih * scale;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(pad, pad, boxW, boxH); ctx.clip();
+      ctx.drawImage(frImg, pad + (boxW - dw) / 2, pad + (boxH - dh) / 2, dw, dh);
+      ctx.restore();
+      ctx.strokeStyle = th.ring;
+      ctx.lineWidth = frStyle === 'polaroid' ? 8 : 14;
+      ctx.strokeRect(pad, pad, boxW, boxH);
+    }
+    var cap = $('frCaption') ? $('frCaption').value.trim() : '';
+    if (cap) {
+      ctx.fillStyle = th.text;
+      ctx.textAlign = 'center';
+      ctx.font = '800 46px Cairo, system-ui, sans-serif';
+      ctx.fillText(cap, W / 2, frStyle === 'polaroid' ? H - 66 : H - 28);
+    }
+  }
+  function frBind() {
+    var f = $('frFile');
+    if (f) f.addEventListener('change', function () {
+      var file = f.files && f.files[0];
+      if (!file) return;
+      var img = new Image();
+      img.onload = function () { frImg = img; frDraw(); };
+      img.onerror = function () { showToast(t('الصورة مش مقروءة — جرّب صورة تانية.', 'That image could not be read — try another.')); };
+      img.src = URL.createObjectURL(file);
+    });
+    var seg = $('frStyle');
+    if (seg) seg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-frs]'); if (!b) return;
+      frStyle = b.getAttribute('data-frs');
+      seg.querySelectorAll('[data-frs]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      frDraw();
+    });
+    if ($('frCaption')) $('frCaption').addEventListener('input', frDraw);
+    var dl = $('frDownload');
+    if (dl) dl.addEventListener('click', function () {
+      var cv = $('frCanvas'); if (!cv) return;
+      if (!frImg) { showToast(S('v6.fr.need')); return; }
+      try {
+        var a = document.createElement('a');
+        a.href = cv.toDataURL('image/jpeg', 0.92); a.download = 'shafra-photo.jpg';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast(t('الصورة اتحملت', 'Image saved'));
+      } catch (_) {}
+    });
+    frDraw();
+  }
+
+  /* ======================= 22. QUICK QUIZ ======================= */
+  var QUIZ = [
+    { q: ['إيه أطول نهر في العالم؟', 'Which is the longest river in the world?'], o: [['النيل', 'The Nile'], ['الأمازون', 'The Amazon'], ['المسيسيبي', 'The Mississippi'], ['الفرات', 'The Euphrates']], a: 0 },
+    { q: ['الهرم الأكبر في الجيزة بناه الملك…', 'The Great Pyramid of Giza was built for…'], o: [['خوفو', 'Khufu'], ['خفرع', 'Khafre'], ['منقرع', 'Menkaure'], ['سنفرو', 'Sneferu']], a: 0 },
+    { q: ['كم عدد أيام السنة الكبيسة؟', 'How many days in a leap year?'], o: [['365', '365'], ['366', '366'], ['364', '364'], ['367', '367']], a: 1 },
+    { q: ['أكبر محافظة في مصر من حيث المساحة هي…', 'The largest Egyptian governorate by area is…'], o: [['الجيزة', 'Giza'], ['الوادي الجديد', 'New Valley'], ['مطروح', 'Matrouh'], ['أسوان', 'Aswan']], a: 1 },
+    { q: ['إيه العنصر الكيميائي اللي رمزه Fe؟', 'Which element has the symbol Fe?'], o: [['الفضة', 'Silver'], ['الحديد', 'Iron'], ['النحاس', 'Copper'], ['الذهب', 'Gold']], a: 1 },
+    { q: ['كوكب أقرب للشمس هو…', 'The planet closest to the sun is…'], o: [['الزهرة', 'Venus'], ['المريخ', 'Mars'], ['عطارد', 'Mercury'], ['الأرض', 'Earth']], a: 2 },
+    { q: ['«الشفق» معناها…', 'What does the Arabic word «الشفق» mean?'], o: [['الفجر', 'Dawn'], ['حمرة الغروب', 'Sunset glow'], ['الظلام', 'Darkness'], ['الثلج', 'Snow']], a: 1 },
+    { q: ['كم ولاية في الولايات المتحدة؟', 'How many US states are there?'], o: [['48', '48'], ['49', '49'], ['50', '50'], ['52', '52']], a: 2 }
+  ];
+  var qzIdx = 0, qzScore = 0, qzDone = false;
+  function qzRender() {
+    var wrap = $('qzWrap'); if (!wrap) return;
+    if (qzDone) {
+      var msg = qzScore <= 3 ? S('v6.qz.low') : (qzScore <= 6 ? S('v6.qz.mid') : (qzScore === 7 ? S('v6.qz.high') : S('v6.qz.perfect')));
+      wrap.innerHTML =
+        '<b class="v6-big gold">' + esc(S('v6.qz.score') + ': ' + qzScore + ' / ' + QUIZ.length) + '</b>' +
+        '<span class="v6-dim">' + esc(msg) + '</span>' +
+        '<div class="v6-bar"><span style="width:' + (qzScore / QUIZ.length * 100).toFixed(0) + '%"></span></div>';
+      return;
+    }
+    var q = QUIZ[qzIdx];
+    wrap.innerHTML =
+      '<p class="v6-dim" style="margin-bottom:6px;">' + esc(S('v6.qz.q') + ' ' + (qzIdx + 1) + ' ' + S('v6.qz.of') + ' ' + QUIZ.length) + '</p>' +
+      '<p class="v6-quiz-q">' + esc(LANG === 'en' ? q.q[1] : q.q[0]) + '</p>' +
+      '<div class="v6-quiz-opts">' + q.o.map(function (o, i) {
+        return '<button type="button" class="v6-quiz-opt" data-qz="' + i + '">' + esc(LANG === 'en' ? o[1] : o[0]) + '</button>';
+      }).join('') + '</div>';
+    wrap.querySelectorAll('[data-qz]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pick = parseInt(b.getAttribute('data-qz'), 10);
+        var right = pick === q.a;
+        if (right) qzScore++;
+        wrap.querySelectorAll('[data-qz]').forEach(function (x, i) {
+          x.disabled = true;
+          if (i === q.a) x.classList.add('is-right');
+          else if (i === pick) x.classList.add('is-wrong');
+        });
+        setTimeout(function () {
+          qzIdx++;
+          if (qzIdx >= QUIZ.length) qzDone = true;
+          qzRender();
+        }, 620);
+      });
+    });
+  }
+  function qzBind() {
+    var r = $('qzRestart');
+    if (r) r.addEventListener('click', function () { qzIdx = 0; qzScore = 0; qzDone = false; qzRender(); });
+    qzRender();
+  }
+
+  /* ======================= 23. MEMORY COUNTER ======================= */
+  function scRender() {
+    var d = parseISO($('scDate') ? $('scDate').value : '');
+    if (!d) { put('scOut', '<p class="v6-note">' + esc(S('v6.sc.pick')) + '</p>'); return; }
+    var t0 = todayUTC();
+    var days = dayDiff(d, t0);
+    var future = days < 0;
+    var absDays = Math.abs(days);
+    var name = $('scName') ? $('scName').value.trim() : '';
+    var next = new Date(Date.UTC(t0.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    if (next < t0) next = new Date(Date.UTC(t0.getUTCFullYear() + 1, d.getUTCMonth(), d.getUTCDate()));
+    var toNext = dayDiff(t0, next);
+    var years = Math.floor(absDays / 365.2425);
+    put('scOut',
+      '<b class="v6-big gold">' + nf(absDays) + ' ' + esc(t('يوم', 'days')) + '</b>' +
+      '<span class="v6-dim">' + esc((future ? t('فاضل', 'to go') : S('v6.sc.since')) + ' ' + dateText(d) + (name ? ' · ' + name : '')) + '</span>' +
+      '<div class="v6-tiles" style="margin-top:10px;">' +
+        '<div><b>' + years + '</b><span>' + esc(t('سنة', 'years')) + '</span></div>' +
+        '<div><b>' + nf(Math.floor(absDays / 7)) + '</b><span>' + esc(t('أسبوع', 'weeks')) + '</span></div>' +
+        '<div><b>' + nf(toNext) + '</b><span>' + esc(S('v6.sc.next')) + '</span></div>' +
+      '</div>' +
+      '<p class="v6-note">' + esc(S('v6.sc.next') + ': ' + dateText(next) + ' (' + S('v6.sc.inDays') + ' ' + toNext + ' ' + t('يوم', 'days') + ')') + '</p>');
+  }
+  function scBind() {
+    if ($('scDate')) $('scDate').addEventListener('change', scRender);
+    if ($('scName')) $('scName').addEventListener('input', scRender);
+    scRender();
+  }
+
+  /* ======================= 24. LINK GAME ======================= */
+  var GM_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  var gmState = '_________', gmTouched = false;
+  function gmWinner(s) {
+    for (var i = 0; i < GM_LINES.length; i++) {
+      var l = GM_LINES[i];
+      if (s[l[0]] !== '_' && s[l[0]] === s[l[1]] && s[l[1]] === s[l[2]]) return { who: s[l[0]], line: l };
+    }
+    return s.indexOf('_') === -1 ? { who: 'draw', line: [] } : null;
+  }
+  function gmTurn(s) {
+    var x = 0, o = 0;
+    for (var i = 0; i < 9; i++) { if (s[i] === 'X') x++; else if (s[i] === 'O') o++; }
+    return x === o ? 'X' : 'O';
+  }
+  function gmLink() {
+    var base = location.origin + location.pathname;
+    return base + (gmState === '_________' ? '' : '?g=' + gmState) + '#game';
+  }
+  function gmRender() {
+    var board = $('gmBoard'); if (!board) return;
+    var w = gmWinner(gmState);
+    var turn = gmTurn(gmState);
+    var winSet = {};
+    if (w && w.line) w.line.forEach(function (i) { winSet[i] = 1; });
+    board.innerHTML = gmState.split('').map(function (c, i) {
+      var cls = 'v6-cell' + (c === 'X' ? ' is-x' : c === 'O' ? ' is-o' : '') + (winSet[i] ? ' is-win' : '');
+      return '<button type="button" class="' + cls + '" data-gm="' + i + '"' + (c !== '_' || w ? ' disabled' : '') + '>' + (c === '_' ? '' : c) + '</button>';
+    }).join('');
+    board.querySelectorAll('[data-gm]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = parseInt(b.getAttribute('data-gm'), 10);
+        if (gmState[i] !== '_' || gmWinner(gmState)) return;
+        var arr = gmState.split('');
+        arr[i] = gmTurn(gmState);
+        gmState = arr.join('');
+        gmTouched = true;
+        gmRender();
+      });
+    });
+    var status = '';
+    if (w && w.who === 'X') status = '<b class="v6-big gold">' + esc(S('v6.gm.winX')) + '</b>';
+    else if (w && w.who === 'O') status = '<b class="v6-big gold">' + esc(S('v6.gm.winO')) + '</b>';
+    else if (w && w.who === 'draw') status = '<b class="v6-big">' + esc(S('v6.gm.draw')) + '</b>';
+    else status = '<b class="v6-big">' + esc(turn === 'X' ? S('v6.gm.turnX') : S('v6.gm.turnO')) + '</b>';
+    var moves = gmState.split('').filter(function (c) { return c !== '_'; }).length;
+    put('gmOut', status + '<span class="v6-dim">' + esc(moves + ' ' + S('v6.gm.moves')) + '</span>' +
+      '<div class="v6-chips"><span class="v6-chip is-on">X</span><span class="v6-chip">O</span></div>');
+    if ($('gmLink')) $('gmLink').value = gmLink();
+    if (gmTouched) { try { history.replaceState(null, '', gmLink()); } catch (_) {} }
+  }
+  function gmBind() {
+    var p = new URLSearchParams(location.search);
+    var v = (p.get('g') || '').toUpperCase();
+    if (/^[XO_]{9}$/.test(v)) { gmState = v; gmTouched = true; }
+    var nw = $('gmNew');
+    if (nw) nw.addEventListener('click', function () { gmState = '_________'; gmTouched = false; gmRender(); });
+    var cp = $('gmCopy');
+    if (cp) cp.addEventListener('click', function () { copyText(gmLink()); });
+    if ($('gmLink')) $('gmLink').addEventListener('click', function () { this.select(); });
+    gmRender();
+  }
+
+  /* ======================= analyzer: quick check strip ======================= */
+  function anQuick() {
+    var box = $('idQuick'); if (!box) return;
+    var res = state && state.mainParsed ? state.mainParsed : null;
+    if (!res || !res.id) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    var ok = res.isFullyValid;
+    var gov = res.gov ? govName(res.gov) : '—';
+    var age = res.age ? (res.age.years + ' ' + t('سنة', 'y') + ' · ' + res.age.months + ' ' + t('شهر', 'm')) : '—';
+    box.classList.remove('hidden');
+    box.innerHTML =
+      '<div class="v6-quick">' +
+        '<div class="' + (ok ? 'is-ok' : 'is-bad') + '"><span>' + esc(S('v6.an.valid')) + '</span><b>' + (ok ? '✓ ' + esc(t('سليم', 'Valid')) : '✗ ' + esc(t('فيه مشكلة', 'Problem'))) + '</b></div>' +
+        '<div><span>' + esc(S('v6.an.gov')) + '</span><b>' + esc(gov) + '</b></div>' +
+        '<div><span>' + esc(S('v6.an.gender')) + '</span><b>' + esc(res.genderLabel || '—') + '</b></div>' +
+        '<div><span>' + esc(S('v6.an.age')) + '</span><b>' + esc(age) + '</b></div>' +
+      '</div>' +
+      '<p class="v6-note">' + esc(S('v6.an.hint')) + '</p>';
+  }
+  function anBind() {
+    var target = $('analyzerResults');
+    if (!target) return;
+    var mo = new MutationObserver(function () { anQuick(); });
+    mo.observe(target, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    anQuick();
+  }
+
+  /* ======================= registry + init ======================= */
+  var ICONS = {
+    scale: '<path d="M12 3v18"/><path d="M7.5 21h9"/><path d="M4.5 7h15"/><path d="m4.5 7-2.2 5.5h4.4z"/><path d="m19.5 7-2.2 5.5h4.4z"/><path d="M12 7v14"/>',
+    moon: '<path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.9 6.9 0 0 0 10.4 10.4z"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h3M13.5 14h3M7.5 17.5h3"/>',
+    tafqeet: '<path d="M4 6h11M4 11h7"/><path d="M14 13h6M14 18h4"/><path d="m17 17.2 3-3 1.4 1.4-3 3H17z"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15 19.4A5 5 0 0 1 21.5 15"/>',
+    coin: '<path d="M3 14.5h4l4 2h5.5a2 2 0 0 1 0 4H12"/><circle cx="16" cy="7" r="3.4"/><path d="M16 5.4v3.2M14.9 6.4h2.2"/>',
+    wallet: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="17" cy="15" r="1.3"/>',
+    gem: '<path d="M6.5 3h11l3.5 6-9 12L3 9z"/><path d="M3 9h18M9 3l-1.5 6L12 21l4.5-12L15 3"/>',
+    percent: '<path d="M19 5 5 19"/><circle cx="7.6" cy="7.6" r="2.4"/><circle cx="16.4" cy="16.4" r="2.4"/>',
+    bolt: '<path d="M13.5 2 4 14h6l-1.5 8L19 10h-6z"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/>',
+    shirt: '<path d="m8.4 4-5 3 2 4 2.6-1.3V21h8V9.7L18.6 11l2-4-5-3-3.6 2z"/>',
+    pot: '<path d="M4 10.5h16V15a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2.4 10.5h19.2"/><path d="M9 7c0-1.4 1-2 1-3M15 7c0-1.4 1-2 1-3"/>',
+    roller: '<rect x="3" y="4" width="12" height="6.5" rx="1.6"/><path d="M15 7.2h3.6v4.4H12"/><path d="M12 11.6v2.4H10v6.4h4V14h-2"/>',
+    qr: '<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4M14 20v1"/>',
+    hourglass: '<path d="M6.5 3h11M6.5 21h11"/><path d="M7.5 3c0 5 4.5 5.8 4.5 9s-4.5 4-4.5 9"/><path d="M16.5 3c0 5-4.5 5.8-4.5 9s4.5 4 4.5 9"/>',
+    star: '<path d="m12 3 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5l-5.2 2.8 1-5.9L3.5 9.2l5.9-.8z"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+    sparkle: '<path d="m11 3 1.7 4.9L17.6 9.6l-4.9 1.7L11 16.2 9.3 11.3 4.4 9.6l4.9-1.7z"/><path d="m18 15.4.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/>',
+    frame: '<rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="2"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .9-1 1.7v.3"/><path d="M12 17.2h.01"/>',
+    heartClock: '<path d="M12 20.4S5.2 16.2 5.2 11.7A3.7 3.7 0 0 1 12 9.2a3.7 3.7 0 0 1 6.8 2.5c0 4.5-6.8 8.7-6.8 8.7z"/><path d="M12 11v2.6l1.8 1.2"/>',
+    board: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>'
+  };
+  var NEW_TOOLS = [
+    { id: 'units', g: 'analyze', ic: 'scale', ar: ['محول الوحدات المصرية', 'أردب وكيلة وفدان وقيراط ورطل بأرقام دقيقة.'], en: ['Egyptian units', 'Ardab, keela, feddan, qirat and pound, converted exactly.'] },
+    { id: 'hijri', g: 'analyze', ic: 'moon', ar: ['التاريخ الهجري', 'تحويل في الاتجاهين بتقويم أم القرى.'], en: ['Hijri date', 'Convert both ways on the Umm al-Qura calendar.'] },
+    { id: 'dates', g: 'analyze', ic: 'calendar', ar: ['مقارنة تاريخين', 'كام سنة وشهر ويوم بين أي تاريخين.'], en: ['Compare dates', 'Years, months and days between any two dates.'] },
+    { id: 'tafqeet', g: 'analyze', ic: 'tafqeet', ar: ['تفقيط الفلوس', 'المبلغ بالحروف للفواتير والشيكات.'], en: ['Amount in words', 'A figure written out in Arabic words for invoices.'] },
+    { id: 'split', g: 'money', ic: 'users', ar: ['تقسيم الفاتورة', 'نصيب كل واحد مع البقشيش والخدمة.'], en: ['Split the bill', 'What each person pays, with tip and service.'] },
+    { id: 'zakat', g: 'money', ic: 'coin', ar: ['حاسبة الزكاة', 'النصاب و٢٫٥٪ على الفلوس والدهب والفضة.'], en: ['Zakat', 'Nisab and the 2.5% on cash, gold and silver.'] },
+    { id: 'salary', g: 'money', ic: 'wallet', ar: ['الراتب الصافي', 'من الإجمالي للصافي بعد التأمينات والضريبة.'], en: ['Net salary', 'Gross to net after insurance and income tax.'] },
+    { id: 'gold', g: 'money', ic: 'gem', ar: ['حاسبة الذهب', 'سعر الجرام بالعيارات وقيمة المصوغات.'], en: ['Gold', 'Gram prices by karat and the value of a piece.'] },
+    { id: 'install', g: 'money', ic: 'percent', ar: ['القسط الشهري', 'قرض أو تقسيط: القسط وإجمالي الفايدة.'], en: ['Installments', 'Loan or instalment plan: payment and total interest.'] },
+    { id: 'power', g: 'money', ic: 'bolt', ar: ['فاتورة الكهرباء', 'بالشرائح المصرية وخدمة العملاء.'], en: ['Electricity bill', 'Egyptian household tiers plus the service fee.'] },
+    { id: 'prayer', g: 'daily', ic: 'compass', ar: ['مواقيت الصلاة والقبلة', 'حساب محلي للمدينة، واتجاه القبلة.'], en: ['Prayer times & qibla', 'Local times for your city and the qibla bearing.'] },
+    { id: 'sizes', g: 'daily', ic: 'shirt', ar: ['مقاسات الهدوم والأحذية', 'أوروبي وأمريكي وبريطاني وسنتيمتر.'], en: ['Size converter', 'EU, US, UK and centimetres for clothes and shoes.'] },
+    { id: 'recipe', g: 'daily', ic: 'pot', ar: ['حاسبة الوصفة', 'نفس الأكلة لعدد أشخاص تاني.'], en: ['Recipe scaler', 'The same dish for a different number of people.'] },
+    { id: 'paint', g: 'daily', ic: 'roller', ar: ['حاسبة الدهان', 'كام لتر تكفي أوضة بمساحتها.'], en: ['Paint', 'How many litres a room needs.'] },
+    { id: 'qr', g: 'daily', ic: 'qr', ar: ['مولد QR', 'كود لأي لينك أو رقم، يتحفظ صورة.'], en: ['QR generator', 'A code for any link or number, saved as an image.'] },
+    { id: 'occasion', g: 'fun', ic: 'hourglass', ar: ['عدّاد مناسبة', 'كام يوم فاضل لرمضان أو العيد أو عيد ميلاد.'], en: ['Occasion countdown', 'Days left until Ramadan, Eid or a birthday.'] },
+    { id: 'zodiac', g: 'fun', ic: 'star', ar: ['البرج وصفاته', 'برجك من تاريخ الميلاد وكارت تتحفظ.'], en: ['Star sign', 'Your sign from your birth date, on a card to save.'] },
+    { id: 'wheel', g: 'fun', ic: 'wheel', ar: ['عجلة الحظ', 'أسماء تلف وتطلع واحد.'], en: ['Lucky wheel', 'Spin names and one comes out.'] },
+    { id: 'decorate', g: 'fun', ic: 'sparkle', ar: ['زخرفة النص', 'أشكال حلوة للاسم تنفع للستوري.'], en: ['Text decorator', 'Styled versions of your name for stories.'] },
+    { id: 'frame', g: 'fun', ic: 'frame', ar: ['إطار صورة', 'إطار وسطر على صورتك، وتحمّلها.'], en: ['Photo frame', 'A frame and a caption on your photo.'] },
+    { id: 'quiz', g: 'fun', ic: 'quiz', ar: ['اختبار سريع', '٨ أسئلة ونتيجة على مزاج.'], en: ['Quick quiz', 'Eight questions and a verdict.'] },
+    { id: 'since', g: 'fun', ic: 'heartClock', ar: ['عداد الذكرى', 'كام يوم من يوم ما اتعرفت على حد.'], en: ['Memory counter', 'How many days since you met someone.'] },
+    { id: 'game', g: 'fun', ic: 'board', ar: ['لعبة باللينك', 'إكس أو تتلعب مع صاحبك باللينك.'], en: ['Link game', 'Tic-tac-toe you play with a friend over a link.'] }
+  ];
+
+  function register() {
+    var money = { id: 'money', ar: 'فلوس', short: 'فلوس', en: 'Money', enShort: 'Money' };
+    var daily = { id: 'daily', ar: 'حاجات يومية', short: 'يومية', en: 'Everyday', enShort: 'Daily' };
+    if (!V5_GROUPS.some(function (g) { return g.id === 'money'; })) V5_GROUPS.splice(1, 0, money);
+    if (!V5_GROUPS.some(function (g) { return g.id === 'daily'; })) V5_GROUPS.splice(2, 0, daily);
+    Object.keys(ICONS).forEach(function (k) { if (!V5_SVG[k]) V5_SVG[k] = ICONS[k]; });
+    NEW_TOOLS.forEach(function (tool) {
+      if (!V5_TOOLS.some(function (x) { return x.id === tool.id; })) V5_TOOLS.push(tool);
+      if (WS.indexOf(tool.id) === -1) WS.push(tool.id);
+    });
+  }
+
+  function rerender() {
+    try { unFillUnits(); unRender(); } catch (_) {}
+    try { hjFill(); hjRender(); } catch (_) {}
+    try { dtRender(); } catch (_) {}
+    try { tfRender(); } catch (_) {}
+    try { spRender(); } catch (_) {}
+    try { zkRender(); } catch (_) {}
+    try { slRender(); } catch (_) {}
+    try { gdRender(); } catch (_) {}
+    try { inRender(); } catch (_) {}
+    try { pwRender(); } catch (_) {}
+    try { prRender(); } catch (_) {}
+    try { szRender(); } catch (_) {}
+    try { rcRender(); } catch (_) {}
+    try { ptRender(); } catch (_) {}
+    try { qrDraw(); } catch (_) {}
+    try { ocRender(); } catch (_) {}
+    try { zdRender(); } catch (_) {}
+    try { whDraw(); } catch (_) {}
+    try { dcRender(); } catch (_) {}
+    try { frDraw(); } catch (_) {}
+    try { qzRender(); } catch (_) {}
+    try { scRender(); } catch (_) {}
+    try { gmRender(); } catch (_) {}
+    try { anQuick(); } catch (_) {}
+  }
+
+  function init() {
+    register();
+    unBind(); hjBind(); dtBind(); tfBind(); spBind(); zkBind(); slBind(); gdBind();
+    inBind(); pwBind(); prBind(); szBind(); rcBind(); ptBind(); qrBind(); ocBind();
+    zdBind(); whBind(); dcBind(); frBind(); qzBind(); scBind(); gmBind(); anBind();
+    try { renderHome(); } catch (_) {}
+    var prevRelang = window.__shafraV5Relang;
+    window.__shafraV5Relang = function () {
+      if (typeof prevRelang === 'function') { try { prevRelang(); } catch (_) {} }
+      rerender();
+    };
+    var prevOnWs = window.__shafraV5OnWs;
+    window.__shafraV5OnWs = function (ws) {
+      if (typeof prevOnWs === 'function') { try { prevOnWs(ws); } catch (_) {} }
+      if (ws === 'game') gmRender();
+      if (ws === 'zodiac') zdRender();
+      if (ws === 'wheel') whDraw();
+      if (ws === 'qr') qrDraw();
+      if (ws === 'frame') frDraw();
+      if (ws === 'quiz') qzRender();
+    };
+    if (new URLSearchParams(location.search).get('g')) {
+      setTimeout(function () { try { switchWorkspace('game'); } catch (_) {} }, 0);
+    }
+  }
+
+  return {
+    init: init, rerender: rerender, register: register,
+    tafqeet: function (v, k) { var c = CURS[0]; CURS.forEach(function (x) { if (x.k === k) c = x; }); return tafqeet(v, c); },
+    arWords: arIntWords, hijriParts: hjParts, hijriToGreg: hjToGreg, prayerTimes: prayerTimes,
+    qibla: qiblaBearing, cities: CITIES, taxOf: taxOf, pwBill: pwBill, zodiacOf: zdSign,
+    setGame: function (s) { gmState = s; gmRender(); },
+    getGame: function () { return gmState; },
+    wheelWinner: whWinner,
+    qr: function (t) { try { return qrEncode(t); } catch (e) { return null; } },
+    str: function (k) { return S(k); }
+  };
+})();
+window.__shafraV6 = V6;
+
+
   /* boot */
   applyStatic();
   renderShortcuts();
@@ -8714,6 +11780,7 @@ body {
   initName();
   initCelebration();
   initTools();
+  V6.init();
   initV5();
   initPWA();
   loadHistory();
