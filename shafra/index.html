@@ -1256,6 +1256,48 @@ button { font-family: inherit; }
     .cel-bit { display: none; }
     .cel-card { transition: none; transform: translate(-50%, 0); }
   }
+  /* ---------- tools: age difference + ID vs birth date ---------- */
+  .tool-card .bday-note { margin: 0 0 12px; }
+  .tool-two { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (min-width: 720px) { .tool-two { grid-template-columns: 1fr 1fr; gap: 14px; } }
+  .tool-col { border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 2px; background: var(--surface-2); }
+  .tool-col-label { display: block; font-size: .7rem; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+  .tool-out { margin-top: 12px; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface-2); font-size: .86rem; line-height: 1.8; }
+  .tool-out .tool-big { display: block; font-size: 1rem; font-weight: 800; color: var(--ink); }
+  .tool-out .tool-dim { display: block; color: var(--muted); font-size: .78rem; margin-top: 3px; }
+  .tool-out.is-ok { border-color: rgba(46, 160, 110, .5); background: rgba(46, 160, 110, .09); }
+  .tool-out.is-bad { border-color: rgba(200, 70, 70, .5); background: rgba(200, 70, 70, .09); }
+
+  /* ---------- platforms promo ---------- */
+  .promo-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 780px) { .promo-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+  .promo-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+  .promo-card:hover, .promo-card:focus-visible { transform: translateY(-2px); border-color: var(--gold); box-shadow: var(--shadow-2); }
+  .promo-ico { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(135deg, rgba(240,192,64,.2), rgba(240,192,64,.06)); border: 1px solid rgba(240,192,64,.34); color: var(--gold); }
+  .promo-ico svg { width: 23px; height: 23px; }
+  .promo-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .promo-name { font-weight: 800; font-size: .95rem; }
+  .promo-line { font-size: .74rem; color: var(--muted); line-height: 1.55; }
+  .promo-go { flex: 0 0 auto; color: var(--muted); display: grid; place-items: center; }
+  .promo-go svg { width: 17px; height: 17px; }
+  .promo-card:hover .promo-go, .promo-card:focus-visible .promo-go { color: var(--gold); }
+  .promo-note { margin: 12px 2px 0; font-size: .72rem; color: var(--muted); line-height: 1.6; }
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .rail { gap: 2px; padding: 7px 6px; }
+    .rail .nav-btn { padding: 6px 4px; font-size: .58rem; }
+    .rail .nav-btn svg { width: 18px; height: 18px; }
+  }
+  @media (max-width: 430px) {
+    .dock .nav-btn { padding: 8px 1px; }
+    .dock .nav-btn svg { width: 19px; height: 19px; }
+    .dock .nav-btn[aria-selected="true"] span { display: none; }
+  }
+
+  /* ---------- celebration actions ---------- */
+  .cel-actions { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .cel-snd { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(240,192,64,.5); background: rgba(240,192,64,.16); color: #ffe9b0; cursor: pointer; }
+  .cel-snd svg { width: 18px; height: 18px; }
+  .cel-snd.is-off::after { content: ''; position: absolute; left: 9px; right: 9px; top: 50%; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(-45deg); }
 </style>
 </head>
 <body>
@@ -1266,7 +1308,12 @@ button { font-family: inherit; }
     <p class="cel-kicker" id="celKicker"></p>
     <h2 class="cel-title" id="celTitle"></h2>
     <p class="cel-sub" id="celSub"></p>
-    <button type="button" class="cel-close" id="celClose"></button>
+    <div class="cel-actions">
+      <button type="button" class="cel-close" id="celClose"></button>
+      <button type="button" class="cel-snd" id="celSnd" aria-pressed="true" aria-label="النغمة" data-ta="aria-label:cel.snd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -1335,6 +1382,14 @@ button { font-family: inherit; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/></svg>
     <span data-t="nav.birthday">عيد الميلاد</span>
   </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="tools" aria-selected="false" aria-label="أدوات" data-ta="aria-label:nav.tools">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h8.5M17.5 6h3M3.5 12h3.5M11.5 12h9M3.5 18h10.5M19 18h1.5"/><circle cx="14.6" cy="6" r="2.2"/><circle cx="9.2" cy="12" r="2.2"/><circle cx="16.2" cy="18" r="2.2"/></svg>
+    <span data-t="nav.tools">أدوات</span>
+  </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="platforms" aria-selected="false" aria-label="منصاتي" data-ta="aria-label:nav.platforms">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+    <span data-t="nav.platforms">منصاتي</span>
+  </button>
 </nav>
 
 <!-- ================= MOBILE DOCK ================= -->
@@ -1371,6 +1426,14 @@ button { font-family: inherit; }
   <button type="button" class="nav-btn" role="tab" data-ws="birthday" aria-selected="false" aria-label="عيد الميلاد" data-ta="aria-label:nav.birthday">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/></svg>
     <span data-t="nav.birthday">عيد الميلاد</span>
+  </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="tools" aria-selected="false" aria-label="أدوات" data-ta="aria-label:nav.tools">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h8.5M17.5 6h3M3.5 12h3.5M11.5 12h9M3.5 18h10.5M19 18h1.5"/><circle cx="14.6" cy="6" r="2.2"/><circle cx="9.2" cy="12" r="2.2"/><circle cx="16.2" cy="18" r="2.2"/></svg>
+    <span data-t="nav.tools">أدوات</span>
+  </button>
+  <button type="button" class="nav-btn" role="tab" data-ws="platforms" aria-selected="false" aria-label="منصاتي" data-ta="aria-label:nav.platforms">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+    <span data-t="nav.platforms">منصاتي</span>
   </button>
 </nav>
 
@@ -1945,6 +2008,106 @@ button { font-family: inherit; }
     </div>
   </section>
 
+
+  <!-- ================= 9. TOOLS ================= -->
+  <section id="ws-tools" class="hidden" aria-label="أدوات" data-ta="aria-label:nav.tools">
+    <div class="sec-head">
+      <div>
+        <h1 data-t="tools.title">أدوات</h1>
+        <p data-t="tools.sub">حسابات على التواريخ والأرقام، كلها جوّه متصفحك.</p>
+      </div>
+    </div>
+
+    <div class="card tool-card">
+      <div class="ctrl-label" data-t="tools.ageTitle">فرق العمر بين شخصين</div>
+      <div class="tool-two">
+        <div class="tool-col">
+          <span class="tool-col-label" data-t="tools.p1">التاريخ الأول</span>
+          <div class="field-row">
+            <div class="field"><label for="ageD1" data-t="bday.day">اليوم</label><select id="ageD1"></select></div>
+            <div class="field"><label for="ageM1" data-t="bday.month">الشهر</label><select id="ageM1"></select></div>
+          </div>
+          <div class="field"><label for="ageY1" data-t="bday.year">السنة (اختياري)</label><input type="text" id="ageY1" inputmode="numeric" maxlength="4" dir="ltr" placeholder="1998" /></div>
+        </div>
+        <div class="tool-col">
+          <span class="tool-col-label" data-t="tools.p2">التاريخ التاني</span>
+          <div class="field-row">
+            <div class="field"><label for="ageD2" data-t="bday.day">اليوم</label><select id="ageD2"></select></div>
+            <div class="field"><label for="ageM2" data-t="bday.month">الشهر</label><select id="ageM2"></select></div>
+          </div>
+          <div class="field"><label for="ageY2" data-t="bday.year">السنة (اختياري)</label><input type="text" id="ageY2" inputmode="numeric" maxlength="4" dir="ltr" placeholder="2005" /></div>
+        </div>
+      </div>
+      <div class="bday-actions"><button type="button" class="btn-primary" id="ageDiffBtn" data-t="tools.ageBtn">احسب الفرق</button></div>
+      <div id="ageDiffOut" class="tool-out hidden" aria-live="polite"></div>
+    </div>
+
+    <div class="card tool-card" style="margin-top: 12px;">
+      <div class="ctrl-label" data-t="tools.chkTitle">الرقم مقابل تاريخ ميلاد</div>
+      <p class="bday-note" data-t="tools.chkSub">اكتب الرقم القومي والتاريخ اللي متأكد منه، ونقولك يطابق ولا لأ.</p>
+      <div class="field">
+        <label for="chkId" data-t="tools.chkId">الرقم القومي</label>
+        <input type="text" id="chkId" class="bday-custom mono" inputmode="numeric" maxlength="14" dir="ltr" placeholder="0000 0000 0000 00" />
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="chkDay" data-t="bday.day">اليوم</label><select id="chkDay"></select></div>
+        <div class="field"><label for="chkMonth" data-t="bday.month">الشهر</label><select id="chkMonth"></select></div>
+      </div>
+      <div class="field"><label for="chkYear" data-t="bday.year">السنة (اختياري)</label><input type="text" id="chkYear" inputmode="numeric" maxlength="4" dir="ltr" placeholder="1998" /></div>
+      <div class="bday-actions"><button type="button" class="btn-primary" id="chkBtn" data-t="tools.chkBtn">قارن</button></div>
+      <div id="chkOut" class="tool-out hidden" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= 10. PLATFORMS ================= -->
+  <section id="ws-platforms" class="hidden" aria-label="منصاتي" data-ta="aria-label:nav.platforms">
+    <div class="sec-head">
+      <div>
+        <h1 data-t="promo.title">منصاتي</h1>
+        <p data-t="promo.sub">أربع منصات تعليمية عملتها بنفسي — كل واحدة بتفتح في تاب جديد.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <a class="promo-card" href="https://nudrusm3an.vercel.app" target="_blank" rel="noopener noreferrer">
+        <span class="promo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.6 8.4 12 12.8l9.4-4.4z"/><path d="M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4"/></svg></span>
+        <span class="promo-body">
+          <span class="promo-name">نُدرس معًا</span>
+          <span class="promo-line" data-t="promo.p1">منصة المعلم وطالب المعلم</span>
+        </span>
+        <span class="promo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M18.5 14v5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H11"/></svg></span>
+        <span class="sr-only" data-t="promo.open">افتح المنصة</span>
+      </a>
+      <a class="promo-card" href="https://awaelplus.vercel.app" target="_blank" rel="noopener noreferrer">
+        <span class="promo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.4"/><path d="M8.6 13.6 7 21l5-2.6L17 21l-1.6-7.4"/></svg></span>
+        <span class="promo-body">
+          <span class="promo-name">أوائل بلس</span>
+          <span class="promo-line" data-t="promo.p2">أدوات المعلم: سبورة، امتحانات، شهادات، ملازم</span>
+        </span>
+        <span class="promo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M18.5 14v5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H11"/></svg></span>
+        <span class="sr-only" data-t="promo.open">افتح المنصة</span>
+      </a>
+      <a class="promo-card" href="https://plusinmath.vercel.app" target="_blank" rel="noopener noreferrer">
+        <span class="promo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+        <span class="promo-body">
+          <span class="promo-name">بلس</span>
+          <span class="promo-line" data-t="promo.p3">منصة بلس للرياضيات</span>
+        </span>
+        <span class="promo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M18.5 14v5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H11"/></svg></span>
+        <span class="sr-only" data-t="promo.open">افتح المنصة</span>
+      </a>
+      <a class="promo-card" href="https://hesasemtyaz.vercel.app" target="_blank" rel="noopener noreferrer">
+        <span class="promo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.2 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.6l6-.9z"/></svg></span>
+        <span class="promo-body">
+          <span class="promo-name">حصص امتياز</span>
+          <span class="promo-line" data-t="promo.p4">أكاديمية لكل المواد</span>
+        </span>
+        <span class="promo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M18.5 14v5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H11"/></svg></span>
+        <span class="sr-only" data-t="promo.open">افتح المنصة</span>
+      </a>
+    </div>
+    <p class="promo-note" data-t="promo.note">المنصات بتفتح في تاب جديد، وشفرة مش بتبعت ليها أي بيانات.</p>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -2121,6 +2284,29 @@ button { font-family: inherit; }
 
     'nav.services': ['خدمات', 'Services'],
     'nav.birthday': ['عيد الميلاد', 'Birthday'],
+    'nav.tools': ['أدوات', 'Tools'],
+    'nav.platforms': ['منصاتي', 'My platforms'],
+
+    'tools.title': ['أدوات', 'Tools'],
+    'tools.sub': ['حسابات على التواريخ والأرقام، كلها جوّه متصفحك.', 'Date and number utilities, all inside your browser.'],
+    'tools.ageTitle': ['فرق العمر بين شخصين', 'Age difference between two people'],
+    'tools.p1': ['التاريخ الأول', 'First date'],
+    'tools.p2': ['التاريخ التاني', 'Second date'],
+    'tools.ageBtn': ['احسب الفرق', 'Calculate'],
+    'tools.chkTitle': ['الرقم مقابل تاريخ ميلاد', 'Check an ID against a birth date'],
+    'tools.chkSub': ['اكتب الرقم القومي والتاريخ اللي متأكد منه، ونقولك يطابق ولا لأ.', 'Enter an ID and the birth date you know, and we will tell you if they match.'],
+    'tools.chkId': ['الرقم القومي', 'National ID'],
+    'tools.chkBtn': ['قارن', 'Compare'],
+    'promo.title': ['منصاتي', 'My platforms'],
+    'promo.sub': ['أربع منصات تعليمية عملتها بنفسي — كل واحدة بتفتح في تاب جديد.', 'Four learning platforms I built — each one opens in a new tab.'],
+    'promo.p1': ['منصة المعلم وطالب المعلم', 'A platform for teachers and their students'],
+    'promo.p2': ['أدوات المعلم: سبورة، امتحانات، شهادات، ملازم', 'Teacher tools: whiteboard, exams, certificates, worksheets'],
+    'promo.p3': ['منصة بلس للرياضيات', 'Plus, the maths platform'],
+    'promo.p4': ['أكاديمية لكل المواد', 'An academy for every subject'],
+    'promo.open': ['افتح المنصة', 'Open the platform'],
+    'promo.note': ['المنصات بتفتح في تاب جديد، وشفرة مش بتبعت ليها أي بيانات.', 'The platforms open in a new tab. Shifra sends them nothing.'],
+    'cel.snd': ['النغمة', 'Sound'],
+
     'name.ph': ['اسمك (اختياري) — بيظهر في التحليل وفي كارت عيد الميلاد', 'Your name (optional) — shown in the analysis and on the birthday card'],
     'name.aria': ['اسمك', 'Your name'],
     'bday.namePh': ['اسمك على الكارت (اختياري)', 'Your name on the card (optional)'],
@@ -2616,7 +2802,7 @@ button { font-family: inherit; }
   /* ------------------------------------------------------------------ */
   /* 6. WORKSPACE NAVIGATION (glass rail + mobile dock)                   */
   /* ------------------------------------------------------------------ */
-  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide', 'services', 'birthday'];
+  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide', 'services', 'birthday', 'tools', 'platforms'];
 
   function moveIndicator(navId, indId) {
     var nav = document.getElementById(navId);
@@ -2675,6 +2861,7 @@ button { font-family: inherit; }
     if (ws === 'services') renderServices();
     if (ws === 'birthday') bdayRender();
     if (ws === 'builder') initBuilder();
+    if (ws === 'tools') toolsRender();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -4767,6 +4954,9 @@ button { font-family: inherit; }
     /* optional photo badge (top-inline-start) */
     photoDraw(ctx);
 
+    /* QR to the app */
+    qrDraw(ctx, PHOTO.img ? 272 : 72, 28, 200, QR_URL);
+
     /* name + phrase */
     var phrase = bdayPhraseText();
     var nameLine = state.userName ? t('يا ' + state.userName, 'Dear ' + state.userName) : '';
@@ -5083,6 +5273,9 @@ button { font-family: inherit; }
     ctx.fillText(t('كارت معايدة', 'A greeting card'), W - 72, 158);
 
     photoDraw(ctx);
+
+    /* QR to the app */
+    qrDraw(ctx, PHOTO.img ? 272 : 72, 28, 200, QR_URL);
 
     ctx.strokeStyle = 'rgba(240,192,64,0.55)';
     ctx.lineWidth = 4;
@@ -5913,6 +6106,7 @@ button { font-family: inherit; }
     renderMsChips();
     memRender();
     drawOtherCard();
+    toolsRender();
     requestAnimationFrame(syncIndicators);
   }
 
@@ -5944,10 +6138,275 @@ button { font-family: inherit; }
 
 
   /* ------------------------------------------------------------------ */
+  /* 25b. QR ENCODER (byte mode, versions 1..6, EC level M)               */
+  /* ------------------------------------------------------------------ */
+  var QR_URL = 'https://nudrusm3an.vercel.app/shafra/';
+  var qrGF = (function () {
+    var exp = new Array(512), log = new Array(256), x = 1, i, j;
+    for (i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (j = 255; j < 512; j++) exp[j] = exp[j - 255];
+    return { exp: exp, log: log };
+  })();
+
+  function qrMul(a, b) { return (a === 0 || b === 0) ? 0 : qrGF.exp[qrGF.log[a] + qrGF.log[b]]; }
+
+  function qrGenPoly(deg) {
+    var poly = [1], i, j;
+    for (i = 0; i < deg; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      for (j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= qrMul(poly[j], qrGF.exp[i]); }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function qrRS(data, ecLen) {
+    var gen = qrGenPoly(ecLen), res = new Array(ecLen).fill(0), i, j;
+    for (i = 0; i < data.length; i++) {
+      var factor = data[i] ^ res[0];
+      res.shift(); res.push(0);
+      if (factor !== 0) for (j = 0; j < ecLen; j++) res[j] ^= qrMul(gen[j + 1], factor);
+    }
+    return res;
+  }
+
+  var QR_SPEC = {
+    1: { ec: 10, blocks: 1, data: 16 },
+    2: { ec: 16, blocks: 1, data: 28 },
+    3: { ec: 26, blocks: 1, data: 44 },
+    4: { ec: 18, blocks: 2, data: 32 },
+    5: { ec: 24, blocks: 2, data: 43 },
+    6: { ec: 16, blocks: 4, data: 27 }
+  };
+  var QR_ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
+
+  function qrBytes(str) {
+    var out = [], sv = String(str), i, c;
+    for (i = 0; i < sv.length; i++) {
+      c = sv.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function qrEncode(text) {
+    var bytes = qrBytes(text), ver = 0, v, i, k;
+    for (v = 1; v <= 6; v++) { if (bytes.length + 2 <= QR_SPEC[v].blocks * QR_SPEC[v].data) { ver = v; break; } }
+    if (!ver) return null;
+    var spec = QR_SPEC[ver], cap = spec.blocks * spec.data, bits = [];
+    var push = function (val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); };
+    push(4, 4); push(bytes.length, 8);
+    for (i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var capBits = cap * 8;
+    for (i = 0; i < 4 && bits.length < capBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var dataBytes = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var byteVal = 0;
+      for (k = 0; k < 8; k++) byteVal = (byteVal << 1) | bits[i + k];
+      dataBytes.push(byteVal);
+    }
+    var pad = [0xec, 0x11], p = 0;
+    while (dataBytes.length < cap) dataBytes.push(pad[p++ % 2]);
+
+    var blocks = [], ecs = [], off = 0, j;
+    for (i = 0; i < spec.blocks; i++) {
+      var blk = dataBytes.slice(off, off + spec.data);
+      off += spec.data;
+      blocks.push(blk);
+      ecs.push(qrRS(blk, spec.ec));
+    }
+    var stream = [];
+    for (i = 0; i < spec.data; i++) for (j = 0; j < blocks.length; j++) stream.push(blocks[j][i]);
+    for (i = 0; i < spec.ec; i++) for (j = 0; j < ecs.length; j++) stream.push(ecs[j][i]);
+
+    var size = 17 + 4 * ver, m = [], res = [];
+    for (i = 0; i < size; i++) { m.push(new Array(size).fill(0)); res.push(new Array(size).fill(false)); }
+    var put = function (r, c, val) { m[r][c] = val ? 1 : 0; res[r][c] = true; };
+    var finder = function (r0, c0) {
+      for (var r = -1; r <= 7; r++) for (var c = -1; c <= 7; c++) {
+        var rr = r0 + r, cc = c0 + c;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        var on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                 (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                 (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+        put(rr, cc, on);
+      }
+    };
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    for (i = 8; i < size - 8; i++) { put(6, i, i % 2 === 0); put(i, 6, i % 2 === 0); }
+    var al = QR_ALIGN[ver];
+    for (i = 0; i < al.length; i++) for (var jj = 0; jj < al.length; jj++) {
+      var ar = al[i], ac = al[jj];
+      if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+      for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+        put(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      }
+    }
+    put(size - 8, 8, 1);
+    for (i = 0; i < 9; i++) { if (!res[8][i]) put(8, i, 0); if (!res[i][8]) put(i, 8, 0); }
+    for (i = 0; i < 8; i++) { if (!res[8][size - 1 - i]) put(8, size - 1 - i, 0); if (!res[size - 1 - i][8]) put(size - 1 - i, 8, 0); }
+
+    var masks = [
+      function (r, c) { return (r + c) % 2 === 0; },
+      function (r, c) { return r % 2 === 0; },
+      function (r, c) { return c % 3 === 0; },
+      function (r, c) { return (r + c) % 3 === 0; },
+      function (r, c) { return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; },
+      function (r, c) { return ((r * c) % 2) + ((r * c) % 3) === 0; },
+      function (r, c) { return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0; },
+      function (r, c) { return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0; }
+    ];
+
+    var build = function (maskIdx) {
+      var g = m.map(function (row) { return row.slice(); });
+      var used = res.map(function (row) { return row.slice(); });
+      var inc = -1, row = size - 1, bitIndex = 7, byteIndex = 0;
+      for (var col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (;;) {
+          for (var c2 = 0; c2 < 2; c2++) {
+            if (!used[row][col - c2]) {
+              var dark = byteIndex < stream.length ? (((stream[byteIndex] >>> bitIndex) & 1) === 1) : false;
+              if (masks[maskIdx](row, col - c2)) dark = !dark;
+              g[row][col - c2] = dark ? 1 : 0;
+              used[row][col - c2] = true;
+              bitIndex--;
+              if (bitIndex === -1) { byteIndex++; bitIndex = 7; }
+            }
+          }
+          row += inc;
+          if (row < 0 || row >= size) { row -= inc; inc = -inc; break; }
+        }
+      }
+      var fmt = maskIdx, d = fmt << 10, gp = 0x537, kk;
+      for (kk = 4; kk >= 0; kk--) if (d & (1 << (kk + 10))) d ^= gp << kk;
+      var fbits = ((fmt << 10) | d) ^ 0x5412;
+      for (kk = 0; kk < 15; kk++) {
+        var bit = (fbits >> kk) & 1;
+        if (kk < 6) g[kk][8] = bit;
+        else if (kk < 8) g[kk + 1][8] = bit;
+        else g[size - 15 + kk][8] = bit;
+      }
+      for (kk = 0; kk < 15; kk++) {
+        var bit2 = (fbits >> kk) & 1;
+        if (kk < 8) g[8][size - 1 - kk] = bit2;
+        else if (kk < 9) g[8][15 - kk] = bit2;
+        else g[8][15 - kk - 1] = bit2;
+      }
+      g[size - 8][8] = 1;
+      return g;
+    };
+
+    var penalty = function (g) {
+      var score = 0, r, c, run, dark = 0;
+      for (r = 0; r < size; r++) {
+        run = 1;
+        for (c = 1; c < size; c++) {
+          if (g[r][c] === g[r][c - 1]) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; }
+          else run = 1;
+        }
+      }
+      for (c = 0; c < size; c++) {
+        run = 1;
+        for (r = 1; r < size; r++) {
+          if (g[r][c] === g[r - 1][c]) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; }
+          else run = 1;
+        }
+      }
+      for (r = 0; r < size - 1; r++) for (c = 0; c < size - 1; c++) {
+        var v0 = g[r][c];
+        if (v0 === g[r][c + 1] && v0 === g[r + 1][c] && v0 === g[r + 1][c + 1]) score += 3;
+      }
+      var p1 = '10111010000', p2 = '00001011101';
+      for (r = 0; r < size; r++) {
+        var rowStr = g[r].join(''), colStr = '';
+        for (c = 0; c < size; c++) { colStr += g[c][r]; dark += g[r][c]; }
+        for (c = 0; c <= size - 11; c++) {
+          if (rowStr.substr(c, 11) === p1 || rowStr.substr(c, 11) === p2) score += 40;
+          if (colStr.substr(c, 11) === p1 || colStr.substr(c, 11) === p2) score += 40;
+        }
+      }
+      score += Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5) * 10;
+      return score;
+    };
+
+    var best = null, bestScore = Infinity;
+    for (i = 0; i < 8; i++) {
+      var cand = build(i), sc = penalty(cand);
+      if (sc < bestScore) { bestScore = sc; best = cand; }
+    }
+    return { size: size, version: ver, modules: best };
+  }
+
+  function qrDraw(ctx, x, y, px, text) {
+    var qr = null;
+    try { qr = qrEncode(text); } catch (_) { qr = null; }
+    if (!qr) return false;
+    var pad = Math.round(px * 0.06);
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, x - pad, y - pad, px + pad * 2, px + pad * 2, Math.round(px * 0.08));
+    ctx.fill();
+    var ms = px / qr.size;
+    ctx.fillStyle = '#0b1530';
+    for (var r = 0; r < qr.size; r++) {
+      for (var c = 0; c < qr.size; c++) {
+        if (!qr.modules[r][c]) continue;
+        ctx.fillRect(Math.floor(x + c * ms), Math.floor(y + r * ms), Math.ceil(ms) + 1, Math.ceil(ms) + 1);
+      }
+    }
+    ctx.restore();
+    return true;
+  }
+
+  /* ------------------------------------------------------------------ */
   /* 26. BIRTHDAY CELEBRATION (screen only · today only · session only)  */
   /* ------------------------------------------------------------------ */
   var celSeen = {};
   var celTimer = 0;
+  var celSoundOn = true, celAC = null, celNodes = [];
+  var CEL_NOTES = [
+    [392.00, 0.75], [392.00, 0.25], [440.00, 1], [392.00, 1], [523.25, 1], [493.88, 2],
+    [392.00, 0.75], [392.00, 0.25], [440.00, 1], [392.00, 1], [587.33, 1], [523.25, 2],
+    [392.00, 0.75], [392.00, 0.25], [783.99, 1], [659.25, 1], [523.25, 1], [493.88, 1], [440.00, 2],
+    [698.46, 0.75], [698.46, 0.25], [659.25, 1], [523.25, 1], [587.33, 1], [523.25, 2]
+  ];
+
+  function celTuneStop() {
+    celNodes.forEach(function (n) { try { n.stop(); } catch (_) {} });
+    celNodes = [];
+  }
+
+  function celTunePlay() {
+    if (!celSoundOn) return false;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      if (!celAC) celAC = new AC();
+      if (celAC.state === 'suspended') { try { celAC.resume(); } catch (_) {} }
+      celTuneStop();
+      var beat = 0.28, at = celAC.currentTime + 0.12;
+      CEL_NOTES.forEach(function (n) {
+        var dur = n[1] * beat;
+        var osc = celAC.createOscillator(), gain = celAC.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = n[0];
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(0.14, at + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(0.06, dur * 0.9));
+        osc.connect(gain);
+        gain.connect(celAC.destination);
+        osc.start(at);
+        osc.stop(at + dur);
+        celNodes.push(osc);
+        at += dur;
+      });
+      return true;
+    } catch (_) { return false; }
+  }
 
   function celToday(d, m) {
     var now = new Date();
@@ -5982,6 +6441,7 @@ button { font-family: inherit; }
   function celHide() {
     var el = document.getElementById('cel');
     if (!el) return;
+    celTuneStop();
     el.classList.remove('on');
     el.setAttribute('aria-hidden', 'true');
     if (celTimer) { clearTimeout(celTimer); celTimer = 0; }
@@ -6012,6 +6472,7 @@ button { font-family: inherit; }
     el.setAttribute('aria-hidden', 'false');
     if (celTimer) clearTimeout(celTimer);
     celTimer = setTimeout(celHide, 9500);
+    celTunePlay();
     return true;
   }
 
@@ -6037,8 +6498,145 @@ button { font-family: inherit; }
     var el = document.getElementById('cel');
     var close = document.getElementById('celClose');
     if (close) close.addEventListener('click', celHide);
-    if (el) el.addEventListener('click', function (e) { if (e.target === el || e.target.id === 'celSky') celHide(); });
+    if (el) el.addEventListener('click', function (e) {
+      if (celAC && celAC.state === 'suspended') { try { celAC.resume(); } catch (_) {} }
+      if (e.target === el || e.target.id === 'celSky') celHide();
+    });
+    var snd = document.getElementById('celSnd');
+    if (snd) snd.addEventListener('click', function () {
+      celSoundOn = !celSoundOn;
+      snd.setAttribute('aria-pressed', String(celSoundOn));
+      snd.classList.toggle('is-off', !celSoundOn);
+      if (celSoundOn) celTunePlay(); else celTuneStop();
+    });
     setTimeout(function () { celMine(0); }, 500);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 27. TOOLS (age difference, ID vs birth date)                         */
+  /* ------------------------------------------------------------------ */
+  var toolsReady = false;
+
+  function toolDate(dayId, monId, yearId) {
+    var dEl = document.getElementById(dayId), mEl = document.getElementById(monId), yEl = document.getElementById(yearId);
+    var d = dEl ? Number(dEl.value) : 0;
+    var m = mEl ? Number(mEl.value) : 0;
+    var yRaw = yEl ? String(yEl.value || '').replace(/[^0-9\u0660-\u0669]/g, '') : '';
+    var y = yRaw ? Number(toWestern(yRaw)) : null;
+    if (y && (y < 1900 || y > 2100)) y = null;
+    return { d: d, m: m, y: y };
+  }
+
+  function toolsFill() {
+    [['ageD1', 'ageM1'], ['ageD2', 'ageM2'], ['chkDay', 'chkMonth']].forEach(function (p) {
+      var ds = document.getElementById(p[0]), ms = document.getElementById(p[1]);
+      if (!ds || !ms) return;
+      var dv = Number(ds.value) || 1, mv = Number(ms.value) || 1;
+      fillDayMonth(p[0], p[1], dv, mv);
+    });
+  }
+
+  function ageDiffRun() {
+    var out = document.getElementById('ageDiffOut');
+    if (!out) return;
+    var a = toolDate('ageD1', 'ageM1', 'ageY1'), b = toolDate('ageD2', 'ageM2', 'ageY2');
+    out.classList.remove('hidden');
+    if (!a.d || !a.m || !a.y || !b.d || !b.m || !b.y) {
+      out.className = 'tool-out is-bad';
+      out.innerHTML = '<span class="tool-big">' + t('اكتب التاريخين كاملين (يوم وشهر وسنة)', 'Enter both dates in full (day, month, year)') + '</span>';
+      return;
+    }
+    var ua = Date.UTC(a.y, a.m - 1, a.d), ub = Date.UTC(b.y, b.m - 1, b.d);
+    var days = Math.round(Math.abs(ub - ua) / 86400000);
+    if (days === 0) {
+      out.className = 'tool-out is-ok';
+      out.innerHTML = '<span class="tool-big">' + t('نفس اليوم بالظبط', 'Exactly the same day') + '</span>' +
+        '<span class="tool-dim">' + t('التاريخين متطابقين.', 'The two dates are identical.') + '</span>';
+      return;
+    }
+    var firstOlder = ua < ub;
+    var older = firstOlder ? a : b, younger = firstOlder ? b : a;
+    var y = younger.y - older.y, mo = younger.m - older.m, dd = younger.d - older.d;
+    if (dd < 0) { mo--; dd += new Date(Date.UTC(younger.y, younger.m - 1, 0)).getUTCDate(); }
+    if (mo < 0) { mo += 12; y--; }
+    var bits = [];
+    if (y) bits.push(t(y + ' سنة', y + (y === 1 ? ' year' : ' years')));
+    if (mo) bits.push(t(mo + ' شهر', mo + (mo === 1 ? ' month' : ' months')));
+    if (dd || (!y && !mo)) bits.push(t(dd + ' يوم', dd + (dd === 1 ? ' day' : ' days')));
+    var line = t((firstOlder ? 'التاريخ الأول' : 'التاريخ الثاني') + ' أقدم بـ ',
+                 (firstOlder ? 'The first date' : 'The second date') + ' is older by ') + bits.join(t(' و ', ' and '));
+    out.className = 'tool-out';
+    out.innerHTML = '<span class="tool-big">' + xmlEsc(line) + '</span>' +
+      '<span class="tool-dim">' + xmlEsc(t('بالنهار: ' + days + ' يوم', 'In days: ' + days)) + '</span>';
+  }
+
+  function chkRun() {
+    var out = document.getElementById('chkOut'), el = document.getElementById('chkId');
+    if (!out || !el) return;
+    out.classList.remove('hidden');
+    var raw = toWestern(String(el.value || '').replace(/[^0-9\u0660-\u0669]/g, ''));
+    if (raw.length !== 14) {
+      out.className = 'tool-out is-bad';
+      out.innerHTML = '<span class="tool-big">' + t('الرقم لازم 14 رقم', 'The ID must be 14 digits') + '</span>';
+      return;
+    }
+    var p = parseId(raw);
+    if (!p || !p.dateValid || !p.birthDate) {
+      out.className = 'tool-out is-bad';
+      out.innerHTML = '<span class="tool-big">' + t('الرقم مش حامل تاريخ ميلاد صحيح', 'The ID does not carry a valid birth date') + '</span>' +
+        (p && p.errors && p.errors[0] ? '<span class="tool-dim">' + xmlEsc(p.errors[0]) + '</span>' : '');
+      return;
+    }
+    var c = toolDate('chkDay', 'chkMonth', 'chkYear');
+    if (!c.d || !c.m) {
+      out.className = 'tool-out is-bad';
+      out.innerHTML = '<span class="tool-big">' + t('اختار اليوم والشهر', 'Pick a day and a month') + '</span>';
+      return;
+    }
+    var months = bdayMonthNames();
+    var userDate = c.d + ' ' + months[c.m - 1] + (c.y ? ' ' + c.y : '');
+    var sameDay = c.d === p.dd && c.m === p.mm;
+    var sameYear = !c.y || c.y === p.fullYear;
+    if (sameDay && sameYear) {
+      out.className = 'tool-out is-ok';
+      out.innerHTML = '<span class="tool-big">' + t('مطابق ✓', 'Match ✓') + '</span>' +
+        '<span class="tool-dim">' + xmlEsc(t('الرقم بيقول ' + p.gregText + (c.y ? '.' : ' (قارنّا اليوم والشهر بس).'),
+          'The ID says ' + p.gregText + (c.y ? '.' : ' (day and month compared only).'))) + '</span>';
+      return;
+    }
+    var refYear = c.y || p.fullYear;
+    var apart = Math.round(Math.abs(Date.UTC(p.fullYear, p.mm - 1, p.dd) - Date.UTC(refYear, c.m - 1, c.d)) / 86400000);
+    out.className = 'tool-out is-bad';
+    out.innerHTML = '<span class="tool-big">' + t('مش مطابق ✗', 'No match ✗') + '</span>' +
+      '<span class="tool-dim">' + xmlEsc(t('الرقم بيقول ' + p.gregText + '، وانت كتبت ' + userDate + '.',
+        'The ID says ' + p.gregText + ', you entered ' + userDate + '.')) +
+      (apart ? ' ' + xmlEsc(t('فرق ' + apart + ' يوم.', apart + ' days apart.')) : '') + '</span>';
+  }
+
+  function toolsRender() {
+    toolsFill();
+    var ao = document.getElementById('ageDiffOut');
+    if (ao && !ao.classList.contains('hidden')) ageDiffRun();
+    var co = document.getElementById('chkOut');
+    if (co && !co.classList.contains('hidden')) chkRun();
+  }
+
+  function initTools() {
+    if (toolsReady) return;
+    toolsReady = true;
+    toolsFill();
+    var btn = document.getElementById('ageDiffBtn');
+    if (btn) btn.addEventListener('click', ageDiffRun);
+    var cb = document.getElementById('chkBtn');
+    if (cb) cb.addEventListener('click', chkRun);
+    var idEl = document.getElementById('chkId');
+    if (idEl) {
+      idEl.addEventListener('input', function () {
+        var clean = toWestern(idEl.value.replace(/[^0-9\u0660-\u0669]/g, '')).slice(0, 14);
+        if (clean !== idEl.value) idEl.value = clean;
+      });
+      idEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') chkRun(); });
+    }
   }
 
   /* boot */
@@ -6057,6 +6655,7 @@ button { font-family: inherit; }
   initMemories();
   initName();
   initCelebration();
+  initTools();
   loadHistory();
   renderHistory();
   buildCompSlot('compColA', 'a', S('cmp.tabA'), '0000 0000 0000 00');
