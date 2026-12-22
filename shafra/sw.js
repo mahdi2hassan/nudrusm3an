@@ -1,5 +1,5 @@
 /* شفرة — service worker (offline cache, one page, no network deps) */
-var CACHE = 'shafra-v7-1';
+var CACHE = 'shafra-v8-0';
 var ASSETS = ['./'];
 
 self.addEventListener('install', function (e) {

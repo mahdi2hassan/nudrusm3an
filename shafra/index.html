@@ -1303,6 +1303,632 @@ button { font-family: inherit; }
   .cel-snd { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(240,192,64,.5); background: rgba(240,192,64,.16); color: #ffe9b0; cursor: pointer; }
   .cel-snd svg { width: 18px; height: 18px; }
   .cel-snd.is-off::after { content: ''; position: absolute; left: 9px; right: 9px; top: 50%; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(-45deg); }
+
+/* ---- v5 + v6 layers ---- */
+
+/* ==========================================================================
+   v5 — restructure + redesign layer
+   New shell pieces (home, palette, tool cards) and the three new tools.
+   Everything here builds on the existing tokens; nothing existing is removed.
+   ========================================================================== */
+
+/* ---------- page backdrop ---------- */
+body {
+  background-image:
+    radial-gradient(720px 420px at 100% -6%, rgba(212, 168, 58, .10), transparent 62%),
+    radial-gradient(620px 380px at 0% 4%, rgba(26, 50, 112, .07), transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(720px 420px at 100% -6%, rgba(240, 192, 64, .10), transparent 62%),
+    radial-gradient(620px 380px at 0% 4%, rgba(58, 110, 196, .16), transparent 60%);
+}
+
+/* ---------- rail: room for the tool palette button ---------- */
+.rail { max-height: calc(100vh - 34px); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail .nav-btn { flex: 0 0 auto; }
+.rail-sep { display: block; height: 1px; margin: 3px 6px; background: var(--line); flex: 0 0 auto; }
+.rail-more { color: var(--accent-text); }
+.rail-more svg { opacity: .9; }
+
+/* ---------- section kicker ---------- */
+.sec-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .64rem; font-weight: 800; letter-spacing: .06em;
+  color: var(--gold-deep); text-transform: none; margin-bottom: 4px;
+}
+[data-theme="dark"] .sec-kicker { color: var(--gold); }
+.sec-kicker::before {
+  content: ''; width: 14px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-2), var(--gold));
+}
+
+/* ============================ HOME ============================ */
+.v5-hero {
+  position: relative; overflow: hidden;
+  border-radius: 26px;
+  padding: clamp(18px, 3vw, 34px);
+  background:
+    radial-gradient(600px 300px at 88% -20%, rgba(240, 192, 64, .28), transparent 62%),
+    radial-gradient(520px 320px at 8% 120%, rgba(58, 110, 196, .34), transparent 64%),
+    linear-gradient(150deg, #1a2c58, #0b1530 78%);
+  border: 1px solid rgba(240, 192, 64, .24);
+  box-shadow: var(--shadow-3);
+  color: #fff;
+  margin-top: clamp(12px, 2vw, 20px);
+}
+.v5-hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 30% 20%, #000 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 30% 20%, #000 10%, transparent 72%);
+}
+.v5-hero-in { position: relative; z-index: 1; max-width: 780px; }
+.v5-kicker {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(240, 192, 64, .14);
+  border: 1px solid rgba(240, 192, 64, .42);
+  color: #ffe9b0; font-size: .68rem; font-weight: 800;
+}
+.v5-kicker svg { width: 13px; height: 13px; }
+.v5-hero h1 {
+  margin: 12px 0 7px;
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+  font-weight: 900; line-height: 1.22; color: #fff;
+}
+.v5-hero h1 b {
+  background: linear-gradient(120deg, var(--gold-3), var(--gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 900;
+}
+.v5-hero p { margin: 0; color: rgba(255, 255, 255, .72); font-size: clamp(.83rem, 1.5vw, .95rem); max-width: 60ch; line-height: 1.75; }
+
+.v5-quick {
+  margin-top: clamp(14px, 2.4vw, 20px);
+  display: flex; flex-direction: column; gap: 9px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 18px; padding: 11px;
+  backdrop-filter: blur(8px);
+}
+.v5-quick-row { display: flex; gap: 8px; align-items: center; }
+.v5-quick-input {
+  flex: 1 1 auto; min-width: 0;
+  padding: 13px 14px; border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(6, 12, 26, .55);
+  color: #fff; font-family: var(--font-mono);
+  font-size: 1.02rem; letter-spacing: .12em; text-align: center;
+}
+.v5-quick-input::placeholder { color: rgba(255, 255, 255, .34); letter-spacing: .08em; }
+.v5-quick-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 192, 64, .18); }
+.v5-quick .btn-primary { padding: 13px 20px; border-radius: 13px; white-space: nowrap; }
+.v5-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.v5-chip {
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .05);
+  color: rgba(255, 255, 255, .82);
+  border-radius: 999px; padding: 6px 12px;
+  font-family: inherit; font-size: .72rem; font-weight: 700; cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.v5-chip:hover { background: rgba(240, 192, 64, .18); border-color: rgba(240, 192, 64, .5); color: #ffe9b0; }
+.v5-stats { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; }
+.v5-stat { display: flex; align-items: baseline; gap: 6px; color: rgba(255, 255, 255, .66); font-size: .72rem; font-weight: 700; }
+.v5-stat b { font-size: 1.05rem; color: #fff; font-weight: 900; }
+
+/* ---------- grouped tool grid ---------- */
+.v5-group { margin-top: clamp(18px, 3vw, 28px); }
+.v5-group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+.v5-group-head h2 { margin: 0; font-size: .95rem; font-weight: 900; color: var(--ink); white-space: nowrap; }
+.v5-group-head span { font-size: .7rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.v5-group-head::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line); }
+.v5-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 10px; }
+
+.v5-card {
+  position: relative; display: flex; align-items: flex-start; gap: 11px;
+  padding: 13px; border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: inherit; font-family: inherit; text-align: start;
+  cursor: pointer; width: 100%;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.v5-card:hover { transform: translateY(-2px); border-color: var(--accent-border); box-shadow: var(--shadow-2); }
+.v5-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.v5-card-ico {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+}
+[data-theme="dark"] .v5-card-ico { color: var(--gold); }
+.v5-card-ico svg { width: 20px; height: 20px; }
+.v5-card-body { min-width: 0; }
+.v5-card-name { display: block; font-size: .86rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.v5-card-desc {
+  display: block; margin-top: 3px; font-size: .73rem; line-height: 1.55; color: var(--muted);
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.v5-card-badge {
+  position: absolute; inset-inline-end: 11px; top: 11px;
+  font-size: .58rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a0d00;
+}
+
+/* ============================ PALETTE SHEET ============================ */
+.palette {
+  position: fixed; inset: 0; z-index: 95;
+  display: grid; place-items: center;
+  padding: 14px;
+  background: rgba(4, 8, 18, .58);
+  backdrop-filter: blur(7px) saturate(120%);
+  -webkit-backdrop-filter: blur(7px) saturate(120%);
+  opacity: 0; visibility: hidden;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.palette.is-open { opacity: 1; visibility: visible; }
+.palette-sheet {
+  width: min(720px, 100%); max-height: min(86vh, 760px); overflow: auto;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 70px -30px rgba(6, 12, 26, .7);
+  padding: 16px;
+  transform: translateY(14px) scale(.985);
+  transition: transform .24s cubic-bezier(.32, .8, .28, 1);
+}
+.palette.is-open .palette-sheet { transform: none; }
+.palette-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.palette-kicker { margin: 0; font-size: .64rem; font-weight: 800; color: var(--gold-deep); }
+[data-theme="dark"] .palette-kicker { color: var(--gold); }
+.palette-head h2 { margin: 1px 0 0; font-size: 1.1rem; font-weight: 900; color: var(--ink); }
+.palette-close {
+  width: 36px; height: 36px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink);
+  font-size: .95rem; line-height: 1; display: grid; place-items: center;
+}
+.palette-close:hover { border-color: var(--gold); }
+.palette-body .v5-group:first-child { margin-top: 8px; }
+
+/* ============================ SHARED FORM BITS ============================ */
+.v5-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.v5-field > label { font-size: .72rem; font-weight: 800; color: var(--ink-2); }
+.v5-input, .v5-select, .v5-textarea {
+  width: 100%; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink);
+  font-family: inherit; font-size: .86rem;
+}
+.v5-input:focus, .v5-select:focus, .v5-textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--accent-soft); }
+.v5-input.mono, .v5-textarea.mono { font-family: var(--font-mono); letter-spacing: .06em; }
+.v5-textarea { min-height: 148px; resize: vertical; line-height: 1.9; }
+.v5-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.v5-hint { font-size: .72rem; color: var(--muted); line-height: 1.6; }
+.v5-seg { display: inline-flex; padding: 3px; gap: 3px; border-radius: 12px; background: var(--surface-3); border: 1px solid var(--line); flex-wrap: wrap; }
+.v5-seg button {
+  border: 0; background: transparent; color: var(--ink-2);
+  font-family: inherit; font-size: .74rem; font-weight: 800;
+  padding: 7px 11px; border-radius: 9px; cursor: pointer;
+}
+.v5-seg button[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a0d00; box-shadow: var(--gold-glow); }
+.v5-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.v5-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px; }
+.v5-split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 880px) { .v5-grid-2, .v5-split { grid-template-columns: minmax(0, 1fr); } }
+
+.v5-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: clamp(13px, 1.8vw, 18px); }
+.v5-panel + .v5-panel { margin-top: 12px; }
+.v5-panel-title { display: flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 900; color: var(--ink); margin: 0 0 10px; }
+.v5-panel-title svg { width: 16px; height: 16px; color: var(--gold-deep); }
+[data-theme="dark"] .v5-panel-title svg { color: var(--gold); }
+
+/* ============================ ELIGIBILITY ============================ */
+.elig-verdict {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px; border-radius: 16px; border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.elig-verdict.is-ok { border-color: color-mix(in srgb, var(--sage) 45%, transparent); background: color-mix(in srgb, var(--sage) 10%, var(--surface)); }
+.elig-verdict.is-low { border-color: color-mix(in srgb, var(--brick) 40%, transparent); background: color-mix(in srgb, var(--brick) 10%, var(--surface)); }
+.elig-verdict.is-high { border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+.elig-verdict-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: 0 0 auto; background: var(--surface); border: 1px solid var(--line); }
+.elig-verdict-ico svg { width: 22px; height: 22px; }
+.elig-verdict b { display: block; font-size: .96rem; color: var(--ink); font-weight: 900; }
+.elig-verdict span { display: block; font-size: .76rem; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+.elig-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 11px; }
+.elig-cell { padding: 10px 11px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.elig-cell-k { display: block; font-size: .66rem; font-weight: 800; color: var(--muted); }
+.elig-cell-v { display: block; margin-top: 3px; font-size: .86rem; font-weight: 800; color: var(--ink); }
+.elig-cell-v.mono { font-family: var(--font-mono); letter-spacing: .04em; }
+.elig-ladder { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.elig-ladder span { font-size: .68rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line); color: var(--ink-2); }
+.elig-ladder span.is-here { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a0d00; border-color: transparent; }
+.elig-src { margin-top: 11px; font-size: .7rem; color: var(--muted); line-height: 1.8; }
+.elig-src a { color: var(--accent-text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+[data-theme="dark"] .elig-src a { color: var(--gold); }
+
+/* ============================ SEATS ============================ */
+.seats-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.seats-table th, .seats-table td { padding: 7px 9px; text-align: start; border-bottom: 1px solid var(--line); }
+.seats-table th { font-size: .68rem; font-weight: 800; color: var(--muted); background: var(--surface-2); }
+.seats-table td.seat-no { font-family: var(--font-mono); font-weight: 800; letter-spacing: .06em; color: var(--accent-text); }
+[data-theme="dark"] .seats-table td.seat-no { color: var(--gold); }
+.seats-table tbody tr:hover { background: var(--surface-2); }
+.seats-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; }
+.seats-sum div { padding: 9px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); text-align: center; }
+.seats-sum b { display: block; font-size: 1.05rem; font-weight: 900; color: var(--ink); }
+.seats-sum span { display: block; font-size: .66rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.seats-sheet { background: #fff; color: #0b1530; border-radius: 12px; padding: 18px; border: 1px solid var(--line); }
+.seats-sheet h3 { margin: 0 0 2px; font-size: 1.02rem; font-weight: 900; }
+.seats-sheet p { margin: 0 0 12px; font-size: .74rem; color: #4a5670; }
+.seats-sheet table { width: 100%; border-collapse: collapse; }
+.seats-sheet th, .seats-sheet td { border: 1px solid #c9d2e3; padding: 5px 7px; font-size: .76rem; text-align: start; vertical-align: middle; }
+.seats-sheet th { background: #eef2fa; font-size: .7rem; }
+.seats-sheet td.qr { width: 62px; text-align: center; }
+.seats-sheet canvas { display: block; width: 54px; height: 54px; margin: 0 auto; }
+.seats-sheet .seat-big { font-family: var(--font-mono); font-weight: 800; letter-spacing: .08em; }
+.seats-sheet-foot { margin-top: 10px; font-size: .68rem; color: #4a5670; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+@media print {
+  body.seats-print * { visibility: hidden !important; }
+  body.seats-print #seatsPrintWrap, body.seats-print #seatsPrintWrap * { visibility: visible !important; }
+  body.seats-print #seatsPrintWrap { position: absolute; inset: 0; padding: 0; margin: 0; background: #fff; }
+  body.seats-print .seats-sheet { border: 0; border-radius: 0; padding: 0; }
+  body.seats-print .seats-sheet thead { display: table-header-group; }
+  body.seats-print .seats-sheet tr { break-inside: avoid; }
+  @page { size: A4 portrait; margin: 10mm; }
+}
+
+/* ============================ SHARE CARD ============================ */
+.share-preview { display: grid; place-items: center; }
+.share-preview canvas {
+  width: 100%; max-width: 420px; height: auto; border-radius: 16px;
+  box-shadow: var(--shadow-3); background: #0b1530;
+}
+.share-badge { display: inline-flex; align-items: center; gap: 6px; font-size: .7rem; font-weight: 800; color: var(--sage-2); }
+[data-theme="dark"] .share-badge { color: var(--ok-text); }
+.share-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .v5-hero { border-radius: 20px; }
+  .v5-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .v5-card { padding: 11px; gap: 9px; border-radius: 14px; }
+  .v5-card-ico { width: 34px; height: 34px; border-radius: 11px; }
+  .v5-card-ico svg { width: 17px; height: 17px; }
+  .v5-card-desc { -webkit-line-clamp: 2; font-size: .69rem; }
+  .v5-quick-row { flex-wrap: wrap; }
+  .v5-quick .btn-primary { width: 100%; }
+  .palette { place-items: end center; padding: 0; }
+  .palette-sheet { border-radius: 22px 22px 0 0; max-height: 88vh; padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ============================ MEMORY GAME ============================ */
+.memory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.memory-card {
+  position: relative; aspect-ratio: 1 / 1; padding: 0; border-radius: 14px;
+  border: 1px solid var(--line-2); background: transparent; cursor: pointer;
+  perspective: 700px;
+}
+.memory-face {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  border-radius: 13px; font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 900;
+  transition: opacity .18s ease, transform .22s ease;
+  backface-visibility: hidden;
+}
+.memory-front {
+  background: linear-gradient(140deg, #1e3260, #0b1530);
+  border: 1px solid rgba(240, 192, 64, .28);
+  color: rgba(240, 192, 64, .75);
+}
+.memory-back {
+  background: var(--surface); border: 1px solid var(--accent-border);
+  color: var(--accent-text); opacity: 0; transform: rotateY(90deg);
+}
+[data-theme="dark"] .memory-back { color: var(--gold); }
+.memory-card.is-open .memory-front, .memory-card.is-done .memory-front { opacity: 0; transform: rotateY(-90deg); }
+.memory-card.is-open .memory-back, .memory-card.is-done .memory-back { opacity: 1; transform: none; }
+.memory-card.is-done { border-color: var(--sage); }
+.memory-card.is-done .memory-back { border-color: var(--sage); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sage) 26%, transparent); }
+
+/* ============================ NAME MATCH ============================ */
+.compat-result { display: flex; align-items: center; gap: 14px; }
+.compat-ring {
+  flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  box-shadow: var(--gold-glow);
+}
+.compat-ring b { font-size: 1.24rem; font-weight: 900; color: #1a0d00; }
+.compat-text b { display: block; font-size: .94rem; font-weight: 900; color: var(--ink); line-height: 1.5; }
+.compat-text span { display: block; font-size: .76rem; color: var(--muted); margin-top: 3px; }
+.compat-bar { height: 10px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; margin-top: 12px; }
+.compat-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+
+/* ---------- dock: keep a label under every icon ---------- */
+.dock .nav-btn span {
+  display: block; font-size: .53rem; font-weight: 800; line-height: 1.1;
+  margin-top: 2px; opacity: .78;
+}
+.dock .nav-btn[aria-selected="true"] span { opacity: 1; }
+
+/* ---------- seats sheet signature row ---------- */
+.seats-sheet-sign {
+  margin-top: 14px; padding-top: 10px; border-top: 1px dashed #c9d2e3;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: .72rem; color: #3a4560;
+}
+
+/* ---------- age tool: 2x2 counters on phones ---------- */
+@media (max-width: 560px) {
+  #ageCounters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- home hero: decorative ID card on wide screens ---------- */
+.v5-hero-art { display: none; }
+@media (min-width: 1000px) {
+  .v5-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: center; }
+  .v5-hero-art { display: block; }
+}
+.v5-idcard {
+  position: relative; border-radius: 20px; padding: 18px;
+  background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 26px 50px -28px rgba(0,0,0,.9);
+  transform: rotate(-5deg);
+  backdrop-filter: blur(6px);
+}
+.v5-idcard::after {
+  content: ''; position: absolute; inset-inline-end: -14px; top: -14px;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(240,192,64,.7), rgba(212,168,58,.08));
+  filter: blur(.3px); opacity: .85;
+}
+.v5-idcard-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.v5-idcard-chip {
+  width: 40px; height: 28px; border-radius: 7px;
+  background: linear-gradient(135deg, #ffd877, #c79a2c);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
+}
+.v5-idcard-brand { font-family: var(--font-head); font-weight: 900; font-size: .95rem; color: #ffe9b0; }
+.v5-idcard-lines { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+.v5-idcard-lines i { display: block; height: 7px; border-radius: 4px; background: rgba(255,255,255,.22); }
+.v5-idcard-lines i:nth-child(1) { width: 62%; }
+.v5-idcard-lines i:nth-child(2) { width: 44%; }
+.v5-idcard-lines i:nth-child(3) { width: 72%; }
+.v5-idcard-num {
+  font-family: var(--font-mono); font-size: .82rem; letter-spacing: .14em;
+  color: rgba(255,255,255,.82); direction: ltr; text-align: center;
+  background: rgba(6,12,26,.45); border-radius: 9px; padding: 7px 4px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+/* ==========================================================================
+   v6 — two identities:
+     light = clean & calm (white, one blue, hairlines, iOS-ish)
+     dark  = quiet luxury (near-black navy, gold, glass, soft depth)
+   Tokens first, then the shell, then the home page.
+   ========================================================================== */
+
+/* ---------------- tokens: light ---------------- */
+[data-theme="light"] {
+  --paper: #ffffff; --paper-2: #f5f5f7;
+  --surface: #ffffff; --surface-2: #f7f7f9; --surface-3: #f0f0f4;
+  --line: #ececf0; --line-2: #e0e0e6;
+  --ink: #111114; --ink-2: #3c3c43; --muted: #8e8e93;
+  --navy: #f5f5f7; --navy-2: #ececf0; --navy-3: #e0e0e6; --navy-4: #f5f5f7;
+  --gold: #0a84ff; --gold-2: #4aa8ff; --gold-3: #8ac4ff; --gold-deep: #0a84ff;
+  --accent: #0a84ff; --accent-text: #0a84ff;
+  --accent-soft: #eef5ff; --accent-border: #dbe9ff;
+  --sage: #34c759; --sage-2: #1c7c43; --brick: #0a84ff;
+  --ok-text: #1c7c43; --err-text: #c0392b; --warn-text: #a86200;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-2: 0 10px 30px -24px rgba(0, 0, 0, .35);
+  --shadow-3: 0 24px 60px -44px rgba(0, 0, 0, .4);
+  --gold-glow: none;
+}
+
+/* ---------------- tokens: dark ---------------- */
+[data-theme="dark"] {
+  --paper: #060a16; --paper-2: #080d1c;
+  --surface: #0d1424; --surface-2: #111a2e; --surface-3: #16213a;
+  --line: #1b2740; --line-2: #26334f;
+  --ink: #eef3ff; --ink-2: #c3cfe8; --muted: #8593b3;
+  --navy: #0d1424; --navy-2: #080d1c; --navy-3: #04070f; --navy-4: #0a1120;
+  --gold: #e8bd52; --gold-2: #f0c040; --gold-3: #ffd877; --gold-deep: #f0c040;
+  --accent: #f0c040; --accent-text: #ffd877;
+  --accent-soft: rgba(240, 192, 64, .11); --accent-border: rgba(240, 192, 64, .28);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow-2: 0 18px 44px -30px rgba(0, 0, 0, .95);
+  --shadow-3: 0 44px 100px -60px #000;
+  --gold-glow: 0 14px 30px -20px rgba(240, 192, 64, .75);
+}
+
+/* ---------------- shell: light ---------------- */
+[data-theme="light"] body { background: #fff; background-image: none; }
+[data-theme="light"] .topbar { background: rgba(255, 255, 255, .88); backdrop-filter: blur(20px); border-bottom: 1px solid #ececf0; }
+[data-theme="light"] .brand-name { color: #111114; }
+[data-theme="light"] .brand-sub { color: #8e8e93; }
+[data-theme="light"] .brand-mark { background: linear-gradient(135deg, #0a84ff, #0066d6); box-shadow: none; }
+[data-theme="light"] .brand-mark svg { color: #fff; }
+[data-theme="light"] .glass-btn { background: #f5f5f7; border-color: #e8e8ed; color: #111114; }
+[data-theme="light"] .glass-btn:hover { background: #ededf1; border-color: #dcdce2; }
+[data-theme="light"] .privacy-pill { background: #f5f5f7; border-color: #e8e8ed; color: #6e6e73; }
+[data-theme="light"] .privacy-pill .dot { background: #34c759; box-shadow: none; }
+[data-theme="light"] .rail { background: rgba(255, 255, 255, .95); border: 1px solid #ececf0; box-shadow: 0 12px 40px -30px rgba(0, 0, 0, .45); }
+[data-theme="light"] .nav-ind { display: none; }
+[data-theme="light"] .nav-btn { color: #8e8e93; }
+[data-theme="light"] .nav-btn:hover { background: #f5f5f7; color: #111114; }
+[data-theme="light"] .nav-btn[aria-selected="true"] { background: #eef5ff; color: #0a84ff; }
+[data-theme="light"] .rail-more { color: #8e8e93; }
+[data-theme="light"] .rail-sep { background: #ececf0; }
+[data-theme="light"] .dock { background: rgba(255, 255, 255, .96); border: 1px solid #ececf0; box-shadow: 0 18px 44px -30px rgba(0, 0, 0, .5); }
+[data-theme="light"] .dock .nav-btn { color: #8e8e93; }
+[data-theme="light"] .dock .nav-btn[aria-selected="true"] { background: #eef5ff; color: #0a84ff; box-shadow: none; }
+
+/* ---------------- shell: dark ---------------- */
+[data-theme="dark"] body { background: #060a16; background-image: radial-gradient(760px 420px at 100% -8%, rgba(240, 192, 64, .10), transparent 62%); }
+[data-theme="dark"] .topbar { background: rgba(6, 10, 22, .74); backdrop-filter: blur(22px); border-bottom: 1px solid rgba(212, 168, 58, .18); }
+[data-theme="dark"] .rail { background: rgba(12, 18, 34, .74); border: 1px solid rgba(212, 168, 58, .16); backdrop-filter: blur(22px); }
+[data-theme="dark"] .dock { background: rgba(9, 14, 28, .94); border: 1px solid rgba(212, 168, 58, .22); }
+[data-theme="dark"] .privacy-pill { background: rgba(52, 211, 153, .10); border-color: rgba(52, 211, 153, .28); }
+
+/* ---------------- home: light ---------------- */
+[data-theme="light"] .v5-hero { background: #f5f5f7; border: 0; border-radius: 30px; box-shadow: none; }
+[data-theme="light"] .v5-hero::after { display: none; }
+[data-theme="light"] .v5-hero h1 { color: #111114; letter-spacing: -.02em; font-weight: 800; }
+[data-theme="light"] .v5-hero h1 b { background: none; -webkit-text-fill-color: #0a84ff; color: #0a84ff; }
+[data-theme="light"] .v5-hero p { color: #6e6e73; }
+[data-theme="light"] .v5-kicker { background: #fff; border-color: #e8e8ed; color: #0a84ff; }
+[data-theme="light"] .v5-quick { background: #fff; border: 1px solid #ececf0; box-shadow: 0 2px 12px rgba(0, 0, 0, .05); border-radius: 20px; }
+[data-theme="light"] .v5-quick-input { background: #f5f5f7; border-color: transparent; color: #111114; }
+[data-theme="light"] .v5-quick-input::placeholder { color: #a1a1a6; }
+[data-theme="light"] .v5-quick-input:focus { border-color: #0a84ff; box-shadow: 0 0 0 3px rgba(10, 132, 255, .16); }
+[data-theme="light"] .v5-quick .btn-primary { background: #0a84ff; color: #fff; box-shadow: none; }
+[data-theme="light"] .v5-chip { background: #fff; border-color: #e8e8ed; color: #0a84ff; }
+[data-theme="light"] .v5-chip:hover { background: #eef5ff; border-color: #dbe9ff; color: #0a84ff; }
+[data-theme="light"] .v5-stat b { color: #111114; }
+[data-theme="light"] .v5-stat span { color: #8e8e93; }
+[data-theme="light"] .v5-group-head h2 { color: #8e8e93; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+[data-theme="light"] .v5-group-head span { color: #b0b0b6; }
+[data-theme="light"] .v5-group-head::after { background: #ececf0; }
+[data-theme="light"] .v5-card { background: #fff; border: 1px solid #ececf0; border-radius: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+[data-theme="light"] .v5-card:hover { border-color: #dcdce2; box-shadow: 0 10px 30px -24px rgba(0, 0, 0, .4); transform: translateY(-1px); }
+[data-theme="light"] .v5-card-ico { background: #f2f7ff; border-color: #e6f0ff; color: #0a84ff; border-radius: 12px; }
+[data-theme="light"] .v5-card-name { color: #111114; font-weight: 700; }
+[data-theme="light"] .v5-card-desc { color: #8e8e93; }
+[data-theme="light"] .v5-idcard { background: #fff; border: 1px solid #ececf0; box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .5); }
+[data-theme="light"] .v5-idcard-brand { color: #0a84ff; }
+[data-theme="light"] .v5-idcard-lines i { background: #ececf0; }
+[data-theme="light"] .v5-idcard-num { background: #f5f5f7; border-color: #ececf0; color: #111114; }
+[data-theme="light"] .v5-idcard-chip { background: linear-gradient(135deg, #d7e6ff, #a9c8ff); }
+
+/* ---------------- home: dark ---------------- */
+[data-theme="dark"] .v5-hero {
+  border-radius: 34px; border: 1px solid rgba(212, 168, 58, .24);
+  background: radial-gradient(720px 360px at 92% -12%, rgba(212, 168, 58, .30), transparent 62%),
+    radial-gradient(620px 400px at 4% 112%, rgba(58, 110, 196, .26), transparent 64%),
+    linear-gradient(160deg, #0e1a36, #05080f 72%);
+  box-shadow: 0 50px 110px -70px #000, inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+[data-theme="dark"] .v5-quick { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .09); border-radius: 20px; }
+[data-theme="dark"] .v5-quick-input { background: rgba(3, 6, 14, .6); border-color: rgba(255, 255, 255, .13); }
+[data-theme="dark"] .v5-chip { background: rgba(255, 255, 255, .03); border-color: rgba(212, 168, 58, .26); color: #ffd877; }
+[data-theme="dark"] .v5-group-head::after { background: linear-gradient(90deg, rgba(212, 168, 58, .5), rgba(212, 168, 58, 0)); }
+[data-theme="dark"] .v5-group-head span { color: rgba(212, 168, 58, .75); }
+[data-theme="dark"] .v5-card { background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)); border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; box-shadow: 0 20px 40px -36px #000; }
+[data-theme="dark"] .v5-card:hover { border-color: rgba(212, 168, 58, .5); transform: translateY(-2px); box-shadow: 0 26px 50px -32px rgba(212, 168, 58, .35); }
+[data-theme="dark"] .v5-card-ico { background: linear-gradient(150deg, rgba(212, 168, 58, .22), rgba(212, 168, 58, .05)); border-color: rgba(212, 168, 58, .32); color: #ffd877; }
+
+/* ---------------- analyzer console: light ---------------- */
+[data-theme="light"] .console {
+  background: #fff; border: 1px solid #ececf0; color: #111114;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+[data-theme="light"] .console::after { display: none; }
+[data-theme="light"] .console-label { color: #6e6e73; }
+[data-theme="light"] .console-badge { color: #0a84ff; background: #eef5ff; border-color: #dbe9ff; }
+[data-theme="light"] .name-input { background: #f5f5f7; border-color: transparent; color: #111114; }
+[data-theme="light"] .cmd-input { background: #f5f5f7; border-color: transparent; color: #111114; }
+[data-theme="light"] .cmd-input::placeholder { color: #a1a1a6; }
+[data-theme="light"] .cmd-input:focus { border-color: #0a84ff; background: #fff; box-shadow: 0 0 0 3px rgba(10, 132, 255, .16); }
+[data-theme="light"] .cmd-paste { background: #eef5ff; border-color: #dbe9ff; color: #0a84ff; }
+[data-theme="light"] .cmd-clear { background: #f5f5f7; border-color: #ececf0; color: #6e6e73; }
+[data-theme="light"] .progress-track { background: #f0f0f4; }
+[data-theme="light"] .progress-fill { background: linear-gradient(90deg, #4aa8ff, #0a84ff); }
+[data-theme="light"] .cmd-meta { color: #8e8e93; }
+[data-theme="light"] .cmd-meta .mono { color: #0a84ff; }
+[data-theme="light"] .scan-btn { background: #f5f5f7; border-color: #ececf0; color: #0a84ff; }
+[data-theme="light"] .scan-status { color: #8e8e93; }
+[data-theme="light"] .examples-title { color: #8e8e93; }
+[data-theme="light"] .ex-pill { background: #f5f5f7; border-color: #ececf0; color: #3c3c43; }
+[data-theme="light"] .seg-details summary { color: #6e6e73; }
+[data-theme="light"] .seg-chip { background: #f5f5f7; border-color: #ececf0; color: #3c3c43; }
+[data-theme="light"] .hist-opt-text { color: #3c3c43; }
+[data-theme="light"] .hist-opt-note { color: #8e8e93; }
+[data-theme="light"] .switch-track { background: #e0e0e6; }
+[data-theme="light"] .share-note { color: #8e8e93; }
+
+/* ---------------- controls ---------------- */
+[data-theme="light"] .btn-primary { background: #0a84ff; color: #fff; box-shadow: none; }
+[data-theme="light"] .btn-primary:hover { box-shadow: 0 10px 24px -18px rgba(10, 132, 255, .9); filter: none; }
+[data-theme="light"] .btn-secondary { border-color: #dbe9ff; background: #fff; color: #0a84ff; }
+[data-theme="light"] .btn-secondary:hover { border-color: #0a84ff; background: #eef5ff; }
+[data-theme="light"] .v5-seg { background: #f2f2f7; border-color: #ececf0; }
+[data-theme="light"] .v5-seg button[aria-pressed="true"] { background: #fff; color: #111114; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+[data-theme="light"] .v5-input, [data-theme="light"] .v5-select, [data-theme="light"] .v5-textarea { background: #f7f7f9; border-color: #ececf0; }
+[data-theme="light"] .v5-panel { background: #fff; border-color: #ececf0; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+[data-theme="light"] .sec-kicker { color: #0a84ff; }
+[data-theme="light"] .sec-kicker::before { background: #0a84ff; }
+[data-theme="light"] .palette-sheet { background: #fff; border-color: #ececf0; }
+[data-theme="light"] .palette-close { background: #f5f5f7; border-color: #ececf0; color: #111114; }
+[data-theme="light"] .toast { background: #111114; border-color: #2a2a2e; }
+[data-theme="light"] .site-footer { color: #8e8e93; }
+[data-theme="dark"] .v5-panel { background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .08); }
+[data-theme="dark"] .v5-input, [data-theme="dark"] .v5-select, [data-theme="dark"] .v5-textarea { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .1); color: #eef3ff; }
+[data-theme="dark"] .palette-sheet { background: #0b1222; border-color: rgba(255, 255, 255, .1); }
+[data-theme="dark"] .palette-close { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); color: #eef3ff; }
+[data-theme="dark"] .memory-front { background: linear-gradient(140deg, #16233f, #080d1c); }
+[data-theme="dark"] .memory-back { background: #101a2e; }
+
+/* ---------------- home: quiet, one group at a time ---------------- */
+.v5-hero-art, .v5-stats, .v5-chips { display: none !important; }
+.v5-hero { padding: clamp(18px, 2.6vw, 30px); }
+.v5-hero h1 { font-size: clamp(1.45rem, 3.4vw, 2rem); line-height: 1.26; margin: 10px 0 6px; }
+.v5-hero p { font-size: .88rem; max-width: 48ch; line-height: 1.8; }
+.v5-quick { margin-top: 16px; max-width: 560px; }
+.v5-tabs { display: flex; gap: 8px; margin: 34px 0 16px; overflow-x: auto; scrollbar-width: none; }
+.v5-tabs::-webkit-scrollbar { display: none; }
+.v5-tabs button { flex: 0 0 auto; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+[data-theme="light"] .v5-tabs { background: #f2f2f7; border-radius: 12px; padding: 3px; }
+[data-theme="light"] .v5-tabs button { flex: 1 1 0; color: #6e6e73; font-size: .8rem; font-weight: 600; padding: 8px 10px; border-radius: 9px; white-space: nowrap; }
+[data-theme="light"] .v5-tabs button[aria-selected="true"] { background: #fff; color: #111114; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); font-weight: 700; }
+[data-theme="dark"] .v5-tabs { border-bottom: 1px solid rgba(255, 255, 255, .07); gap: 20px; }
+[data-theme="dark"] .v5-tabs button { color: rgba(238, 243, 255, .45); font-size: .82rem; font-weight: 800; padding: 0 0 11px; }
+[data-theme="dark"] .v5-tabs button[aria-selected="true"] { color: #ffd877; box-shadow: inset 0 -2px 0 #d4a83a; }
+
+/* ---------------- home: balanced desktop composition ---------------- */
+@media (min-width: 900px) {
+  .v5-hero-in { max-width: 720px; margin-inline: auto; text-align: center; }
+  .v5-hero p { margin-inline: auto; }
+  .v5-quick { margin-inline: auto; }
+}
+#ws-home { min-height: 64vh; }
+[data-theme="light"] .name-input::placeholder { color: #a1a1a6; }
+[data-theme="light"] .name-row svg { color: #a1a1a6; }
+[data-theme="light"] .ex-pill .ex-dot { opacity: .9; }
+
+/* ---------- desktop: all groups stacked, rail sits beside the column ---------- */
+.v5-all { display: none; }
+.v5-all .v5-group:first-child { margin-top: 2px; }
+
+@media (min-width: 1024px) {
+  .v5-tabs, .v5-tabgrid { display: none !important; }
+  .v5-all { display: block; }
+  .v5-all .v5-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #ws-home .v5-hero { margin-bottom: 4px; }
+}
+
+@media (min-width: 1024px) {
+  .app-main, .site-footer > .wrap, .topbar-in { padding-inline-start: 0; }
+  .wrap { max-width: min(1120px, calc(100vw - 2 * (var(--rail-w) + 28px))); }
+  .rail {
+    inset-inline-start: calc((100vw - min(1120px, calc(100vw - 2 * (var(--rail-w) + 28px)))) / 2 - var(--rail-w) - 20px);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .v5-all .v5-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -1358,94 +1984,99 @@ button { font-family: inherit; }
 <!-- ================= DESKTOP GLASS RAIL ================= -->
 <nav class="rail" id="desktopNav" role="tablist" aria-label="مساحات العمل" data-ta="aria-label:nav.aria">
   <div class="nav-ind" id="desktopIndicator" aria-hidden="true"></div>
+  <button type="button" class="nav-btn" role="tab" data-ws="home" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M9.6 20.6v-6.2h4.8v6.2"/></svg>
+    <span data-t="nav.home">الرئيسية</span>
+  </button>
   <button type="button" class="nav-btn" role="tab" data-ws="analyzer" aria-selected="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.2" cy="12" r="2.1"/><path d="M13.5 10.2h5M13.5 13.8h3.4"/></svg>
     <span data-t="nav.analyzer">المُحلّل</span>
   </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="compare" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4 7h4M4 17h4M16 7h4M16 17h4"/><path d="m6 4 2 3M18 20l-2-3"/></svg>
-    <span data-t="nav.compare">المقارنة</span>
+  <button type="button" class="nav-btn" role="tab" data-ws="share" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="m20.4 15.6-4.8-4.8L5.2 20.4"/><path d="M17 4.6v3.2M15.4 6.2h3.2"/></svg>
+    <span data-t="nav.share">مشاركة</span>
   </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="batch" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9.5 4v16"/></svg>
-    <span data-t="nav.batch">دفعة</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="builder" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3.5 8 20.5M16 3.5l-2 17"/></svg>
-    <span data-t="nav.builder">مولّد</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="studio" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="3"/><circle cx="8.6" cy="9" r="1.7"/><path d="m20.5 15.5-4.6-4.6L5.5 20.5"/></svg>
-    <span data-t="nav.studio">بطاقة PNG</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="guide" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 1 3 18.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 0 21 18.5z"/></svg>
-    <span data-t="nav.guide">الدليل</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="services" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
-    <span data-t="nav.services">خدمات</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="birthday" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/></svg>
-    <span data-t="nav.birthday">عيد الميلاد</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="tools" aria-selected="false" aria-label="أدوات" data-ta="aria-label:nav.tools">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h8.5M17.5 6h3M3.5 12h3.5M11.5 12h9M3.5 18h10.5M19 18h1.5"/><circle cx="14.6" cy="6" r="2.2"/><circle cx="9.2" cy="12" r="2.2"/><circle cx="16.2" cy="18" r="2.2"/></svg>
-    <span data-t="nav.tools">أدوات</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="platforms" aria-selected="false" aria-label="منصاتي" data-ta="aria-label:nav.platforms">
+  <span class="rail-sep" aria-hidden="true"></span>
+  <button type="button" class="nav-btn rail-more" id="railMore" data-palette aria-label="كل الأدوات" title="كل الأدوات">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
-    <span data-t="nav.platforms">منصاتي</span>
+    <span data-t="nav.all">كل الأدوات</span>
   </button>
 </nav>
 
 <!-- ================= MOBILE DOCK ================= -->
 <nav class="dock" id="mobileNav" role="tablist" aria-label="مساحات العمل" data-ta="aria-label:nav.aria">
   <div class="nav-ind" id="mobileIndicator" aria-hidden="true"></div>
+  <button type="button" class="nav-btn" role="tab" data-ws="home" aria-selected="false" aria-label="الرئيسية" data-ta="aria-label:nav.home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M9.6 20.6v-6.2h4.8v6.2"/></svg>
+    <span data-t="nav.home">الرئيسية</span>
+  </button>
   <button type="button" class="nav-btn" role="tab" data-ws="analyzer" aria-selected="true" aria-label="المُحلّل" data-ta="aria-label:nav.analyzer">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.2" cy="12" r="2.1"/><path d="M13.5 10.2h5M13.5 13.8h3.4"/></svg>
     <span data-t="nav.analyzer">المُحلّل</span>
   </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="compare" aria-selected="false" aria-label="المقارنة" data-ta="aria-label:nav.compare">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4 7h4M4 17h4M16 7h4M16 17h4"/><path d="m6 4 2 3M18 20l-2-3"/></svg>
-    <span data-t="nav.compare">المقارنة</span>
+  <button type="button" class="nav-btn" role="tab" data-ws="share" aria-selected="false" aria-label="مشاركة كصورة" data-ta="aria-label:nav.share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="m20.4 15.6-4.8-4.8L5.2 20.4"/><path d="M17 4.6v3.2M15.4 6.2h3.2"/></svg>
+    <span data-t="nav.share">مشاركة</span>
   </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="batch" aria-selected="false" aria-label="تحليل دفعة" data-ta="aria-label:nav.batch">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9.5 4v16"/></svg>
-    <span data-t="nav.batch">دفعة</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="builder" aria-selected="false" aria-label="مولّد رقم" data-ta="aria-label:nav.builder">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3.5 8 20.5M16 3.5l-2 17"/></svg>
-    <span data-t="nav.builder">مولّد</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="studio" aria-selected="false" aria-label="بطاقة PNG" data-ta="aria-label:nav.studio">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="3"/><circle cx="8.6" cy="9" r="1.7"/><path d="m20.5 15.5-4.6-4.6L5.5 20.5"/></svg>
-    <span data-t="nav.studio">بطاقة PNG</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="guide" aria-selected="false" aria-label="الدليل" data-ta="aria-label:nav.guide">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 1 3 18.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 0 21 18.5z"/></svg>
-    <span data-t="nav.guide">الدليل</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="services" aria-selected="false" aria-label="خدمات مصرية" data-ta="aria-label:nav.services">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
-    <span data-t="nav.services">خدمات</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="birthday" aria-selected="false" aria-label="عيد الميلاد" data-ta="aria-label:nav.birthday">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/></svg>
-    <span data-t="nav.birthday">عيد الميلاد</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="tools" aria-selected="false" aria-label="أدوات" data-ta="aria-label:nav.tools">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h8.5M17.5 6h3M3.5 12h3.5M11.5 12h9M3.5 18h10.5M19 18h1.5"/><circle cx="14.6" cy="6" r="2.2"/><circle cx="9.2" cy="12" r="2.2"/><circle cx="16.2" cy="18" r="2.2"/></svg>
-    <span data-t="nav.tools">أدوات</span>
-  </button>
-  <button type="button" class="nav-btn" role="tab" data-ws="platforms" aria-selected="false" aria-label="منصاتي" data-ta="aria-label:nav.platforms">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
-    <span data-t="nav.platforms">منصاتي</span>
+  <button type="button" class="nav-btn" id="dockMore" data-palette aria-label="كل الأدوات" title="كل الأدوات">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>
+    <span data-t="nav.more">المزيد</span>
   </button>
 </nav>
 
+<!-- ================= TOOL PALETTE ================= -->
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette-sheet" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <div class="palette-head">
+      <div>
+        <p class="palette-kicker" data-t="palette.kicker">شفرة — كل الأدوات</p>
+        <h2 id="paletteTitle" data-t="palette.title">اختار أداة</h2>
+      </div>
+      <button type="button" class="palette-close" id="paletteClose" aria-label="قفل" data-ta="aria-label:palette.close">✕</button>
+    </div>
+    <div class="palette-body" id="paletteBody"></div>
+  </div>
+</div>
+
 <main class="wrap app-main" id="main">
+
+  <!-- ================= 0. HOME ================= -->
+  <section id="ws-home" aria-label="الرئيسية" data-ta="aria-label:nav.home">
+    <div class="v5-hero">
+      <div class="v5-hero-in">
+        <span class="v5-kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-t="home.kicker">كله جوّه متصفحك</span>
+        </span>
+        <h1><span data-t="home.title1">رقم قومي واحد…</span> <b data-t="home.title2">أدواتك في مكان واحد</b></h1>
+        <p data-t="home.sub">حلّل رقم، اطّلع على السن والصف المناسب، ولّد أرقام جلوس، وجهّز كارت لولي الأمر — من غير ما أي رقم يطلع من جهازك.</p>
+
+        <div class="v5-quick">
+          <div class="v5-quick-row">
+            <input type="text" id="homeId" class="v5-quick-input" inputmode="numeric" maxlength="14" dir="ltr" autocomplete="off" spellcheck="false" placeholder="0000 0000 0000 00" aria-label="الرقم القومي" data-ta="aria-label:inp.aria;placeholder:inp.ph" />
+            <button type="button" class="btn-primary" id="homeGo" data-t="home.go">حلّل الرقم</button>
+          </div>
+          <div class="v5-chips" id="homeChips"></div>
+        </div>
+
+        <div class="v5-stats">
+          <span class="v5-stat"><b>100%</b><span data-t="home.s1">محلي — مفيش سيرفر</span></span>
+          <span class="v5-stat"><b data-t="home.s2v">أوفلاين</b><span data-t="home.s2">بيشتغل من غير نت</span></span>
+          <span class="v5-stat"><b id="homeToolCount">14</b><span data-t="home.s3">أداة جاهزة</span></span>
+        </div>
+      </div>
+
+      <div class="v5-hero-art" aria-hidden="true">
+        <div class="v5-idcard">
+          <div class="v5-idcard-top"><span class="v5-idcard-brand">شفرة</span><span class="v5-idcard-chip"></span></div>
+          <div class="v5-idcard-lines"><i></i><i></i><i></i></div>
+          <div class="v5-idcard-num">3050 6150 •••• 20</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="homeGroups"></div>
+  </section>
 
   <!-- ================= 1. ANALYZER ================= -->
   <section id="ws-analyzer" aria-label="المُحلّل" data-ta="aria-label:nav.analyzer">
@@ -1567,34 +2198,7 @@ button { font-family: inherit; }
     </div>
   </section>
 
-  <!-- ================= 3. BATCH ================= -->
-  <section id="ws-batch" class="hidden" aria-label="تحليل دفعة" data-ta="aria-label:batch.title">
-    <div class="sec-head">
-      <div>
-        <h1 data-t="batch.title">تحليل دفعة أرقام مرة واحدة</h1>
-        <p data-t="batch.sub">الصق أي عدد من الأرقام (كل رقم في سطر، أو مفصولة بفاصلة/مسافة) وطلع جدول كامل بيهم في ثانية — من غير أي إرسال.</p>
-      </div>
-      <div class="sec-actions">
-        <button type="button" class="btn-secondary" id="batchSample" data-t="batch.sample">مثال جاهز</button>
-        <button type="button" class="btn-secondary" id="batchClear" data-t="batch.clear">مسح</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <label class="ctrl-label" for="batchInput" data-t="batch.label">الأرقام (سطر لكل رقم)</label>
-      <textarea id="batchInput" class="batch-input" dir="ltr" spellcheck="false" placeholder="30001010100012&#10;30506150200020&#10;29003202100030" aria-label="أرقام قومية للتحليل" data-ta="aria-label:batch.label"></textarea>
-      <div class="batch-actions">
-        <button type="button" class="btn-primary" id="batchRun" data-t="batch.run">حلّل الدفعة</button>
-        <button type="button" class="btn-secondary" id="batchCsv" data-t="batch.csv">تنزيل CSV</button>
-        <button type="button" class="btn-secondary" id="batchXlsx" data-t="batch.xlsx">تنزيل Excel</button>
-        <button type="button" class="btn-secondary" id="batchCopyBad" data-t="batch.copyBad">نسخ الأرقام الناقصة</button>
-      </div>
-      <div class="batch-stats" id="batchStats"></div>
-    </div>
-
-    <div id="batchCharts"></div>
-    <div id="batchTableWrap"></div>
-  </section>
 
   <!-- ================= 4. BUILDER ================= -->
   <section id="ws-builder" class="hidden" aria-label="مولّد رقم" data-ta="aria-label:builder.title">
@@ -1706,6 +2310,72 @@ button { font-family: inherit; }
           <button type="button" class="btn-primary" id="stDownloadBtn" data-t="studio.download">تحميل صورة PNG</button>
           <button type="button" class="btn-secondary" id="stCopyBtn" data-t="studio.copy">نسخ الصورة للحافظة</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= 13. SHARE CARD ================= -->
+  <section id="ws-share" class="hidden" aria-label="مشاركة كصورة" data-ta="aria-label:nav.share">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="group.class">كروت ومشاركة</span>
+        <h1 data-t="share.title">مشاركة النتيجة كصورة</h1>
+        <p data-t="share.sub">كارت فيه بيانات الطالب والرقم مخفي جزئيًا — ينفع تبعته لولي الأمر على واتساب.</p>
+      </div>
+    </div>
+
+    <div class="v5-split">
+      <div class="v5-panel">
+        <h3 class="v5-panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="m20.4 15.6-4.8-4.8L5.2 20.4"/></svg>
+          <span data-t="share.data">بيانات الكارت</span>
+        </h3>
+        <div class="v5-field">
+          <label for="shareName" data-t="share.name">اسم الطالب</label>
+          <input type="text" id="shareName" class="v5-input" maxlength="40" placeholder="محمد أحمد علي" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="shareGrade" data-t="share.grade">الصف</label>
+          <input type="text" id="shareGrade" class="v5-input" maxlength="30" placeholder="الثالث الإعدادي" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="shareId" data-t="share.id">الرقم القومي</label>
+          <input type="text" id="shareId" class="v5-input mono" inputmode="numeric" maxlength="14" dir="ltr" autocomplete="off" spellcheck="false" placeholder="0000 0000 0000 00" />
+        </div>
+
+        <div class="v5-field" style="margin-top:11px;">
+          <label data-t="share.mask">إخفاء الرقم</label>
+          <div class="v5-seg" id="shareMask">
+            <button type="button" data-mask="tail" aria-pressed="true" data-t="share.maskTail">آخر ٥ خانات</button>
+            <button type="button" data-mask="mid" aria-pressed="false" data-t="share.maskMid">الوسط</button>
+            <button type="button" data-mask="all" aria-pressed="false" data-t="share.maskAll">كله إلا آخر رقمين</button>
+          </div>
+        </div>
+
+        <div class="v5-field" style="margin-top:11px;">
+          <label data-t="share.size">مقاس الصورة</label>
+          <div class="v5-seg" id="shareSize">
+            <button type="button" data-size="portrait" aria-pressed="true" data-t="share.sizeP">4:5</button>
+            <button type="button" data-size="square" aria-pressed="false" data-t="share.sizeS">مربع 1:1</button>
+          </div>
+        </div>
+
+        <div class="v5-row" style="margin-top:13px;">
+          <button type="button" class="btn-primary" id="shareDownload" data-t="share.download">تحميل الصورة</button>
+          <button type="button" class="btn-secondary" id="shareNative" data-t="share.share">مشاركة</button>
+          <button type="button" class="btn-secondary" id="shareCopy" data-t="share.copy">نسخ الصورة</button>
+        </div>
+        <p class="v5-hint" style="margin-top:9px;" data-t="share.hint">الصورة بتتولد جوّه المتصفح، والرقم اللي هيظهر فيها مخفي حسب اختيارك.</p>
+      </div>
+
+      <div class="v5-panel">
+        <div class="share-preview">
+          <canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="معاينة كارت المشاركة" data-ta="aria-label:share.canvas"></canvas>
+        </div>
+        <p class="v5-hint" style="margin-top:10px; text-align:center;">
+          <span class="share-badge"><span class="dot"></span><span data-t="share.local">مولّدة محليًا — مفيش رفع لأي مكان</span></span>
+        </p>
       </div>
     </div>
   </section>
@@ -2067,6 +2737,153 @@ button { font-family: inherit; }
     </div>
   </section>
 
+
+  <!-- ================= 14. AGE IN SECONDS ================= -->
+  <section id="ws-age" class="hidden" aria-label="العمر بالثواني" data-ta="aria-label:nav.age">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="group.fun">ترفيه</span>
+        <h1 data-t="age.title">حاسبة العمر بالثواني</h1>
+        <p data-t="age.sub">من تاريخ الميلاد: عشت كام ثانية ويوم، وكام نبضة قلب ونفس — بيتحدّث كل ثانية.</p>
+      </div>
+    </div>
+
+    <div class="v5-grid-2">
+      <div class="v5-panel">
+        <h3 class="v5-panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg>
+          <span data-t="age.inputTitle">تاريخ الميلاد</span>
+        </h3>
+        <div class="v5-field">
+          <label for="ageBirth" data-t="age.birth">تاريخ الميلاد</label>
+          <input type="date" id="ageBirth" class="v5-input" min="1900-01-01" max="2099-12-31" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="ageId" data-t="age.byId">أو اكتب الرقم القومي</label>
+          <input type="text" id="ageId" class="v5-input mono" inputmode="numeric" maxlength="14" dir="ltr" placeholder="0000 0000 0000 00" />
+        </div>
+        <div class="v5-row" style="margin-top:11px;">
+          <button type="button" class="btn-primary" id="ageRun" data-t="age.run">احسب</button>
+          <button type="button" class="btn-secondary" id="ageSample" data-t="age.sample">مثال</button>
+        </div>
+      </div>
+
+      <div class="v5-panel" aria-live="polite">
+        <div class="v5-panel-title"><span data-t="age.live">العدّاد الحي</span></div>
+        <div class="seats-sum" id="ageCounters">
+          <div><b id="ageSec">0</b><span data-t="age.sec">ثانية</span></div>
+          <div><b id="ageDay">0</b><span data-t="age.day">يوم</span></div>
+          <div><b id="ageBeat">0</b><span data-t="age.beat">نبضة قلب</span></div>
+          <div><b id="ageBreath">0</b><span data-t="age.breath">نفس</span></div>
+        </div>
+        <div id="ageExtra" style="margin-top:11px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 15. GREETING CARD ================= -->
+  <section id="ws-greeting" class="hidden" aria-label="بطاقة تهنئة" data-ta="aria-label:nav.greeting">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="group.fun">ترفيه</span>
+        <h1 data-t="greet.title">مولّد بطاقة تهنئة</h1>
+        <p data-t="greet.sub">اختار المناسبة والاسم، وطلع كارت جاهز للمشاركة على واتساب أو فيسبوك.</p>
+      </div>
+    </div>
+
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="v5-field">
+          <label for="greetOccasion" data-t="greet.occasion">المناسبة</label>
+          <select id="greetOccasion" class="v5-select"></select>
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="greetName" data-t="greet.name">الاسم</label>
+          <input type="text" id="greetName" class="v5-input" maxlength="34" placeholder="مستر مهدي" />
+        </div>
+        <div class="v5-field" style="margin-top:9px;">
+          <label for="greetLine" data-t="greet.line">سطر إضافي (اختياري)</label>
+          <input type="text" id="greetLine" class="v5-input" maxlength="70" placeholder="عقبال ما نفرح بيك دايماً" />
+        </div>
+        <div class="v5-field" style="margin-top:11px;">
+          <label data-t="greet.theme">الألوان</label>
+          <div class="v5-seg" id="greetTheme">
+            <button type="button" data-gt="gold" aria-pressed="true" data-t="greet.tGold">ذهبي</button>
+            <button type="button" data-gt="navy" aria-pressed="false" data-t="greet.tNavy">كحلي</button>
+            <button type="button" data-gt="rose" aria-pressed="false" data-t="greet.tRose">وردي</button>
+            <button type="button" data-gt="green" aria-pressed="false" data-t="greet.tGreen">أخضر</button>
+          </div>
+        </div>
+        <div class="v5-row" style="margin-top:13px;">
+          <button type="button" class="btn-primary" id="greetDownload" data-t="greet.download">تحميل الصورة</button>
+          <button type="button" class="btn-secondary" id="greetShare" data-t="greet.share">مشاركة</button>
+        </div>
+      </div>
+
+      <div class="v5-panel">
+        <div class="share-preview">
+          <canvas id="greetCanvas" width="1080" height="1350" role="img" aria-label="معاينة بطاقة التهنئة" data-ta="aria-label:greet.canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 16. MEMORY GAME ================= -->
+  <section id="ws-memory" class="hidden" aria-label="لعبة الذاكرة" data-ta="aria-label:nav.memory">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="group.fun">ترفيه</span>
+        <h1 data-t="memory.title">لعبة الذاكرة</h1>
+        <p data-t="memory.sub">اقلب كروت ووصّل كل زوج — الهدف أقل عدد حركات وأسرع وقت.</p>
+      </div>
+    </div>
+
+    <div class="v5-split">
+      <div class="v5-panel">
+        <div class="seats-sum">
+          <div><b id="memMoves">0</b><span data-t="memory.moves">حركة</span></div>
+          <div><b id="memTime">0:00</b><span data-t="memory.time">الوقت</span></div>
+          <div><b id="memBest">—</b><span data-t="memory.best">أفضل نتيجة</span></div>
+        </div>
+        <div class="v5-row" style="margin-top:12px;">
+          <button type="button" class="btn-primary" id="memRestart" data-t="memory.restart">لعبة جديدة</button>
+        </div>
+        <p class="v5-hint" style="margin-top:10px;" id="memMsg" data-t="memory.hint">دوس على أي كارت للبداية.</p>
+      </div>
+      <div class="v5-panel">
+        <div class="memory-grid" id="memGrid" role="grid" aria-label="كروت اللعبة" data-ta="aria-label:mem.grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 17. NAME MATCH ================= -->
+  <section id="ws-compat" class="hidden" aria-label="التوافق بين اسمين" data-ta="aria-label:nav.compat">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker" data-t="group.fun">ترفيه</span>
+        <h1 data-t="compat.title">حاسبة التوافق بين اسمين</h1>
+        <p data-t="compat.sub">نسبة توافق بشكل مضحك — للترفيه بس، مفيش أي حساب علمي هنا.</p>
+      </div>
+    </div>
+
+    <div class="v5-panel" style="max-width:640px;">
+      <div class="v5-grid-2">
+        <div class="v5-field">
+          <label for="compatA" data-t="compat.a">الاسم الأول</label>
+          <input type="text" id="compatA" class="v5-input" maxlength="30" placeholder="مهدي" />
+        </div>
+        <div class="v5-field">
+          <label for="compatB" data-t="compat.b">الاسم التاني</label>
+          <input type="text" id="compatB" class="v5-input" maxlength="30" placeholder="سارة" />
+        </div>
+      </div>
+      <div class="v5-row" style="margin-top:12px;">
+        <button type="button" class="btn-primary" id="compatRun" data-t="compat.run">احسب التوافق</button>
+      </div>
+      <div id="compatOut" style="margin-top:14px;" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= 10. PLATFORMS ================= -->
   <section id="ws-platforms" class="hidden" aria-label="منصاتي" data-ta="aria-label:nav.platforms">
     <div class="sec-head">
@@ -2122,10 +2939,10 @@ button { font-family: inherit; }
   <div class="wrap">
     <div class="footer-in">
       <div style="max-width:62ch;">
-        <span data-t="footer.text">هويّة — تحليل محلي 100% داخل متصفحك. الفحص يثبت السلامة التركيبية والرياضية فقط ولا يغني عن التحقق الرسمي من السجل المدني.</span>
+        <span data-t="footer.text">شفرة — تحليل محلي 100% داخل متصفحك. الفحص يثبت السلامة التركيبية والرياضية فقط ولا يغني عن التحقق الرسمي من السجل المدني.</span>
       </div>
       <div style="text-align:end;">
-        <div class="mono" style="font-size:.72rem; color:var(--muted);" data-t="footer.credit">مبني على أداة هويّة مفتوحة المصدر</div>
+        <div class="mono" style="font-size:.72rem; color:var(--muted);" data-t="footer.credit">شفرة — أداة محلية بالكامل، من غير أي سيرفر</div>
       </div>
     </div>
     <details class="shortcuts">
@@ -2347,7 +3164,7 @@ button { font-family: inherit; }
     'scan.hint': ['صوّر الأرقام قريبة وبإضاءة كويسة. الصورة بتتعالج جوّه المتصفح ومش بتتبعت لأي مكان.', 'Shoot the digits close up in good light. The image is processed in your browser and never uploaded.'],
     'batch.xlsx': ['تنزيل Excel', 'Download Excel'],
     'footer.text': [APP.ar + ' — تحليل محلي 100% داخل متصفحك. الفحص يثبت السلامة التركيبية والرياضية فقط ولا يغني عن التحقق الرسمي من السجل المدني.', APP.en + ' — 100% local analysis in your browser. This check proves structural and mathematical validity only and does not replace official Civil Registry verification.'],
-    'footer.credit': ['مبني على أداة هويّة مفتوحة المصدر', 'Built on the open-source Hawiyya tool'],
+    'footer.credit': ['شفرة — أداة محلية بالكامل، من غير أي سيرفر', 'Built on the open-source Hawiyya tool'],
     'keys.title': ['اختصارات لوحة المفاتيح', 'Keyboard shortcuts'],
     'bday.tabs': ['أقسام المناسبات', 'Occasion sections'],
     'bday.tabMe': ['عيد ميلادي', 'My birthday'],
@@ -2796,7 +3613,7 @@ button { font-family: inherit; }
     document.getElementById('iconMoon').classList.toggle('hidden', state.theme === 'dark');
     document.getElementById('iconSun').classList.toggle('hidden', state.theme === 'light');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#080f22' : '#14244d');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#060a16' : '#ffffff');
   }
 
   var savedTheme = (function () { try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; } })();
@@ -2811,7 +3628,7 @@ button { font-family: inherit; }
   /* ------------------------------------------------------------------ */
   /* 6. WORKSPACE NAVIGATION (glass rail + mobile dock)                   */
   /* ------------------------------------------------------------------ */
-  var WS = ['analyzer', 'compare', 'batch', 'builder', 'studio', 'guide', 'services', 'birthday', 'tools', 'platforms'];
+  var WS = ['home', 'analyzer', 'compare', 'builder', 'studio', 'share', 'age', 'greeting', 'memory', 'compat', 'guide', 'services', 'birthday', 'tools', 'platforms'];
 
   function moveIndicator(navId, indId) {
     var nav = document.getElementById(navId);
@@ -2819,7 +3636,7 @@ button { font-family: inherit; }
     if (!nav || !ind) return;
     if (!nav.offsetWidth || getComputedStyle(nav).display === 'none') { ind.classList.remove('is-on'); return; }
     var active = nav.querySelector('.nav-btn[aria-selected="true"]');
-    if (!active) return;
+    if (!active) { ind.classList.remove('is-on'); return; }
     var nr = nav.getBoundingClientRect();
     var br = active.getBoundingClientRect();
     if (!br.width) return;
@@ -2856,6 +3673,7 @@ button { font-family: inherit; }
       btn.setAttribute('aria-selected', String(btn.dataset.ws === ws));
     });
     try { history.replaceState(null, '', '#' + ws); } catch (_) {}
+    if (window.__shafraV5OnWs) { try { window.__shafraV5OnWs(ws); } catch (_) {} }
     requestAnimationFrame(syncIndicators);
 
     if (ws === 'compare') updateCompMobileTabs();
@@ -2879,7 +3697,7 @@ button { font-family: inherit; }
   });
   document.getElementById('brandHome').addEventListener('click', function (e) {
     e.preventDefault();
-    switchWorkspace('analyzer');
+    switchWorkspace('home');
   });
   window.addEventListener('resize', function () {
     syncIndicators();
@@ -3513,6 +4331,7 @@ button { font-family: inherit; }
   /* ------------------------------------------------------------------ */
   /* 10. BATCH                                                            */
   /* ------------------------------------------------------------------ */
+  if (document.getElementById('batchRun')) {
   var batchInput = document.getElementById('batchInput');
   var batchStats = document.getElementById('batchStats');
   var batchTableWrap = document.getElementById('batchTableWrap');
@@ -3641,6 +4460,8 @@ button { font-family: inherit; }
   });
 
   /* ------------------------------------------------------------------ */
+  }
+
   /* 11. BUILDER                                                          */
   /* ------------------------------------------------------------------ */
   var genGov = document.getElementById('genGov');
@@ -6105,7 +6926,6 @@ button { font-family: inherit; }
       buildGen();
     }
 
-    if (state.batchRows.length) runBatch();
     renderRegionChips();
     renderGovGrid();
     drawStudioCanvas();
@@ -6117,6 +6937,7 @@ button { font-family: inherit; }
     drawOtherCard();
     toolsRender();
     pwaApplyManifest();
+    if (window.__shafraV5Relang) { try { window.__shafraV5Relang(); } catch (_) {} }
     requestAnimationFrame(syncIndicators);
   }
 
@@ -6650,6 +7471,1129 @@ button { font-family: inherit; }
   }
 
   /* ------------------------------------------------------------------ */
+  /* v5 layer — home dashboard, tool palette, eligibility, seats, card    */
+  /* ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ */
+  /* 29. v5 — HOME DASHBOARD, TOOL PALETTE, SHARED BITS                    */
+  /* ------------------------------------------------------------------ */
+  var V5_GROUPS = [
+    { id: 'analyze', ar: 'التحليل', en: 'Analysis' },
+    { id: 'class', ar: 'كروت ومشاركة', short: 'كروت', en: 'Cards & sharing', enShort: 'Cards' },
+    { id: 'fun', ar: 'ترفيه', en: 'Fun' },
+    { id: 'know', ar: 'المعرفة', en: 'Reference' },
+    { id: 'mine', ar: 'منصاتي', en: 'My platforms' }
+  ];
+
+  var V5_TOOLS = [
+    { id: 'analyzer', g: 'analyze', ic: 'id', ar: ['المُحلّل', 'السن الدقيق والمحافظة والنوع والتاريخ الهجري.'], en: ['Analyzer', 'Every detail of a national ID: exact age, governorate, gender, Hijri date.'] },
+    { id: 'compare', g: 'analyze', ic: 'compare', ar: ['المقارنة', 'الفرق بين رقمين باليوم والسنة.'], en: ['Compare', 'Compare two IDs and see the gap in days and years.'] },
+    { id: 'builder', g: 'analyze', ic: 'hash', ar: ['مولّد رقم', 'رقم صحيح للاختبار من تاريخ ومحافظة.'], en: ['ID builder', 'Build a valid test ID from a date, governorate and gender.'] },
+    { id: 'share', g: 'class', ic: 'image', ar: ['مشاركة كصورة', 'كارت لولي الأمر والرقم مخفي جزئيًا.'], en: ['Share as image', 'A parent-friendly card with the ID partly hidden.'] },
+    { id: 'studio', g: 'class', ic: 'card', ar: ['بطاقة PNG', 'بطاقة ملخص بثلاث مقاسات ومظاهر.'], en: ['PNG card', 'A summary card in three sizes and three themes.'] },
+    { id: 'age', g: 'fun', ic: 'clock', ar: ['العمر بالثواني', 'كام ثانية ويوم ونبضة قلب عشتها.'], en: ['Age in seconds', 'How many seconds, days and heartbeats you have lived.'] },
+    { id: 'greeting', g: 'fun', ic: 'gift', ar: ['بطاقة تهنئة', 'كارت جاهز للمشاركة في ثانية.'], en: ['Greeting card', 'Pick an occasion and a name, get a share-ready card.'] },
+    { id: 'memory', g: 'fun', ic: 'game', ar: ['لعبة الذاكرة', 'وصّل الكروت بأقل عدد حركات.'], en: ['Memory game', 'Flip the cards and pair them in the fewest moves.'] },
+    { id: 'compat', g: 'fun', ic: 'heart', ar: ['التوافق بين اسمين', 'نسبة توافق بشكل مضحك.'], en: ['Name match', 'A playful compatibility score for two names.'] },
+    { id: 'guide', g: 'know', ic: 'book', ar: ['الدليل', 'أكواد المحافظات والشائعات.'], en: ['Guide', 'Governorate codes, myths, and how the card reads.'] },
+    { id: 'services', g: 'know', ic: 'globe', ar: ['خدمات مصرية', 'لينكات الخدمات الرسمية.'], en: ['Egypt services', 'Official service links in one place.'] },
+    { id: 'birthday', g: 'know', ic: 'cake', ar: ['عيد الميلاد', 'عدّاد وكارت معايدة وذكرى.'], en: ['Birthday', 'Countdown, greeting card and memories.'] },
+    { id: 'tools', g: 'know', ic: 'calc', ar: ['حاسبات', 'فرق العمر والرقم مقابل تاريخ.'], en: ['Calculators', 'Age gap between two people, and ID versus a birth date.'] },
+    { id: 'platforms', g: 'mine', ic: 'grid', ar: ['منصاتي', 'أربع منصات تعليمية.'], en: ['My platforms', 'Four learning platforms, each opens in a new tab.'] }
+  ];
+
+  var V5_SVG = {
+    id: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.2" cy="12" r="2.1"/><path d="M13.5 10.2h5M13.5 13.8h3.4"/>',
+    compare: '<path d="M12 3v18"/><path d="M4 7h4M4 17h4M16 7h4M16 17h4"/><path d="m6 4 2 3M18 20l-2-3"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9.5 4v16"/>',
+    hash: '<path d="M4 9h16M4 15h16M10 3.5 8 20.5M16 3.5l-2 17"/>',
+    check: '<path d="M7 4h10a2 2 0 0 1 2 2v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6a2 2 0 0 1 2-2z"/><path d="M9 3.4h6v2.2H9z"/><path d="m8.8 13.2 2.1 2.1 4.3-4.5"/>',
+    seat: '<rect x="3" y="4.5" width="18" height="15" rx="2.4"/><path d="M7.2 9h4.4M7.2 12.4h7.6M7.2 15.8h5.2"/><circle cx="17" cy="8.6" r="1.9"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="m20.4 15.6-4.8-4.8L5.2 20.4"/>',
+    card: '<rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M2.5 9.6h19"/><path d="M6.4 14.4h4.2"/>',
+    clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/>',
+    gift: '<rect x="3.4" y="8.6" width="17.2" height="11.6" rx="2"/><path d="M2.6 8.6h18.8M12 8.6v11.6"/><path d="M12 8.6S10.4 3.6 8 4.4s.4 4.2 4 4.2z"/><path d="M12 8.6s1.6-5 4-4.2-.4 4.2-4 4.2z"/>',
+    game: '<rect x="3" y="4.4" width="7.4" height="7.4" rx="1.8"/><rect x="13.6" y="4.4" width="7.4" height="7.4" rx="1.8"/><rect x="3" y="13.8" width="7.4" height="6.2" rx="1.8"/><rect x="13.6" y="13.8" width="7.4" height="6.2" rx="1.8"/>',
+    heart: '<path d="M12 20.2s-7.6-4.6-7.6-9.4a4.2 4.2 0 0 1 7.6-2.5 4.2 4.2 0 0 1 7.6 2.5c0 4.8-7.6 9.4-7.6 9.4z"/>',
+    book: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 1 3 18.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 0 21 18.5z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/>',
+    cake: '<path d="M4 20h16M4.5 20v-5.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 12.6c1.2 0 1.8-.9 3-.9s1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9 1.8-.9 3-.9 1.8.9 3 .9"/><path d="M12 12V8.4"/><circle cx="12" cy="6.2" r="1.7"/>',
+    calc: '<rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M7.6 7.4h8.8M8.2 12h.01M12 12h.01M15.8 12h.01M8.2 16h.01M12 16h.01M15.8 16h.01"/>',
+    grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+    home: '<path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M9.6 20.6v-6.2h4.8v6.2"/>'
+  };
+
+  function v5Icon(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (V5_SVG[name] || V5_SVG.grid) + '</svg>';
+  }
+
+  function v5Tool(id) {
+    for (var i = 0; i < V5_TOOLS.length; i++) if (V5_TOOLS[i].id === id) return V5_TOOLS[i];
+    return null;
+  }
+  function v5Name(tool) { return LANG === 'en' ? tool.en[0] : tool.ar[0]; }
+  function v5Desc(tool) { return LANG === 'en' ? tool.en[1] : tool.ar[1]; }
+  function v5GroupName(gid) {
+    for (var i = 0; i < V5_GROUPS.length; i++) if (V5_GROUPS[i].id === gid) return LANG === 'en' ? V5_GROUPS[i].en : V5_GROUPS[i].ar;
+    return '';
+  }
+
+  function v5Go(ws) {
+    closePalette();
+    switchWorkspace(ws);
+  }
+
+  function v5ToolCards(groupId) {
+    return V5_TOOLS.filter(function (tool) { return tool.g === groupId; }).map(function (tool) {
+      return '<button type="button" class="v5-card" data-v5go="' + tool.id + '">' +
+        '<span class="v5-card-ico">' + v5Icon(tool.ic) + '</span>' +
+        '<span class="v5-card-body">' +
+          '<span class="v5-card-name">' + v5Name(tool) + '</span>' +
+          '<span class="v5-card-desc">' + v5Desc(tool) + '</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function v5BindCards(root) {
+    root.querySelectorAll('[data-v5go]').forEach(function (btn) {
+      btn.addEventListener('click', function () { v5Go(btn.getAttribute('data-v5go')); });
+    });
+  }
+
+  var homeGroup = 0;
+
+  function renderHome() {
+    var wrap = document.getElementById('homeGroups');
+    if (!wrap) return;
+    if (homeGroup >= V5_GROUPS.length) homeGroup = 0;
+
+    var tabs = V5_GROUPS.map(function (g, i) {
+      var label = LANG === 'en' ? (g.enShort || g.en) : (g.short || g.ar);
+      return '<button type="button" role="tab" data-hg="' + i + '" aria-selected="' + (i === homeGroup ? 'true' : 'false') + '">' +
+        label + '</button>';
+    }).join('');
+
+    var g = V5_GROUPS[homeGroup];
+    var all = V5_GROUPS.map(function (grp) {
+      return '<div class="v5-group">' +
+        '<div class="v5-group-head"><h2>' + (LANG === 'en' ? grp.en : grp.ar) + '</h2></div>' +
+        '<div class="v5-grid">' + v5ToolCards(grp.id) + '</div>' +
+      '</div>';
+    }).join('');
+
+    wrap.innerHTML =
+      '<div class="v5-tabs" role="tablist">' + tabs + '</div>' +
+      '<div class="v5-grid v5-tabgrid">' + v5ToolCards(g.id) + '</div>' +
+      '<div class="v5-all">' + all + '</div>';
+
+    wrap.querySelectorAll('[data-hg]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        homeGroup = Number(btn.getAttribute('data-hg'));
+        renderHome();
+      });
+    });
+    v5BindCards(wrap);
+
+    var count = document.getElementById('homeToolCount');
+    if (count) count.textContent = V5_TOOLS.length;
+  }
+
+  function renderPalette() {
+    var body = document.getElementById('paletteBody');
+    if (!body) return;
+    body.innerHTML = V5_GROUPS.map(function (g) {
+      return '<div class="v5-group">' +
+        '<div class="v5-group-head"><h2>' + (LANG === 'en' ? g.en : g.ar) + '</h2></div>' +
+        '<div class="v5-grid">' + v5ToolCards(g.id) + '</div>' +
+      '</div>';
+    }).join('');
+    v5BindCards(body);
+  }
+
+  var paletteEl = document.getElementById('palette');
+  var paletteOpen = false;
+  function openPalette() {
+    if (!paletteEl) return;
+    renderPalette();
+    paletteEl.classList.add('is-open');
+    paletteEl.setAttribute('aria-hidden', 'false');
+    paletteOpen = true;
+    var first = paletteEl.querySelector('[data-v5go]');
+    if (first) try { first.focus({ preventScroll: true }); } catch (_) {}
+  }
+  function closePalette() {
+    if (!paletteEl || !paletteOpen) return;
+    paletteEl.classList.remove('is-open');
+    paletteEl.setAttribute('aria-hidden', 'true');
+    paletteOpen = false;
+  }
+  document.querySelectorAll('[data-palette]').forEach(function (btn) {
+    btn.addEventListener('click', openPalette);
+  });
+  var paletteCloseBtn = document.getElementById('paletteClose');
+  if (paletteCloseBtn) paletteCloseBtn.addEventListener('click', closePalette);
+  if (paletteEl) paletteEl.addEventListener('click', function (e) { if (e.target === paletteEl) closePalette(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && paletteOpen) closePalette();
+  });
+
+  /* keep the palette buttons marked as the active tab when the current
+     workspace is not one of the primary rail/dock entries */
+  function v5SyncNav(ws) {
+    var primary = ['home', 'analyzer', 'batch', 'eligibility', 'seats', 'share'];
+    var inPrimary = primary.indexOf(ws) !== -1;
+    var railMore = document.getElementById('railMore');
+    var dockMore = document.getElementById('dockMore');
+    if (railMore) railMore.setAttribute('aria-selected', String(!inPrimary));
+    if (dockMore) dockMore.setAttribute('aria-selected', String(!inPrimary));
+    requestAnimationFrame(syncIndicators);
+  }
+
+  /* home quick input → analyzer */
+  function initHome() {
+    var input = document.getElementById('homeId');
+    var go = document.getElementById('homeGo');
+    if (!input || !go) return;
+    var run = function () {
+      var id = sanitize(input.value);
+      if (id.length !== 14) {
+        showToast(t('الرقم لازم يكون 14 رقم', 'The ID needs 14 digits'));
+        input.focus();
+        return;
+      }
+      setMainValue(id);
+      switchWorkspace('analyzer');
+    };
+    go.addEventListener('click', run);
+    input.addEventListener('input', function () {
+      var id = sanitize(input.value);
+      if (toWestern(input.value) !== id) input.value = id;
+    });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+    renderHome();
+  }
+
+
+  /* shared date + number helpers (share card + age tool) */
+  function fmtNum(n) {
+    try { return new Intl.NumberFormat('en-US').format(n); } catch (_) { return String(n); }
+  }
+
+  /* "6 سنة" when the months and days are zero, otherwise the full reading */
+  function ageWords(age) {
+    if (LANG === 'en') {
+      if (!age.months && !age.days) return age.years + 'y';
+      if (!age.days) return age.years + 'y ' + age.months + 'm';
+      return age.years + 'y ' + age.months + 'm ' + age.days + 'd';
+    }
+    if (!age.months && !age.days) return age.years + ' سنة';
+    if (!age.days) return age.years + ' سنة و ' + age.months + ' شهر';
+    return age.years + ' سنة و ' + age.months + ' شهر و ' + age.days + ' يوم';
+  }
+
+
+
+  /* (seat numbers removed with the classroom tools) */
+
+  /* ------------------------------------------------------------------ */
+  /* 32. v5 — SHARE CARD (parent-friendly image)                          */
+  /* ------------------------------------------------------------------ */
+  var shareSize = 'portrait';
+  var shareMaskMode = 'tail';
+
+  function shareGroup(s) {
+    return String(s).replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  function shareMasked(id, mode) {
+    if (!/^\d{14}$/.test(id)) return '•••• •••• •••• ••';
+    if (mode === 'tail') return shareGroup(id.slice(0, 9) + '•••••');
+    if (mode === 'mid') return shareGroup(id.slice(0, 4) + '••••••' + id.slice(10));
+    return shareGroup('••••••••••••' + id.slice(12));
+  }
+
+  function shareState() {
+    var name = (document.getElementById('shareName').value || '').trim();
+    var grade = (document.getElementById('shareGrade').value || '').trim();
+    var id = sanitize(document.getElementById('shareId').value);
+    return { name: name, grade: grade, id: id, parsed: id.length === 14 ? parseId(id) : null };
+  }
+
+  function shareMaskedGroups(id, mode) {
+    if (!/^\d{14}$/.test(id)) return '•••• •••• •••• ••';
+    if (mode === 'tail') return id.slice(0, 4) + ' ' + id.slice(4, 8) + ' ' + id.slice(8, 9) + '•••••';
+    if (mode === 'mid') return id.slice(0, 4) + ' •••••• ' + id.slice(10, 13) + ' ' + id.slice(13);
+    return '•••• •••• •••• ' + id.slice(12);
+  }
+
+  function shareHasArabic(s) { return /[\u0600-\u06FF]/.test(String(s)); }
+
+  function drawShareCard() {
+    var cv = document.getElementById('shareCanvas');
+    if (!cv) return;
+    var EN = LANG === 'en';
+    var W = 1080;
+    var H = shareSize === 'square' ? 1080 : 1350;
+    cv.width = W;
+    cv.height = H;
+    var ctx = cv.getContext('2d');
+    var st = shareState();
+
+    var LY = shareSize === 'square'
+      ? { nameY: 252, gradeY: 298, panelY: 340, panelH: 420, cellTop: 368, cellH: 104, gap: 14, divY: 626, idLblY: 662, idValY: 722, footLine: 962, urlY: 1012, noteY: 1044 }
+      : { nameY: 300, gradeY: 352, panelY: 402, panelH: 560, cellTop: 442, cellH: 132, gap: 16, divY: 764, idLblY: 806, idValY: 884, footLine: 1180, urlY: 1230, noteY: 1262 };
+
+    var bg = ctx.createLinearGradient(0, 0, W * .4, H);
+    bg.addColorStop(0, '#1c3060');
+    bg.addColorStop(.55, '#101d3d');
+    bg.addColorStop(1, '#080f22');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * .95, -H * .04, 10, W * .95, -H * .04, W * .95);
+    glow.addColorStop(0, 'rgba(240,192,64,.34)');
+    glow.addColorStop(1, 'rgba(240,192,64,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow2 = ctx.createRadialGradient(0, H * 1.02, 10, 0, H * 1.02, W * .8);
+    glow2.addColorStop(0, 'rgba(58,110,196,.30)');
+    glow2.addColorStop(1, 'rgba(58,110,196,0)');
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(255,255,255,.05)';
+    for (var x = 30; x < W; x += 44) {
+      for (var y = 30; y < H; y += 44) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    var pad = 64;
+    var xR = W - pad, xL = pad;
+    var edge = EN ? xL : xR;
+    ctx.direction = EN ? 'ltr' : 'rtl';
+
+    var g = ctx.createLinearGradient(edge - 120, 0, edge, 0);
+    g.addColorStop(0, '#f0c040');
+    g.addColorStop(1, '#d4a83a');
+    ctx.fillStyle = g;
+    roundRect(ctx, EN ? edge : edge - 120, pad, 120, 7, 3.5);
+    ctx.fill();
+
+    ctx.textAlign = EN ? 'left' : 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 50px "Cairo", "Tajawal", sans-serif';
+    ctx.fillText(appName(), edge, pad + 68);
+
+    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.font = '600 25px "Tajawal", sans-serif';
+    ctx.fillText(t('كارت بيانات', 'Data card'), edge, pad + 108);
+
+    var name = (st.name || t('الاسم', 'Name')).trim();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 64px "Cairo", "Tajawal", sans-serif';
+    var nm = name;
+    while (ctx.measureText(nm).width > W - pad * 2 - 24 && nm.length > 5) nm = nm.slice(0, -1);
+    if (nm !== name) nm += '…';
+    ctx.fillText(nm, edge, LY.nameY);
+
+    if (st.grade) {
+      ctx.fillStyle = '#ffd877';
+      ctx.font = '800 29px "Tajawal", sans-serif';
+      ctx.fillText(st.grade, edge, LY.gradeY);
+    }
+
+    ctx.fillStyle = 'rgba(255,255,255,.055)';
+    ctx.strokeStyle = 'rgba(240,192,64,.28)';
+    ctx.lineWidth = 2;
+    roundRect(ctx, pad, LY.panelY, W - pad * 2, LY.panelH, 30);
+    ctx.fill();
+    ctx.stroke();
+
+    var p = st.parsed;
+    var cells = [
+      [t('تاريخ الميلاد', 'Birth date'), p && p.dateValid ? p.gregNum : '—'],
+      [t('السن', 'Age'), p && p.age ? ageWords(p.age) : '—'],
+      [t('المحافظة', 'Governorate'), p && p.gov ? govName(p.gov) : '—'],
+      [t('النوع', 'Gender'), p ? p.genderLabel : '—']
+    ];
+
+    var cellW = (W - pad * 2 - 56) / 2;
+    cells.forEach(function (cell, i) {
+      var col = i % 2, row = Math.floor(i / 2);
+      var cx = EN ? (pad + 18 + col * (cellW + 20)) : (xR - 18 - col * (cellW + 20) - cellW);
+      var cy = LY.cellTop + row * (LY.cellH + LY.gap);
+      ctx.fillStyle = 'rgba(255,255,255,.045)';
+      roundRect(ctx, cx, cy, cellW, LY.cellH, 18);
+      ctx.fill();
+
+      ctx.direction = 'rtl';
+      ctx.textAlign = EN ? 'left' : 'right';
+      ctx.fillStyle = 'rgba(255,255,255,.52)';
+      ctx.font = '600 22px "Tajawal", sans-serif';
+      ctx.fillText(cell[0], EN ? cx + 18 : cx + cellW - 18, cy + 34);
+
+      var val = String(cell[1]);
+      var arabic = shareHasArabic(val);
+      ctx.direction = arabic ? 'rtl' : 'ltr';
+      ctx.textAlign = EN ? 'left' : 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 33px "Tajawal", sans-serif';
+      ctx.fillText(val, EN ? cx + 18 : cx + cellW - 18, cy + LY.cellH - 30);
+    });
+
+    var dg = ctx.createLinearGradient(pad + 30, 0, W - pad - 30, 0);
+    dg.addColorStop(0, 'rgba(240,192,64,0)');
+    dg.addColorStop(.5, 'rgba(240,192,64,.45)');
+    dg.addColorStop(1, 'rgba(240,192,64,0)');
+    ctx.fillStyle = dg;
+    ctx.fillRect(pad + 30, LY.divY, W - pad * 2 - 60, 2);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = EN ? 'left' : 'right';
+    ctx.fillStyle = 'rgba(255,255,255,.52)';
+    ctx.font = '600 22px "Tajawal", sans-serif';
+    ctx.fillText(t('الرقم القومي', 'National ID'), edge, LY.idLblY);
+
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffd877';
+    ctx.font = '800 42px "JetBrains Mono", ui-monospace, monospace';
+    ctx.fillText(shareMaskedGroups(st.id, shareMaskMode), W / 2, LY.idValY);
+
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    ctx.fillRect(pad, LY.footLine, W - pad * 2, 1);
+
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.46)';
+    ctx.font = '600 21px "Tajawal", sans-serif';
+    ctx.fillText('nudrusm3an.vercel.app/shafra', W / 2, LY.urlY);
+
+    ctx.direction = 'rtl';
+    ctx.fillStyle = 'rgba(255,255,255,.38)';
+    ctx.font = '600 20px "Tajawal", sans-serif';
+    ctx.fillText(t('الرقم مخفي جزئيًا لحماية الخصوصية', 'ID partly hidden for privacy'), W / 2, LY.noteY);
+
+    if (!p) {
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,.72)';
+      ctx.font = '700 23px "Tajawal", sans-serif';
+      ctx.fillText(t('اكتب رقم قومي صحيح (14 رقم) عشان البيانات تظهر', 'Enter a valid 14-digit ID to fill the data'), W / 2, LY.panelY + LY.panelH - 30);
+    }
+  }
+
+  function shareBlob(cb) {
+    var cv = document.getElementById('shareCanvas');
+    if (!cv) return;
+    drawShareCard();
+    cv.toBlob(function (blob) { if (blob) cb(blob); }, 'image/png');
+  }
+
+  function shareFileName() {
+    var st = shareState();
+    var base = (st.name || 'student').replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 30);
+    return 'shafra-' + base + '.png';
+  }
+
+  function initShare() {
+    var cv = document.getElementById('shareCanvas');
+    if (!cv) return;
+
+    var inputs = ['shareName', 'shareGrade', 'shareId'];
+    inputs.forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', function () {
+        if (id === 'shareId') {
+          var clean = sanitize(el.value);
+          if (toWestern(el.value) !== clean) el.value = clean;
+        }
+        drawShareCard();
+      });
+    });
+
+    document.getElementById('shareMask').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-mask]');
+      if (!btn) return;
+      shareMaskMode = btn.getAttribute('data-mask');
+      this.querySelectorAll('button[data-mask]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-mask') === shareMaskMode));
+      });
+      drawShareCard();
+    });
+
+    document.getElementById('shareSize').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-size]');
+      if (!btn) return;
+      shareSize = btn.getAttribute('data-size');
+      this.querySelectorAll('button[data-size]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-size') === shareSize));
+      });
+      drawShareCard();
+    });
+
+    document.getElementById('shareDownload').addEventListener('click', function () {
+      shareBlob(function (blob) {
+        downloadBlob(blob, shareFileName());
+        showToast(t('تم تنزيل الصورة', 'Image downloaded'));
+      });
+    });
+
+    document.getElementById('shareCopy').addEventListener('click', function () {
+      shareBlob(function (blob) {
+        if (!navigator.clipboard || !window.ClipboardItem) {
+          showToast(t('النسخ مش مدعوم هنا — نزّل الصورة', 'Copy is not supported here — download instead'));
+          return;
+        }
+        try {
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+            showToast(t('الصورة اتنسخت', 'Image copied'));
+          }).catch(function () {
+            showToast(t('النسخ مش مدعوم هنا — نزّل الصورة', 'Copy is not supported here — download instead'));
+          });
+        } catch (_) {
+          showToast(t('النسخ مش مدعوم هنا — نزّل الصورة', 'Copy is not supported here — download instead'));
+        }
+      });
+    });
+
+    document.getElementById('shareNative').addEventListener('click', function () {
+      shareBlob(function (blob) {
+        var file = null;
+        try { file = new File([blob], shareFileName(), { type: 'image/png' }); } catch (_) { file = null; }
+        var text = t('كارت بيانات من شفرة', 'A data card from Shifra');
+        if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], text: text }).catch(function () {
+            downloadBlob(blob, shareFileName());
+          });
+        } else {
+          downloadBlob(blob, shareFileName());
+          showToast(t('المشاركة المباشرة مش متاحة — نزّلنا الصورة', 'Direct share is unavailable — image downloaded'));
+        }
+      });
+    });
+
+    drawShareCard();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 33. v5 — AGE IN SECONDS                                              */
+  /* ------------------------------------------------------------------ */
+  var ageBirthDate = null;
+  var ageTimer = 0;
+
+  function ageSetFromDate(d) {
+    ageBirthDate = d;
+    ageTick();
+    if (!ageTimer) ageTimer = setInterval(ageTick, 1000);
+  }
+
+  function ageTick() {
+    if (!ageBirthDate) return;
+    var now = new Date();
+    var ms = now.getTime() - ageBirthDate.getTime();
+    if (ms < 0) ms = 0;
+    var sec = Math.floor(ms / 1000);
+    var set = function (id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = fmtNum(val);
+    };
+    set('ageSec', sec);
+    set('ageDay', Math.floor(sec / 86400));
+    set('ageBeat', Math.floor(sec * 70 / 60));
+    set('ageBreath', Math.floor(sec * 16 / 60));
+
+    var extra = document.getElementById('ageExtra');
+    if (!extra) return;
+    var parts = ageParts(ageBirthDate, now);
+    var next = getNextBirthday(ageBirthDate, now);
+    var sleepHours = Math.floor(sec / 3600 * 8 / 24);
+    var cells = [
+      [t('العمر', 'Age'), t(parts.years + ' سنة و ' + parts.months + ' شهر و ' + parts.days + ' يوم', parts.years + 'y ' + parts.months + 'm ' + parts.days + 'd')],
+      [t('بالساعات', 'Hours'), fmtNum(Math.floor(sec / 3600))],
+      [t('بالأسابيع', 'Weeks'), fmtNum(Math.floor(sec / 604800))],
+      [t('ساعات نوم (٨ ساعات/يوم)', 'Hours slept (8h/day)'), fmtNum(sleepHours)],
+      [t('عيد الميلاد الجاي', 'Next birthday'), next ? t('بعد ' + next.days + ' يوم', 'in ' + next.days + ' days') : '—'],
+      [t('يوم الميلاد', 'Born on'), (LANG === 'en' ? EN_DAYS : AR_DAYS)[ageBirthDate.getDay()]]
+    ];
+    extra.innerHTML = '<div class="elig-rows">' + cells.map(function (c) {
+      return '<div class="elig-cell"><span class="elig-cell-k">' + c[0] + '</span><span class="elig-cell-v">' + c[1] + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function initAge() {
+    var dateInput = document.getElementById('ageBirth');
+    var idInput = document.getElementById('ageId');
+    if (!dateInput) return;
+    var run = function () {
+      var v = dateInput.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        showToast(t('اختار تاريخ الميلاد', 'Pick a birth date'));
+        return;
+      }
+      var d = new Date(v + 'T00:00:00');
+      if (isNaN(d.getTime()) || d > new Date()) {
+        showToast(t('التاريخ مش صحيح', 'That date is not valid'));
+        return;
+      }
+      ageSetFromDate(d);
+    };
+    document.getElementById('ageRun').addEventListener('click', run);
+    dateInput.addEventListener('change', run);
+    idInput.addEventListener('input', function () {
+      var clean = sanitize(idInput.value);
+      if (toWestern(idInput.value) !== clean) idInput.value = clean;
+      if (clean.length === 14) {
+        var r = parseId(clean);
+        if (r && r.dateValid && r.birthDate) {
+          dateInput.value = r.birthDate.getFullYear() + '-' + pad2(r.birthDate.getMonth() + 1) + '-' + pad2(r.birthDate.getDate());
+          ageSetFromDate(r.birthDate);
+        }
+      }
+    });
+    document.getElementById('ageSample').addEventListener('click', function () {
+      var d = new Date(2005, 4, 21);
+      dateInput.value = '2005-05-21';
+      ageSetFromDate(d);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 34. v5 — GREETING CARD                                               */
+  /* ------------------------------------------------------------------ */
+  var greetTheme = 'gold';
+  var GREET_OCC = [
+    { id: 'bday', ar: 'عيد ميلاد', en: 'Birthday', glyph: '★', arLine: 'كل سنة وإنت طيب يا', enLine: 'Happy birthday,' },
+    { id: 'success', ar: 'نجاح وتفوق', en: 'Success', glyph: '✦', arLine: 'ألف مبروك النجاح يا', enLine: 'Congratulations,' },
+    { id: 'ramadan', ar: 'رمضان', en: 'Ramadan', glyph: '☾', arLine: 'رمضان كريم يا', enLine: 'Ramadan Kareem,' },
+    { id: 'eid', ar: 'عيد', en: 'Eid', glyph: '❖', arLine: 'كل عيد وإنت بخير يا', enLine: 'Eid Mubarak,' },
+    { id: 'thanks', ar: 'شكر وتقدير', en: 'Thank you', glyph: '✚', arLine: 'شكراً من القلب يا', enLine: 'Thank you,' },
+    { id: 'promo', ar: 'ترقية أو تعيين', en: 'New role', glyph: '▲', arLine: 'مبروك الترقية يا', enLine: 'Congrats on the new role,' },
+    { id: 'newborn', ar: 'مولود جديد', en: 'New baby', glyph: '●', arLine: 'ألف مبروك المولود يا', enLine: 'Congrats on the baby,' }
+  ];
+  var GREET_THEMES = {
+    gold: { bg1: '#1d1409', bg2: '#0a0704', accent: '#f0c040', ink: '#fff7e6', sub: 'rgba(255,247,230,.72)' },
+    navy: { bg1: '#1b2e5c', bg2: '#0a1229', accent: '#ffd877', ink: '#ffffff', sub: 'rgba(255,255,255,.72)' },
+    rose: { bg1: '#3a1020', bg2: '#180710', accent: '#ff9db4', ink: '#fff1f4', sub: 'rgba(255,241,244,.74)' },
+    green: { bg1: '#0d2b1e', bg2: '#06150f', accent: '#7ee0b0', ink: '#eafff4', sub: 'rgba(234,255,244,.72)' }
+  };
+
+  function greetOcc() {
+    var sel = document.getElementById('greetOccasion');
+    var id = sel ? sel.value : 'bday';
+    for (var i = 0; i < GREET_OCC.length; i++) if (GREET_OCC[i].id === id) return GREET_OCC[i];
+    return GREET_OCC[0];
+  }
+
+  function greetWrap(ctx, text, maxW) {
+    var words = String(text || '').split(/\s+/);
+    var lines = [], line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+    return lines.slice(0, 4);
+  }
+
+  function drawGreetCard() {
+    var cv = document.getElementById('greetCanvas');
+    if (!cv) return;
+    var EN = LANG === 'en';
+    var W = 1080, H = 1350;
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var th = GREET_THEMES[greetTheme] || GREET_THEMES.gold;
+    var occ = greetOcc();
+    var name = (document.getElementById('greetName').value || '').trim() || t('اسمك', 'your name');
+    var extra = (document.getElementById('greetLine').value || '').trim();
+
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, th.bg1);
+    bg.addColorStop(1, th.bg2);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W / 2, H * .18, 20, W / 2, H * .18, W * .78);
+    glow.addColorStop(0, th.accent + '66');
+    glow.addColorStop(1, th.accent + '00');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = th.accent + '55';
+    ctx.lineWidth = 3;
+    roundRect(ctx, 46, 46, W - 92, H - 92, 44);
+    ctx.stroke();
+
+    /* faint concentric arcs behind the medallion */
+    ctx.save();
+    ctx.strokeStyle = th.accent + '22';
+    ctx.lineWidth = 2;
+    [250, 320, 392].forEach(function (r) {
+      ctx.beginPath();
+      ctx.arc(W / 2, 372, r, Math.PI * 0.08, Math.PI * 0.92);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.direction = 'rtl';
+
+    /* glyph medallion */
+    ctx.beginPath();
+    ctx.arc(W / 2, 372, 104, 0, Math.PI * 2);
+    ctx.fillStyle = th.accent + '1f';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = th.accent + '88';
+    ctx.stroke();
+    ctx.fillStyle = th.accent;
+    ctx.font = '900 96px "Cairo", "Tajawal", sans-serif';
+    ctx.fillText(occ.glyph, W / 2, 372 + 33);
+
+    /* occasion */
+    ctx.fillStyle = th.accent;
+    ctx.font = '800 34px "Tajawal", sans-serif';
+    ctx.fillText(EN ? occ.en : occ.ar, W / 2, 552);
+
+    /* headline */
+    ctx.fillStyle = th.ink;
+    ctx.font = '900 62px "Cairo", "Tajawal", sans-serif';
+    var head = EN ? occ.enLine : occ.arLine;
+    ctx.fillText(head, W / 2, 654);
+
+    /* name */
+    ctx.fillStyle = th.accent;
+    ctx.font = '900 86px "Cairo", "Tajawal", sans-serif';
+    var nm = name;
+    while (ctx.measureText(nm).width > W - 220 && nm.length > 4) nm = nm.slice(0, -1);
+    ctx.fillText(nm, W / 2, 782);
+
+    /* divider */
+    var dg = ctx.createLinearGradient(W / 2 - 120, 0, W / 2 + 120, 0);
+    dg.addColorStop(0, th.accent + '00');
+    dg.addColorStop(.5, th.accent);
+    dg.addColorStop(1, th.accent + '00');
+    ctx.fillStyle = dg;
+    ctx.fillRect(W / 2 - 120, 848, 240, 4);
+
+    /* custom line */
+    ctx.fillStyle = th.sub;
+    ctx.font = '600 40px "Tajawal", sans-serif';
+    var lines = greetWrap(ctx, extra || (EN ? 'Wishing you the best, always.' : 'عقبال ما نفرح بيك دايماً.'), W - 300);
+    lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, 942 + i * 62); });
+
+    /* small flourish under the message */
+    ctx.fillStyle = th.accent + '99';
+    [-26, 0, 26].forEach(function (dx, i) {
+      ctx.beginPath();
+      ctx.arc(W / 2 + dx, 1108, i === 1 ? 5 : 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    /* footer */
+    ctx.fillStyle = th.sub;
+    ctx.font = '600 26px "Tajawal", sans-serif';
+    ctx.fillText(t('من شفرة', 'From Shifra'), W / 2, H - 128);
+    ctx.direction = 'ltr';
+    ctx.font = '600 22px "Tajawal", sans-serif';
+    ctx.fillText('nudrusm3an.vercel.app/shafra', W / 2, H - 92);
+  }
+
+  function initGreeting() {
+    var sel = document.getElementById('greetOccasion');
+    if (!sel) return;
+    sel.innerHTML = GREET_OCC.map(function (o) {
+      return '<option value="' + o.id + '">' + (LANG === 'en' ? o.en : o.ar) + '</option>';
+    }).join('');
+    ['greetName', 'greetLine'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', drawGreetCard);
+    });
+    sel.addEventListener('change', drawGreetCard);
+    document.getElementById('greetTheme').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-gt]');
+      if (!btn) return;
+      greetTheme = btn.getAttribute('data-gt');
+      this.querySelectorAll('button[data-gt]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-gt') === greetTheme));
+      });
+      drawGreetCard();
+    });
+    document.getElementById('greetDownload').addEventListener('click', function () {
+      var cv = document.getElementById('greetCanvas');
+      cv.toBlob(function (blob) { if (blob) { downloadBlob(blob, 'shafra-greeting.png'); showToast(t('تم تنزيل البطاقة', 'Card downloaded')); } }, 'image/png');
+    });
+    document.getElementById('greetShare').addEventListener('click', function () {
+      var cv = document.getElementById('greetCanvas');
+      cv.toBlob(function (blob) {
+        if (!blob) return;
+        var file = null;
+        try { file = new File([blob], 'shafra-greeting.png', { type: 'image/png' }); } catch (_) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], text: t('بطاقة تهنئة', 'A greeting card') }).catch(function () {
+            downloadBlob(blob, 'shafra-greeting.png');
+          });
+        } else {
+          downloadBlob(blob, 'shafra-greeting.png');
+          showToast(t('المشاركة المباشرة مش متاحة — نزّلنا البطاقة', 'Direct share is unavailable — card downloaded'));
+        }
+      }, 'image/png');
+    });
+    drawGreetCard();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 35. v5 — MEMORY GAME                                                 */
+  /* ------------------------------------------------------------------ */
+  var MEM_KEY = 'shafra_mem_best_v1';
+  var MEM_SYMBOLS = ['★', '●', '▲', '◆', '✦', '✚', '☾', '❖'];
+  var memDeck = [], memOpen = [], memMatched = 0, memMoves = 0, memLock = false;
+  var memStart = 0, memTicker = 0;
+
+  function memBestGet() {
+    try {
+      var raw = localStorage.getItem(MEM_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && typeof o.moves === 'number' && typeof o.sec === 'number') return o;
+    } catch (_) {}
+    return null;
+  }
+  function memBestSet(o) { try { localStorage.setItem(MEM_KEY, JSON.stringify(o)); } catch (_) {} }
+
+  function memFmtTime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function memRenderBest() {
+    var el = document.getElementById('memBest');
+    if (!el) return;
+    var b = memBestGet();
+    el.textContent = b ? (b.moves + ' · ' + memFmtTime(b.sec)) : '—';
+  }
+
+  function memTick() {
+    var el = document.getElementById('memTime');
+    if (!el || !memStart) return;
+    el.textContent = memFmtTime(Math.floor((Date.now() - memStart) / 1000));
+  }
+
+  function memBuild() {
+    var grid = document.getElementById('memGrid');
+    if (!grid) return;
+    var deck = MEM_SYMBOLS.concat(MEM_SYMBOLS);
+    for (var i = deck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    memDeck = deck;
+    memOpen = [];
+    memMatched = 0;
+    memMoves = 0;
+    memLock = false;
+    memStart = 0;
+    if (memTicker) { clearInterval(memTicker); memTicker = 0; }
+    document.getElementById('memMoves').textContent = '0';
+    document.getElementById('memTime').textContent = '0:00';
+    document.getElementById('memMsg').textContent = t('دوس على أي كارت للبداية.', 'Tap any card to start.');
+    grid.innerHTML = deck.map(function (sym, idx) {
+      return '<button type="button" class="memory-card" data-i="' + idx + '" aria-label="كارت">' +
+        '<span class="memory-face memory-front">?</span>' +
+        '<span class="memory-face memory-back">' + sym + '</span>' +
+      '</button>';
+    }).join('');
+    grid.querySelectorAll('.memory-card').forEach(function (card) {
+      card.addEventListener('click', function () { memFlip(card); });
+    });
+    memRenderBest();
+  }
+
+  function memFlip(card) {
+    if (memLock || card.classList.contains('is-open') || card.classList.contains('is-done')) return;
+    if (!memStart) {
+      memStart = Date.now();
+      if (memTicker) clearInterval(memTicker);
+      memTicker = setInterval(memTick, 500);
+    }
+    card.classList.add('is-open');
+    memOpen.push(card);
+    if (memOpen.length < 2) return;
+    memMoves += 1;
+    document.getElementById('memMoves').textContent = fmtNum(memMoves);
+    var a = memOpen[0], b = memOpen[1];
+    var sa = memDeck[Number(a.getAttribute('data-i'))];
+    var sb = memDeck[Number(b.getAttribute('data-i'))];
+    if (sa === sb) {
+      a.classList.add('is-done');
+      b.classList.add('is-done');
+      memOpen = [];
+      memMatched += 1;
+      if (memMatched === MEM_SYMBOLS.length) memWin();
+    } else {
+      memLock = true;
+      setTimeout(function () {
+        a.classList.remove('is-open');
+        b.classList.remove('is-open');
+        memOpen = [];
+        memLock = false;
+      }, 680);
+    }
+  }
+
+  function memWin() {
+    var sec = Math.floor((Date.now() - memStart) / 1000);
+    if (memTicker) { clearInterval(memTicker); memTicker = 0; }
+    var best = memBestGet();
+    var better = !best || memMoves < best.moves || (memMoves === best.moves && sec < best.sec);
+    if (better) memBestSet({ moves: memMoves, sec: sec });
+    memRenderBest();
+    document.getElementById('memMsg').textContent = better
+      ? t('أحسن نتيجة ليك! ' + memMoves + ' حركة في ' + memFmtTime(sec), 'Your best yet! ' + memMoves + ' moves in ' + memFmtTime(sec))
+      : t('خلصت في ' + memMoves + ' حركة و ' + memFmtTime(sec), 'Done in ' + memMoves + ' moves and ' + memFmtTime(sec));
+    showToast(t('مبروك! خلصت اللعبة', 'Nice — you cleared the board'));
+  }
+
+  function initMemory() {
+    var grid = document.getElementById('memGrid');
+    if (!grid) return;
+    document.getElementById('memRestart').addEventListener('click', memBuild);
+    memBuild();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 36. v5 — NAME MATCH                                                  */
+  /* ------------------------------------------------------------------ */
+  function compatNorm(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function compatScore(a, b) {
+    var s = [compatNorm(a), compatNorm(b)].sort().join('|');
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 35 + (Math.abs(h) % 61);
+  }
+
+  function compatVerdict(pct) {
+    if (pct >= 90) return [t('توافق أسطوري — الحكاية بدأت من زمان!', 'Legendary match — you two go way back.'), 'is-ok'];
+    if (pct >= 75) return [t('ماشيين مع بعض زي الشاي بالنعناع.', 'A pair that just works.'), 'is-ok'];
+    if (pct >= 60) return [t('توافق حلو — محتاج بس شوية تنازلات من الطرفين.', 'Good match — a little give and take and you are set.'), 'is-ok'];
+    if (pct >= 45) return [t('نص نص — الأيام هي اللي هتحكم.', 'Fifty-fifty — time will tell.'), ''];
+    return [t('الأرقام بتقول بعيد… بس الحب أعمى.', 'The numbers say no — but love is blind.'), 'is-high'];
+  }
+
+  function initCompat() {
+    var run = document.getElementById('compatRun');
+    if (!run) return;
+    var calc = function () {
+      var a = document.getElementById('compatA').value.trim();
+      var b = document.getElementById('compatB').value.trim();
+      var out = document.getElementById('compatOut');
+      if (!a || !b) {
+        showToast(t('اكتب الاسمين', 'Type both names'));
+        return;
+      }
+      var pct = compatScore(a, b);
+      var v = compatVerdict(pct);
+      out.innerHTML =
+        '<div class="compat-result">' +
+          '<div class="compat-ring"><b>' + fmtNum(pct) + '%</b></div>' +
+          '<div class="compat-text"><b>' + v[0] + '</b><span>' + t(a + ' + ' + b, a + ' + ' + b) + '</span></div>' +
+        '</div>' +
+        '<div class="compat-bar"><span style="width:' + pct + '%"></span></div>' +
+        '<p class="v5-hint" style="margin-top:9px;">' + t('للترفيه فقط — النسبة محسوبة من حروف الاسمين، مفيش أي أساس علمي.', 'For fun only — the score comes from the letters, with no science behind it.') + '</p>';
+    };
+    run.addEventListener('click', calc);
+    ['compatA', 'compatB'].forEach(function (id) {
+      document.getElementById(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') calc(); });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 37. v5 — STRINGS, LANGUAGE, WORKSPACE HOOKS                          */
+  /* ------------------------------------------------------------------ */
+  var V5_STR = {
+    'nav.home': ['الرئيسية', 'Home'],
+    'nav.eligibility': ['الأهلية للصف', 'Grade eligibility'],
+    'nav.seats': ['أرقام الجلوس', 'Seat numbers'],
+    'nav.share': ['مشاركة كصورة', 'Share as image'],
+    'nav.age': ['العمر بالثواني', 'Age in seconds'],
+    'nav.greeting': ['بطاقة تهنئة', 'Greeting card'],
+    'nav.memory': ['لعبة الذاكرة', 'Memory game'],
+    'nav.compat': ['التوافق بين اسمين', 'Name match'],
+    'nav.all': ['كل الأدوات', 'All tools'],
+    'nav.more': ['المزيد', 'More'],
+    'palette.kicker': ['شفرة — كل الأدوات', 'Shifra — all tools'],
+    'palette.title': ['اختار أداة', 'Pick a tool'],
+    'palette.close': ['قفل', 'Close'],
+    'batch.file': ['ارفع ملف', 'Upload file'],
+    'group.class': ['كروت ومشاركة', 'Cards & sharing'],
+    'group.fun': ['ترفيه', 'Fun'],
+
+    'home.kicker': ['كله جوّه متصفحك', 'Everything stays in your browser'],
+    'home.title1': ['رقم قومي واحد…', 'One national ID…'],
+    'home.title2': ['أدواتك في مكان واحد', 'all your tools in one place'],
+    'home.sub': ['حلّل الرقم القومي، اطّلع على السن والمحافظة، وجهّز كارت مشاركة — كله جوّه متصفحك، ومفيش أي رقم بيطلع من جهازك.', 'Analyze a national ID, read the age and governorate, and make a share card — all inside your browser, nothing leaves your device.'],
+    'home.go': ['حلّل الرقم', 'Analyze'],
+    'home.s1': ['محلي — مفيش سيرفر', 'local — no server'],
+    'home.s2v': ['أوفلاين', 'Offline'],
+    'home.s2': ['بيشتغل من غير نت', 'works with no network'],
+    'home.s3': ['أداة جاهزة', 'tools ready'],
+
+
+
+    'share.title': ['مشاركة النتيجة كصورة', 'Share the result as an image'],
+    'share.sub': ['كارت فيه البيانات والرقم مخفي جزئيًا — ينفع تبعته على واتساب.', 'A card with the details and the ID partly hidden — ready to send on WhatsApp.'],
+    'share.data': ['بيانات الكارت', 'Card details'],
+    'share.name': ['الاسم', 'Name'],
+    'share.grade': ['الصف', 'Grade'],
+    'share.id': ['الرقم القومي', 'National ID'],
+    'share.mask': ['إخفاء الرقم', 'Hide the ID'],
+    'share.maskTail': ['آخر ٥ خانات', 'Last 5'],
+    'share.maskMid': ['الوسط', 'Middle'],
+    'share.maskAll': ['كله إلا آخر رقمين', 'All but last 2'],
+    'share.size': ['مقاس الصورة', 'Image size'],
+    'share.sizeP': ['4:5', '4:5'],
+    'share.sizeS': ['مربع 1:1', 'Square 1:1'],
+    'share.download': ['تحميل الصورة', 'Download image'],
+    'share.share': ['مشاركة', 'Share'],
+    'share.copy': ['نسخ الصورة', 'Copy image'],
+    'share.hint': ['الصورة بتتولد جوّه المتصفح، والرقم اللي هيظهر فيها مخفي حسب اختيارك.', 'The image is built in your browser, and the ID shown is hidden the way you chose.'],
+    'share.canvas': ['معاينة كارت المشاركة', 'Share card preview'],
+    'share.local': ['مولّدة محليًا — مفيش رفع لأي مكان', 'built locally — nothing is uploaded'],
+
+    'age.title': ['حاسبة العمر بالثواني', 'Age in seconds'],
+    'age.sub': ['من تاريخ الميلاد: عشت كام ثانية ويوم، وكام نبضة قلب ونفس — بيتحدّث كل ثانية.', 'From a birth date: how many seconds and days you have lived, plus heartbeats and breaths — ticking live.'],
+    'age.inputTitle': ['تاريخ الميلاد', 'Birth date'],
+    'age.birth': ['تاريخ الميلاد', 'Birth date'],
+    'age.byId': ['أو اكتب الرقم القومي', 'Or type the national ID'],
+    'age.run': ['احسب', 'Calculate'],
+    'age.sample': ['مثال', 'Demo'],
+    'age.live': ['العدّاد الحي', 'Live counter'],
+    'age.sec': ['ثانية', 'seconds'],
+    'age.day': ['يوم', 'days'],
+    'age.beat': ['نبضة قلب', 'heartbeats'],
+    'age.breath': ['نفس', 'breaths'],
+
+    'greet.title': ['مولّد بطاقة تهنئة', 'Greeting card maker'],
+    'greet.sub': ['اختار المناسبة والاسم، وطلع كارت جاهز للمشاركة على واتساب أو فيسبوك.', 'Pick an occasion and a name, and get a card ready for WhatsApp or Facebook.'],
+    'greet.occasion': ['المناسبة', 'Occasion'],
+    'greet.name': ['الاسم', 'Name'],
+    'greet.line': ['سطر إضافي (اختياري)', 'Extra line (optional)'],
+    'greet.theme': ['الألوان', 'Colours'],
+    'greet.tGold': ['ذهبي', 'Gold'],
+    'greet.tNavy': ['كحلي', 'Navy'],
+    'greet.tRose': ['وردي', 'Rose'],
+    'greet.tGreen': ['أخضر', 'Green'],
+    'greet.download': ['تحميل الصورة', 'Download image'],
+    'greet.share': ['مشاركة', 'Share'],
+    'greet.canvas': ['معاينة بطاقة التهنئة', 'Greeting card preview'],
+
+    'memory.title': ['لعبة الذاكرة', 'Memory game'],
+    'memory.sub': ['اقلب كروت ووصّل كل زوج — الهدف أقل عدد حركات وأسرع وقت.', 'Flip cards and pair them up — fewest moves and fastest time wins.'],
+    'memory.moves': ['حركة', 'moves'],
+    'memory.time': ['الوقت', 'time'],
+    'memory.best': ['أفضل نتيجة', 'best'],
+    'memory.restart': ['لعبة جديدة', 'New game'],
+    'memory.hint': ['دوس على أي كارت للبداية.', 'Tap any card to start.'],
+    'memory.grid': ['كروت اللعبة', 'Game cards'],
+
+    'compat.title': ['حاسبة التوافق بين اسمين', 'Name match'],
+    'compat.sub': ['نسبة توافق بشكل مضحك — للترفيه بس، مفيش أي حساب علمي هنا.', 'A playful compatibility score — for fun only, no science involved.'],
+    'compat.a': ['الاسم الأول', 'First name'],
+    'compat.b': ['الاسم التاني', 'Second name'],
+    'compat.run': ['احسب التوافق', 'Calculate']
+  };
+
+  (function () {
+    for (var k in V5_STR) {
+      if (Object.prototype.hasOwnProperty.call(V5_STR, k) && !STR[k]) STR[k] = V5_STR[k];
+    }
+  })();
+
+  function greetFillOptions() {
+    var sel = document.getElementById('greetOccasion');
+    if (!sel) return;
+    var keep = sel.value || 'bday';
+    sel.innerHTML = GREET_OCC.map(function (o) {
+      return '<option value="' + o.id + '">' + (LANG === 'en' ? o.en : o.ar) + '</option>';
+    }).join('');
+    sel.value = keep;
+    if (!sel.value) sel.value = 'bday';
+  }
+
+  function initV5() {
+    initHome();
+    initShare();
+    initAge();
+    initGreeting();
+    initMemory();
+    initCompat();
+    renderHome();
+  }
+
+  function v5HideToast() {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    clearTimeout(toastTimer);
+    el.classList.remove('is-show');
+  }
+
+  window.__shafraV5OnWs = function (ws) {
+    v5HideToast();
+    v5SyncNav(ws);
+    if (ws === 'home') renderHome();
+    if (ws === 'share') drawShareCard();
+    if (ws === 'greeting') drawGreetCard();
+    if (ws === 'age') {
+      ageTick();
+      if (ageBirthDate && !ageTimer) ageTimer = setInterval(ageTick, 1000);
+    } else if (ageTimer) {
+      clearInterval(ageTimer);
+      ageTimer = 0;
+    }
+    if (ws === 'memory') memRenderBest();
+  };
+
+  window.__shafraV5Relang = function () {
+    renderHome();
+    if (paletteOpen) renderPalette();
+    drawShareCard();
+    greetFillOptions();
+    drawGreetCard();
+    memRenderBest();
+    if (ageBirthDate) ageTick();
+  };
+
+  window.__shafraV5 = {
+    init: initV5,
+    home: renderHome,
+    palette: openPalette,
+    drawShare: drawShareCard
+  };
+
+
+  /* ------------------------------------------------------------------ */
   /* 28. PWA: runtime manifest + service worker (offline)                 */
   /* ------------------------------------------------------------------ */
   var PWA_BASE = '', pwaPrompt = null;
@@ -6770,6 +8714,7 @@ button { font-family: inherit; }
   initName();
   initCelebration();
   initTools();
+  initV5();
   initPWA();
   loadHistory();
   renderHistory();
@@ -6790,7 +8735,7 @@ button { font-family: inherit; }
   drawStudioCanvas();
 
   var hash = (location.hash || '').replace('#', '');
-  switchWorkspace(WS.indexOf(hash) !== -1 ? hash : 'analyzer');
+  switchWorkspace(WS.indexOf(hash) !== -1 ? hash : 'home');
 
   requestAnimationFrame(function () { syncIndicators(); setTimeout(syncIndicators, 260); });
 
@@ -6799,6 +8744,7 @@ button { font-family: inherit; }
     parse: parseId,
     build: function (id) { setMainValue(id); },
     ws: switchWorkspace,
+    v5: window.__shafraV5,
     lang: applyLang,
     state: state
   };
